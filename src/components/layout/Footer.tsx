@@ -120,9 +120,20 @@ export function Footer({ hasLogoWhite = false }: FooterProps) {
             transition={{ duration: scaleDuration(0.8), ease: MOTION.ease }}
             className="h-px w-full origin-left bg-white/15"
           />
-          <p className="pt-6 font-body text-[12px] text-white/80">
-            {tFooter("copyright")}
-          </p>
+          <div className="flex flex-col items-center justify-between gap-2 pt-6 font-body text-[12px] text-white/80 sm:flex-row">
+            <p>{tFooter("copyright")}</p>
+            <p>
+              Design &amp; developed by{" "}
+              <a
+                href="https://abunayem.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-white transition-colors hover:text-cyan-100"
+              >
+                <LinkUnderline>Abu Nayem</LinkUnderline>
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
