@@ -22,16 +22,6 @@ export function Conditions() {
   const { shouldReduceMotion, largeY } = useMotionProfile();
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [onDark, setOnDark] = useState(false);
-
-  useEffect(() => {
-    function handleBackdrop(event: Event) {
-      const custom = event as CustomEvent<{ active?: boolean }>;
-      setOnDark(Boolean(custom.detail?.active));
-    }
-    window.addEventListener("huurbaken:deep-backdrop", handleBackdrop);
-    return () => window.removeEventListener("huurbaken:deep-backdrop", handleBackdrop);
-  }, []);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
@@ -67,37 +57,22 @@ export function Conditions() {
   return (
     <section
       aria-labelledby="conditions-heading"
-      className="relative z-10 py-[clamp(80px,10vw,140px)]"
+      className="relative z-10 bg-white py-[clamp(80px,10vw,140px)]"
     >
       <div className="mx-auto max-w-[1200px] px-6 md:px-10">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:sticky md:top-[120px] md:col-span-5 md:self-start">
             <Reveal>
-              <Eyebrow
-                className={cn(
-                  "transition-colors duration-500",
-                  onDark && "text-surf"
-                )}
-              >
-                {t("eyebrow")}
-              </Eyebrow>
+              <Eyebrow>{t("eyebrow")}</Eyebrow>
             </Reveal>
             <SplitReveal
               as="h2"
               id="conditions-heading"
               text={t("title")}
-              className={cn(
-                "mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight transition-colors duration-500",
-                onDark ? "text-white" : "text-twilight"
-              )}
+              className="mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight text-twilight"
             />
             <Reveal delay={0.12}>
-              <p
-                className={cn(
-                  "mt-4 font-body text-[15px] leading-[1.6] transition-colors duration-500 sm:text-[16px]",
-                  onDark ? "text-cyan-100/85" : "text-twilight/75"
-                )}
-              >
+              <p className="mt-4 font-body text-[15px] leading-[1.6] text-twilight/75 sm:text-[16px]">
                 {t("body")}
               </p>
             </Reveal>
@@ -127,10 +102,7 @@ export function Conditions() {
                       transition={
                         shouldReduceMotion ? { duration: 0.2 } : MOTION.spring
                       }
-                      className={cn(
-                        "flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 transition-all duration-300 group-hover/cond:scale-105",
-                        onDark ? "ring-white/25" : "ring-twilight/10"
-                      )}
+                      className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-twilight/10 transition-all duration-300 group-hover/cond:scale-105"
                     >
                       <Image
                         src={iconSrc}
@@ -144,20 +116,10 @@ export function Conditions() {
                         aria-hidden="true"
                       />
                     </m.div>
-                    <h3
-                      className={cn(
-                        "mt-4 font-heading text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.1] transition-colors duration-500",
-                        onDark ? "text-white" : "text-twilight"
-                      )}
-                    >
+                    <h3 className="mt-4 font-heading text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.1] text-twilight">
                       {t(`items.${key}.title`)}
                     </h3>
-                    <p
-                      className={cn(
-                        "mt-2.5 max-w-[460px] font-body text-[14px] leading-[1.6] transition-colors duration-500",
-                        onDark ? "text-cyan-100/85" : "text-twilight/75"
-                      )}
-                    >
+                    <p className="mt-2.5 max-w-[460px] font-body text-[14px] leading-[1.6] text-twilight/75">
                       {t(`items.${key}.description`)}
                     </p>
                   </Reveal>
