@@ -21,6 +21,7 @@ interface SplitRevealProps {
   className?: string;
   delay?: number;
   immediate?: boolean;
+  blur?: boolean;
 }
 
 export function SplitReveal({
@@ -31,6 +32,7 @@ export function SplitReveal({
   className,
   delay = 0,
   immediate = false,
+  blur = false,
 }: SplitRevealProps) {
   const { shouldReduceMotion, scaleDuration } = useMotionProfile();
   const resolvedSegments: SplitSegment[] = segments ?? [{ text: text ?? "" }];
@@ -66,15 +68,28 @@ export function SplitReveal({
             <Fragment key={`${segIdx}-${wordIdx}`}>
               <span
                 aria-hidden="true"
-                className="inline-block overflow-hidden align-bottom"
+                className={cn(
+                  "inline-block align-bottom",
+                  !blur && "overflow-hidden"
+                )}
               >
                 <m.span
                   className="inline-block"
-                  initial={{ y: "110%" }}
+                  initial={
+                    blur
+                      ? { y: "35%", opacity: 0, filter: "blur(12px)" }
+                      : { y: "110%" }
+                  }
                   {...(immediate
-                    ? { animate: { y: "0%" } }
+                    ? {
+                        animate: blur
+                          ? { y: "0%", opacity: 1, filter: "blur(0px)" }
+                          : { y: "0%" },
+                      }
                     : {
-                        whileInView: { y: "0%" },
+                        whileInView: blur
+                          ? { y: "0%", opacity: 1, filter: "blur(0px)" }
+                          : { y: "0%" },
                         viewport: { once: true, margin: MOTION.viewport.margin },
                       })}
                   transition={{

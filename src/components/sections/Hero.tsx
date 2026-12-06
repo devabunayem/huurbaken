@@ -43,7 +43,7 @@ function ScrubWord({
   start: number;
   end: number;
 }) {
-  const opacity = useTransform(progress, [start, end], [0.12, 1]);
+  const opacity = useTransform(progress, [start, end], [0, 1]);
   const y = useTransform(progress, [start, end], [12, 0]);
 
   return (
@@ -537,7 +537,7 @@ export function Hero({ artwork }: HeroProps) {
             textHidden ? "pointer-events-none" : ""
           }`}
         >
-          <Reveal immediate delay={0.1}>
+          <Reveal immediate blur delay={0.1}>
             <p className="font-body text-[12px] font-medium tracking-[0.02em] text-twilight/70">
               {t("eyebrow")}
             </p>
@@ -546,12 +546,13 @@ export function Hero({ artwork }: HeroProps) {
           <SplitReveal
             as="h1"
             immediate
+            blur
             delay={0.15}
             segments={h1Segments}
             className="mt-3.5 max-w-[900px] font-heading text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.05] tracking-tight text-twilight"
           />
 
-          <Reveal immediate delay={0.35}>
+          <Reveal immediate blur delay={0.35}>
             <p className="mt-4 max-w-[560px] font-body text-[16px] leading-[1.6] text-twilight/75 sm:text-[17px]">
               {t("body")}
             </p>
@@ -598,8 +599,17 @@ export function Hero({ artwork }: HeroProps) {
           </m.div>
         </m.div>
 
-        {/* Image layer (z-20, rises above text and expands bottom-to-top to full screen) */}
-        <div className="pointer-events-none absolute inset-0 z-20 flex justify-center">
+        {/* Image layer (z-20, rises from below on load, then expands bottom-to-top on scroll) */}
+        <m.div
+          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 140 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: shouldReduceMotion ? 0.2 : MOTION.duration.hero,
+            delay: shouldReduceMotion ? 0 : 0.15,
+            ease: MOTION.ease,
+          }}
+          className="pointer-events-none absolute inset-0 z-20 flex justify-center"
+        >
           <m.div
             style={
               viewport
@@ -614,12 +624,6 @@ export function Hero({ artwork }: HeroProps) {
                   }
                 : undefined
             }
-            initial={{ opacity: 0, y: startY + 80 }}
-            animate={{ opacity: 1, y: startY }}
-            transition={{
-              opacity: { duration: MOTION.duration.hero, ease: MOTION.ease },
-              y: { duration: MOTION.duration.hero, ease: MOTION.ease },
-            }}
             className={`pointer-events-auto relative h-[56svh] w-[92vw] overflow-hidden rounded-[28px] md:h-[52svh] md:w-[min(1100px,90vw)] ${
               viewport ? "" : "translate-y-[71svh] md:translate-y-[71svh]"
             }`}
@@ -746,7 +750,7 @@ export function Hero({ artwork }: HeroProps) {
               </div>
             </div>
           </m.div>
-        </div>
+        </m.div>
 
         {/* Cloud 2: front layer (z-25, overlapping top-right edge of image card) */}
         <m.div
