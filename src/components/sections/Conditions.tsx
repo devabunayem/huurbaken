@@ -31,15 +31,32 @@ function ConditionIcon({
         transition,
       };
 
+  const idlePulse = shouldReduceMotion
+    ? {}
+    : {
+        animate: { opacity: [0.55, 1, 0.55], scale: [0.96, 1.04, 0.96] },
+        transition: { duration: 3.2, repeat: Infinity, ease: "easeInOut" as const },
+      };
+
   return (
-    <svg
+    <m.svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth={1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-5 w-5"
+      animate={
+        shouldReduceMotion
+          ? undefined
+          : { y: [0, -1.5, 0], rotate: [0, 1.5, 0, -1.5, 0] }
+      }
+      transition={
+        shouldReduceMotion
+          ? undefined
+          : { duration: 5, repeat: Infinity, ease: "easeInOut" }
+      }
+      className="h-5 w-5 transition-transform duration-300 group-hover/cond:scale-110"
       aria-hidden="true"
     >
       {itemKey === "item1" && (
@@ -49,21 +66,21 @@ function ConditionIcon({
             {...drawProps}
           />
           <m.path d="M14 2v4a2 2 0 0 0 2 2h4" {...drawProps} />
-          <m.path d="M10 9H8" {...drawProps} />
-          <m.path d="M16 13H8" {...drawProps} />
-          <m.path d="M16 17H8" {...drawProps} />
+          <m.path d="M10 9H8" {...drawProps} {...idlePulse} />
+          <m.path d="M16 13H8" {...drawProps} {...idlePulse} />
+          <m.path d="M16 17H8" {...drawProps} {...idlePulse} />
         </>
       )}
       {itemKey === "item2" && (
         <>
           <m.circle cx="12" cy="12" r="10" {...drawProps} />
-          <m.path d="m4.9 4.9 14.2 14.2" {...drawProps} />
+          <m.path d="m4.9 4.9 14.2 14.2" {...drawProps} {...idlePulse} />
         </>
       )}
       {itemKey === "item3" && (
         <>
           <m.rect width="20" height="12" x="2" y="6" rx="2" {...drawProps} />
-          <m.circle cx="12" cy="12" r="2" {...drawProps} />
+          <m.circle cx="12" cy="12" r="2" {...drawProps} {...idlePulse} />
           <m.path d="M6 12h.01M18 12h.01" {...drawProps} />
         </>
       )}
@@ -72,10 +89,10 @@ function ConditionIcon({
           <m.path d="M8 2v4" {...drawProps} />
           <m.path d="M16 2v4" {...drawProps} />
           <m.rect width="18" height="18" x="3" y="4" rx="2" {...drawProps} />
-          <m.path d="M3 10h18" {...drawProps} />
+          <m.path d="M3 10h18" {...drawProps} {...idlePulse} />
         </>
       )}
-    </svg>
+    </m.svg>
   );
 }
 
@@ -150,7 +167,7 @@ export function Conditions() {
                     itemRefs.current[idx] = el;
                   }}
                   className={cn(
-                    "transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "group/cond transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                     isFocused ? "opacity-100" : "opacity-40"
                   )}
                 >
@@ -164,7 +181,7 @@ export function Conditions() {
                       transition={
                         shouldReduceMotion ? { duration: 0.2 } : MOTION.spring
                       }
-                      className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-100 text-teal"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-100 text-teal transition-colors duration-300 group-hover/cond:bg-teal group-hover/cond:text-white"
                     >
                       <ConditionIcon
                         itemKey={key}

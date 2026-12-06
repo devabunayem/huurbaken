@@ -1,7 +1,6 @@
 "use client";
 
 import { m } from "framer-motion";
-import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -106,11 +105,41 @@ export function Comparison() {
             delay: shouldReduceMotion ? 0 : 0.15 + rowIdx * 0.08,
           }}
           className="inline-flex items-center justify-center"
+          aria-label={t("noLabel")}
         >
-          <X
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
             className="h-[18px] w-[18px] text-twilight/40"
-            aria-label={t("noLabel")}
-          />
+            aria-hidden="true"
+          >
+            <m.path
+              d="M18 6 6 18"
+              initial={shouldReduceMotion ? undefined : { pathLength: 0 }}
+              whileInView={shouldReduceMotion ? undefined : { pathLength: 1 }}
+              viewport={{ once: true, margin: MOTION.viewport.margin }}
+              transition={{
+                duration: shouldReduceMotion ? 0.2 : 0.35,
+                delay: shouldReduceMotion ? 0 : 0.15 + rowIdx * 0.08,
+                ease: MOTION.ease,
+              }}
+            />
+            <m.path
+              d="m6 6 12 12"
+              initial={shouldReduceMotion ? undefined : { pathLength: 0 }}
+              whileInView={shouldReduceMotion ? undefined : { pathLength: 1 }}
+              viewport={{ once: true, margin: MOTION.viewport.margin }}
+              transition={{
+                duration: shouldReduceMotion ? 0.2 : 0.35,
+                delay: shouldReduceMotion ? 0 : 0.25 + rowIdx * 0.08,
+                ease: MOTION.ease,
+              }}
+            />
+          </svg>
         </m.span>
       );
     }
