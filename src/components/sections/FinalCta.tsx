@@ -18,29 +18,6 @@ interface FinalCtaProps {
 const PROPERTY_TYPES = ["house", "apartment", "building"] as const;
 const RENT_RANGES = ["r1", "r2", "r3", "r4", "r5"] as const;
 
-const WORLD_MAP_ROUTES = [
-  {
-    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
-    end: { lat: 38.7223, lng: -9.1393, label: "Lisbon" },
-  },
-  {
-    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
-    end: { lat: 40.7128, lng: -74.006, label: "New York" },
-  },
-  {
-    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
-    end: { lat: 25.2048, lng: 55.2708, label: "Dubai" },
-  },
-  {
-    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
-    end: { lat: 47.3769, lng: 8.5417, label: "Zurich" },
-  },
-  {
-    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
-    end: { lat: 1.3521, lng: 103.8198, label: "Singapore" },
-  },
-];
-
 export function FinalCta({ imageSrc: _imageSrc }: FinalCtaProps) {
   void _imageSrc;
   const t = useTranslations("finalCta");
@@ -111,7 +88,7 @@ export function FinalCta({ imageSrc: _imageSrc }: FinalCtaProps) {
         </div>
 
         <Reveal delay={0.18} className="mt-12">
-          <WorldMap dots={WORLD_MAP_ROUTES} lineColor="#0077B6" />
+          <WorldMap />
         </Reveal>
       </div>
 
