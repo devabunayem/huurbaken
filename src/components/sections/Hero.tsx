@@ -210,7 +210,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
             {hasHeroImage ? (
               <>
                 <Image
-                  src="/images/hero.webp"
+                  src="/images/hero-v2.webp"
                   alt={t("imageAlt")}
                   fill
                   priority
@@ -221,7 +221,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
                   className="hidden object-cover object-[center_40%] md:block"
                 />
                 <Image
-                  src="/images/hero-mobile.webp"
+                  src="/images/hero-mobile-v2.webp"
                   alt={t("imageAlt")}
                   fill
                   priority
@@ -417,7 +417,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
               {hasHeroImage ? (
                 <>
                   <Image
-                    src="/images/hero.webp"
+                    src="/images/hero-v2.webp"
                     alt={t("imageAlt")}
                     fill
                     priority
@@ -428,7 +428,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
                     className="hidden object-cover object-[center_40%] md:block"
                   />
                   <Image
-                    src="/images/hero-mobile.webp"
+                    src="/images/hero-mobile-v2.webp"
                     alt={t("imageAlt")}
                     fill
                     priority
