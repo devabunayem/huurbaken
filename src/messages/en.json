@@ -285,14 +285,9 @@
         "apartment": "Apartment",
         "building": "Building / Portfolio"
       },
-      "rentRange": "Monthly Rental Income",
-      "rentRanges": {
-        "r1": "Under €1,000",
-        "r2": "€1,000 – €1,500",
-        "r3": "€1,500 – €2,500",
-        "r4": "€2,500 – €4,000",
-        "r5": "Over €4,000"
-      },
+      "rentRange": "Current Monthly Rent (€)",
+      "estimateLabel": "Estimated offer range",
+      "estimateNote": "Based on your current rental income. Final offer follows within 3 working days.",
       "notes": "Property & Lease Details *",
       "notesPlaceholder": "Tell us briefly about the lease, tenant situation, or preferred closing date...",
       "consent": "I agree that Huurbaken may contact me regarding my property offer.",

@@ -285,14 +285,9 @@
         "apartment": "Appartement",
         "building": "Pand / Portefeuille"
       },
-      "rentRange": "Maandelijkse huuropbrengst",
-      "rentRanges": {
-        "r1": "Tot €1.000",
-        "r2": "€1.000 – €1.500",
-        "r3": "€1.500 – €2.500",
-        "r4": "€2.500 – €4.000",
-        "r5": "Meer dan €4.000"
-      },
+      "rentRange": "Huidige maandhuur (€)",
+      "estimateLabel": "Indicatief bod",
+      "estimateNote": "Op basis van uw huidige huuropbrengst. Definitief schriftelijk bod volgt binnen 3 werkdagen.",
       "notes": "Woning- & huurgegevens *",
       "notesPlaceholder": "Vertel kort iets over het huurcontract, de huurder of gewenste overdrachtsdatum...",
       "consent": "Ik ga ermee akkoord dat Huurbaken contact met mij opneemt over mijn woning.",
