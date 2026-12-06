@@ -148,7 +148,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
   ];
 
   const skyGradientStyle = {
-    background: "linear-gradient(180deg, #CAF0F8 0%, #F4FCFE 65%, #FFFFFF 100%)",
+    background: "linear-gradient(180deg, #CAF0F8 0%, #00B4D8 65%, #FFFFFF 100%)",
   };
 
   if (shouldReduceMotion) {
