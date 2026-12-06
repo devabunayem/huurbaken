@@ -9,6 +9,7 @@ import { References } from "@/components/sections/References";
 import { Stats } from "@/components/sections/Stats";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { SHOW_FAQ } from "@/lib/config";
+import { detectHeroArtwork } from "@/lib/hero-artwork";
 import { resolvePublicAsset } from "@/lib/images";
 
 export default async function HomePage({
@@ -35,7 +36,7 @@ export default async function HomePage({
     })),
   };
 
-  const hasHeroImage = Boolean(resolvePublicAsset("/images/hero.webp"));
+  const heroArtwork = detectHeroArtwork();
   const referenceImages = [
     resolvePublicAsset("/images/ref-1.webp"),
     resolvePublicAsset("/images/ref-2.webp"),
@@ -60,7 +61,7 @@ export default async function HomePage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
       )}
-      <Hero hasHeroImage={hasHeroImage} />
+      <Hero artwork={heroArtwork} />
       <Stats />
       <Conditions />
       <References images={referenceImages} />

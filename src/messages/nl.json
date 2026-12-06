@@ -43,9 +43,14 @@
     "imageAlt": "Historische grachtenpanden tijdens het blauwe uurtje met verlichte ramen",
     "reveal": {
       "eyebrow": "Directe koper. Duidelijke planning. Notaris-gedekt.",
+      "statementLine1": "De huurder blijft.",
+      "statementLine2": "De sleutels wisselen van eigenaar.",
       "chip1": "Eén direct bod",
       "chip2": "Huurder blijft wonen",
-      "chip3": "Huur blijft doorlopen tot de overdracht"
+      "chip3": "Huur blijft doorlopen tot de overdracht",
+      "statValue": "142+",
+      "statLabel": "verhuurde panden aangekocht",
+      "cta": "Vraag een indicatief bod aan"
     }
   },
   "stats": {

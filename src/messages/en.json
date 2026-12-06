@@ -43,9 +43,14 @@
     "imageAlt": "Historic canal houses at blue hour with lit windows",
     "reveal": {
       "eyebrow": "Direct buyer. Clear timeline. Notary-backed.",
+      "statementLine1": "The tenant stays.",
+      "statementLine2": "The keys change hands.",
       "chip1": "One direct offer",
       "chip2": "Tenant stays in place",
-      "chip3": "Rent continues until closing"
+      "chip3": "Rent continues until closing",
+      "statValue": "142+",
+      "statLabel": "rented properties bought",
+      "cta": "Request an indicative offer"
     }
   },
   "stats": {
