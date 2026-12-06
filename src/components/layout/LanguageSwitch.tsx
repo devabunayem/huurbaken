@@ -40,7 +40,7 @@ export function LanguageSwitch({ onDark = false }: LanguageSwitchProps) {
             onClick={() => handleSwitch(loc)}
             aria-pressed={isActive}
             className={cn(
-              "cursor-pointer rounded-md px-2 py-1 uppercase transition-colors",
+              "inline-flex min-h-[38px] min-w-[38px] cursor-pointer items-center justify-center rounded-md px-2.5 py-1 uppercase transition-colors",
               onDark
                 ? isActive
                   ? "bg-white text-twilight"

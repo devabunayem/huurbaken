@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { m } from "framer-motion";
 import { Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
 
-const DEMO_ADMIN_EMAIL = "admin@huurbaken.nl";
-const DEMO_ADMIN_PASS = "ANGn5CXKTsBNBmPbpVKHUboy";
+interface LoginFormProps {
+  demoCredentials?: { email: string; password: string } | null;
+}
 
-export function LoginForm() {
+export function LoginForm({ demoCredentials = null }: LoginFormProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,9 +19,10 @@ export function LoginForm() {
   const [loading, setLoading] = useState(false);
 
   function handleQuickFill() {
+    if (!demoCredentials) return;
     setError(null);
-    setEmail(DEMO_ADMIN_EMAIL);
-    setPassword(DEMO_ADMIN_PASS);
+    setEmail(demoCredentials.email);
+    setPassword(demoCredentials.password);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -144,14 +146,16 @@ export function LoginForm() {
             {loading ? "Signing in..." : "Sign in"}
           </button>
 
-          <button
-            type="button"
-            onClick={handleQuickFill}
-            className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-twilight/15 bg-[#F4FCFE] px-4 font-body text-xs font-medium text-twilight transition-colors hover:border-teal hover:bg-cyan-100/50"
-          >
-            <KeyRound className="h-3.5 w-3.5 text-teal" strokeWidth={1.5} />
-            Quick Admin Login
-          </button>
+          {demoCredentials && (
+            <button
+              type="button"
+              onClick={handleQuickFill}
+              className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-twilight/15 bg-[#F4FCFE] px-4 font-body text-xs font-medium text-twilight transition-colors hover:border-teal hover:bg-cyan-100/50"
+            >
+              <KeyRound className="h-3.5 w-3.5 text-teal" strokeWidth={1.5} />
+              Quick Admin Login
+            </button>
+          )}
         </div>
       </form>
 

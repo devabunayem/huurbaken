@@ -31,11 +31,11 @@ export default async function AdminLoginPage() {
         <div className="relative z-10 flex items-center gap-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 p-1.5 backdrop-blur-sm">
             <Image
-              src="/brand/favicon.svg"
+              src="/brand/logo-white.svg"
               alt=""
               width={20}
               height={20}
-              className="h-full w-full brightness-0 invert"
+              className="h-full w-full"
             />
           </span>
           <span className="font-heading text-2xl tracking-tight text-white">
@@ -50,7 +50,18 @@ export default async function AdminLoginPage() {
       </div>
 
       <div className="flex w-full items-center justify-center px-6 py-12 lg:w-[45%]">
-        <LoginForm />
+        <LoginForm
+          demoCredentials={
+            process.env.NODE_ENV === "development" &&
+            process.env.ADMIN_EMAIL &&
+            process.env.ADMIN_PASSWORD
+              ? {
+                  email: process.env.ADMIN_EMAIL,
+                  password: process.env.ADMIN_PASSWORD,
+                }
+              : null
+          }
+        />
       </div>
     </main>
   );

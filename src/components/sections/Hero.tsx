@@ -275,7 +275,7 @@ export function Hero({ artwork }: HeroProps) {
   const cardHeight = useTransform(p, [0, 0.8], [startHeight, vh]);
   const cardRadius = useTransform(p, [0.15, 0.8], [28, 0]);
   const innerImageScale = useTransform(p, [0, 1], [1.12, 1]);
-  const overlayOpacity = useTransform(p, [0.6, 0.9], [0, 1]);
+  const overlayOpacity = useTransform(p, [0.35, 0.7], [0.25, 1]);
 
   // Full-frame composition animations (p: 0.78 -> 1.0)
   const fullEyebrowOpacity = useTransform(p, [0.76, 0.85], [0, 1]);
@@ -482,7 +482,7 @@ export function Hero({ artwork }: HeroProps) {
       id="hero"
       ref={outerRef}
       style={skyGradientStyle}
-      className="relative -mt-16 h-[320vh] md:h-[380vh]"
+      className="relative -mt-16 h-[200vh] md:h-[220vh]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {/* Cloud 1: back layer (z-5, behind headline), left side */}
@@ -636,7 +636,7 @@ export function Hero({ artwork }: HeroProps) {
                 className="h-full w-full"
                 style={{
                   background:
-                    "linear-gradient(to top, rgba(3,4,94,0.78) 0%, rgba(3,4,94,0.45) 45%, rgba(3,4,94,0.15) 100%)",
+                    "linear-gradient(to top, rgba(3,4,94,0.88) 0%, rgba(3,4,94,0.55) 50%, rgba(3,4,94,0.22) 100%)",
                 }}
               />
               <div

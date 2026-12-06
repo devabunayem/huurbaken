@@ -426,17 +426,54 @@
       "title": "Thanks"
     },
     "about": {
-      "title": "About"
+      "eyebrow": "About Huurbaken",
+      "title": "A direct buyer built for landlords with sitting tenants",
+      "intro": "Huurbaken B.V. acquires rented residential homes and multi-unit buildings directly from private landlords and heirs—without evictions, brokerage fees, or months of open viewings.",
+      "pillarsTitle": "How we work",
+      "pillar1Title": "Direct equity, no middlemen",
+      "pillar1Body": "We buy directly onto our own balance sheet. You deal with one dedicated acquisition team from first call to notary.",
+      "pillar2Title": "Tenants stay protected",
+      "pillar2Body": "Every existing lease continues on the exact same terms. Your tenant keeps their home without disruption.",
+      "pillar3Title": "Written offer in 3 working days",
+      "pillar3Body": "Share your postcode and current rent to receive an indicative range immediately, followed by a binding written offer within 3 working days.",
+      "cta": "Request a free offer"
     },
     "contact": {
-      "title": "Contact"
+      "eyebrow": "Contact",
+      "title": "Speak directly with our acquisition team",
+      "intro": "Questions about selling a rented home or multi-unit building? Reach us by phone, email, or request a free valuation online.",
+      "officeTitle": "Office",
+      "officeAddress": "Prinsengracht 210, 1016 HD Amsterdam",
+      "hoursTitle": "Opening hours",
+      "hoursBody": "Monday to Friday, 08:30 – 18:00",
+      "phoneLabel": "Phone",
+      "phoneValue": "+31 20 894 1200",
+      "emailLabel": "Email",
+      "emailValue": "hello@huurbaken.nl",
+      "ctaTitle": "Ready for a concrete offer?",
+      "ctaBody": "Leave your property details in two minutes and receive a written offer within 3 working days.",
+      "cta": "Request a free offer"
     },
     "privacy": {
-      "title": "Privacy"
+      "eyebrow": "Privacy Policy",
+      "title": "How Huurbaken handles your personal data",
+      "updated": "Last updated: December 2026",
+      "intro": "Huurbaken B.V. (Prinsengracht 210, 1016 HD Amsterdam) respects your privacy and processes personal data in accordance with the General Data Protection Regulation (GDPR).",
+      "s1Title": "1. Data we collect",
+      "s1Body": "When you request a valuation on our website, we collect your name, phone number, email address, property postcode, house number, street and city, property type, rental status, monthly rent, and any optional message you provide.",
+      "s2Title": "2. Purpose and legal basis",
+      "s2Body": "We use your details solely to assess your property, prepare a non-obligation offer, and contact you about your request, based on your explicit consent and pre-contractual steps.",
+      "s3Title": "3. Retention and sharing",
+      "s3Body": "We never sell your data or share it with external brokers. Inquiry data is stored securely and retained only as long as necessary to handle your valuation or meet statutory obligations.",
+      "s4Title": "4. Your rights",
+      "s4Body": "You may request access, correction, or deletion of your personal data at any time by emailing hello@huurbaken.nl.",
+      "cta": "Back to offer form"
     },
     "notFound": {
       "title": "Page not found",
-      "backHome": "Back to home"
+      "description": "The page you are looking for does not exist or has been moved.",
+      "backHome": "Back to home",
+      "requestOffer": "Request a free offer"
     }
   }
 }

@@ -36,13 +36,18 @@ export function Footer({ hasLogoWhite = false }: FooterProps) {
           <Reveal>
             <Link href="/" className="inline-flex items-center gap-2.5">
               {hasLogoWhite ? (
-                <Image
-                  src="/brand/logo-white.svg"
-                  alt={tCommon("brand")}
-                  width={160}
-                  height={32}
-                  className="h-8 w-auto"
-                />
+                <>
+                  <Image
+                    src="/brand/logo-white.svg"
+                    alt={tCommon("brand")}
+                    width={32}
+                    height={32}
+                    className="h-8 w-8"
+                  />
+                  <span className="font-heading text-2xl text-white">
+                    {tCommon("brand")}
+                  </span>
+                </>
               ) : (
                 <>
                   <Image
@@ -62,7 +67,7 @@ export function Footer({ hasLogoWhite = false }: FooterProps) {
 
           <nav
             aria-label="Footer"
-            className="flex flex-wrap items-center justify-center gap-[28px] text-[14px] text-white/80"
+            className="flex flex-wrap items-center justify-center gap-[28px] text-[14px] text-white/90"
           >
             {links.map((item, idx) => (
               <Reveal key={item.label} delay={idx * 0.06}>
@@ -115,7 +120,7 @@ export function Footer({ hasLogoWhite = false }: FooterProps) {
             transition={{ duration: scaleDuration(0.8), ease: MOTION.ease }}
             className="h-px w-full origin-left bg-white/15"
           />
-          <p className="pt-6 font-body text-[12px] text-white/60">
+          <p className="pt-6 font-body text-[12px] text-white/80">
             {tFooter("copyright")}
           </p>
         </div>

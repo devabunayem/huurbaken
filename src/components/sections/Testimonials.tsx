@@ -67,47 +67,34 @@ export function Testimonials({ images, avatars = [] }: TestimonialsProps) {
         </h2>
 
         <div className="grid w-full grid-cols-1 overflow-hidden rounded-[20px] md:h-[clamp(320px,36vw,480px)] md:grid-cols-2">
-          <ImageReveal className="h-full w-full">
+          <div className="h-full w-full">
             <AnimatePresence mode="wait" initial={false}>
               <m.div
                 key={currentKey}
                 initial={
                   hasInteracted && !shouldReduceMotion
-                    ? { clipPath: "inset(0 100% 0 0)" }
-                    : { opacity: 0 }
+                    ? { opacity: 0 }
+                    : false
                 }
-                animate={
-                  hasInteracted && !shouldReduceMotion
-                    ? { clipPath: "inset(0 0% 0 0)" }
-                    : { opacity: 1 }
-                }
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{
-                  duration: scaleDuration(hasInteracted ? 0.7 : 0.25),
+                  duration: scaleDuration(0.35),
                   ease: MOTION.ease,
                 }}
                 className="h-full w-full"
               >
-                <m.div
-                  initial={
-                    hasInteracted && !shouldReduceMotion ? { scale: 1.1 } : false
-                  }
-                  animate={{ scale: 1 }}
-                  transition={{ duration: scaleDuration(0.8), ease: MOTION.ease }}
+                <ImagePlaceholder
+                  src={images[index]}
+                  alt={t(`items.${currentKey}.alt`, { name })}
+                  aspect="aspect-[4/3] md:aspect-auto"
+                  objectPosition="center 30%"
                   className="h-full w-full"
-                >
-                  <ImagePlaceholder
-                    src={images[index]}
-                    alt={t(`items.${currentKey}.alt`, { name })}
-                    aspect="aspect-[4/3] md:aspect-auto"
-                    objectPosition="center 30%"
-                    className="h-full w-full"
-                    sizes="(max-width: 768px) 100vw, 600px"
-                  />
-                </m.div>
+                  sizes="(max-width: 768px) 100vw, 600px"
+                />
               </m.div>
             </AnimatePresence>
-          </ImageReveal>
+          </div>
 
           <Reveal className="flex flex-col justify-center bg-cyan-100 p-10 md:p-14">
             <div aria-live="polite">
@@ -196,7 +183,7 @@ export function Testimonials({ images, avatars = [] }: TestimonialsProps) {
                   aria-selected={isActive}
                   aria-label={t("goToSlide", { number: i + 1 })}
                   onClick={() => handleDot(i)}
-                  className="flex h-11 cursor-pointer items-center justify-center px-1 focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+                  className="flex h-11 min-w-[44px] cursor-pointer items-center justify-center px-2 focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
                 >
                   <span
                     className={`block h-2 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -213,7 +200,7 @@ export function Testimonials({ images, avatars = [] }: TestimonialsProps) {
               type="button"
               onClick={handlePrev}
               aria-label={t("prevLabel")}
-              className="group relative inline-flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-twilight/20 text-twilight transition-colors hover:bg-cyan-50 focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 sm:h-9 sm:w-9"
+              className="group relative inline-flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-twilight/20 text-twilight transition-colors hover:bg-cyan-50 focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
             >
               <span className="inline-flex transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-8">
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -229,7 +216,7 @@ export function Testimonials({ images, avatars = [] }: TestimonialsProps) {
               type="button"
               onClick={handleNext}
               aria-label={t("nextLabel")}
-              className="group relative inline-flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-twilight/20 text-twilight transition-colors hover:bg-cyan-50 focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 sm:h-9 sm:w-9"
+              className="group relative inline-flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-twilight/20 text-twilight transition-colors hover:bg-cyan-50 focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
             >
               <span className="inline-flex transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-8">
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

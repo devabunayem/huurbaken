@@ -20,7 +20,7 @@ export default async function SellPage({
       <div className="relative z-10 mx-auto max-w-[640px] px-5 sm:px-8">
         <div className="text-center">
           <Eyebrow>{t("eyebrow")}</Eyebrow>
-          <SectionHeading className="mt-3">{t("title")}</SectionHeading>
+          <SectionHeading as="h1" className="mt-3">{t("title")}</SectionHeading>
           <p className="mx-auto mt-3 max-w-[480px] font-body text-[15px] leading-[1.6] text-twilight/80">
             {t("subtitle")}
           </p>

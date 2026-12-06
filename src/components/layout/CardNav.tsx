@@ -495,7 +495,7 @@ export default function CardNav({
             data-icon-only={menuLabel ? undefined : ""}
             aria-expanded={open}
             aria-controls={contentId}
-            aria-label={menuLabel ? undefined : open ? closeText : menuText}
+            aria-label={open ? closeText : menuText}
             onClick={() => setOpen(!open)}
           >
             <span className="card-nav__burger" aria-hidden="true">

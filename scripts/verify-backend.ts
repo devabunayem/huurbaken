@@ -338,12 +338,18 @@ async function main() {
 
     // 10. Secret scan in .next/static
     const staticDir = path.join(process.cwd(), ".next", "static");
-    const secretHits = scanDirForSecrets(staticDir, [
-      MONGODB_URI,
-      ADMIN_PASSWORD,
-      RATE_LIMIT_SALT,
-      "TMe2RG0sFO3NhffA",
-    ]);
+    let mongoPassword = "";
+    try {
+      mongoPassword = decodeURIComponent(new URL(MONGODB_URI).password);
+    } catch {
+      mongoPassword = "";
+    }
+    const secretHits = scanDirForSecrets(
+      staticDir,
+      [MONGODB_URI, mongoPassword, ADMIN_PASSWORD, RATE_LIMIT_SALT].filter(
+        Boolean
+      )
+    );
     record(
       10,
       "No server secrets in .next/static client bundle",

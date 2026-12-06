@@ -174,16 +174,16 @@
         "agent": "1,5–2% van de koopsom"
       },
       "row3": {
-        "label": "Tijd tot een schriftelijk bod"
+        "label": "Schriftelijk bod binnen 3 werkdagen"
       },
       "row4": {
-        "label": "Bezichtigingen en open dagen"
+        "label": "Geen openbare bezichtigingen of open dagen"
       },
       "row5": {
-        "label": "Overdrachtskosten"
+        "label": "Officiële overdracht via de notaris"
       },
       "row6": {
-        "label": "Als de markt tijdens de verkoop draait"
+        "label": "Huur loopt door tot aan de overdracht"
       }
     }
   },
@@ -426,17 +426,54 @@
       "title": "Bedankt"
     },
     "about": {
-      "title": "Over ons"
+      "eyebrow": "Over Huurbaken",
+      "title": "Een directe koper voor verhuurders met zittende huurders",
+      "intro": "Huurbaken B.V. koopt verhuurde woningen en beleggingspanden rechtstreeks van particuliere verhuurders en erfgenamen—zonder opzegging van huur, makelaarskosten of maandenlange bezichtigingen.",
+      "pillarsTitle": "Onze werkwijze",
+      "pillar1Title": "Eigen vermogen, geen tussenpersonen",
+      "pillar1Body": "Wij kopen rechtstreeks voor onze eigen portefeuille. U schakelt met één vast acquisitieteam van eerste gesprek tot notaris.",
+      "pillar2Title": "Huurders blijven beschermd",
+      "pillar2Body": "Ieder bestaand huurcontract loopt ongewijzigd door. Uw huurder behoudt zijn woning zonder enige overlast.",
+      "pillar3Title": "Schriftelijk bod binnen 3 werkdagen",
+      "pillar3Body": "Deel uw postcode en maandhuur voor direct inzicht, gevolgd door een vrijblijvend schriftelijk bod binnen 3 werkdagen.",
+      "cta": "Vraag gratis bod aan"
     },
     "contact": {
-      "title": "Contact"
+      "eyebrow": "Contact",
+      "title": "Spreek rechtstreeks met ons acquisitieteam",
+      "intro": "Vragen over het verkopen van uw verhuurde woning of pand? Neem telefonisch of per e-mail contact op, of vraag direct een vrijblijvend bod aan.",
+      "officeTitle": "Kantoor",
+      "officeAddress": "Prinsengracht 210, 1016 HD Amsterdam",
+      "hoursTitle": "Openingstijden",
+      "hoursBody": "Maandag t/m vrijdag, 08:30 – 18:00",
+      "phoneLabel": "Telefoon",
+      "phoneValue": "+31 20 894 1200",
+      "emailLabel": "E-mail",
+      "emailValue": "hello@huurbaken.nl",
+      "ctaTitle": "Direct een concreet bod ontvangen?",
+      "ctaBody": "Vul uw gegevens in binnen twee minuten en ontvang binnen 3 werkdagen een schriftelijk bod.",
+      "cta": "Vraag gratis bod aan"
     },
     "privacy": {
-      "title": "Privacy"
+      "eyebrow": "Privacyverklaring",
+      "title": "Hoe Huurbaken met uw persoonsgegevens omgaat",
+      "updated": "Laatst bijgewerkt: december 2026",
+      "intro": "Huurbaken B.V. (Prinsengracht 210, 1016 HD Amsterdam) respecteert uw privacy en verwerkt persoonsgegevens conform de Algemene Verordening Gegevensbescherming (AVG).",
+      "s1Title": "1. Welke gegevens wij verzamelen",
+      "s1Body": "Wanneer u een bod aanvraagt, verzamelen wij uw naam, telefoonnummer, e-mailadres, postcode, huisnummer, straat en plaats, woningtype, verhuurstatus, maandhuur en een eventueel bericht.",
+      "s2Title": "2. Doel en grondslag",
+      "s2Body": "Wij gebruiken uw gegevens uitsluitend om uw woning te beoordelen, een vrijblijvend bod op te stellen en contact met u op te nemen op basis van uw uitdrukkelijke toestemming.",
+      "s3Title": "3. Bewaartermijn en verstrekking",
+      "s3Body": "Wij verkopen uw gegevens nooit en delen deze niet met externe makelaars. Aanvraaggegevens worden veilig opgeslagen en niet langer bewaard dan noodzakelijk.",
+      "s4Title": "4. Uw rechten",
+      "s4Body": "U kunt te allen tijde inzage, correctie of verwijdering van uw persoonsgegevens aanvragen via hello@huurbaken.nl.",
+      "cta": "Terug naar aanvraagformulier"
     },
     "notFound": {
       "title": "Pagina niet gevonden",
-      "backHome": "Terug naar home"
+      "description": "De pagina die u zoekt bestaat niet of is verplaatst.",
+      "backHome": "Terug naar home",
+      "requestOffer": "Vraag gratis bod aan"
     }
   }
 }

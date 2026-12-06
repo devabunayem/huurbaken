@@ -410,6 +410,8 @@ export function SellLeadForm() {
                 type="text"
                 autoComplete="name"
                 value={name}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "sell-name-error" : undefined}
                 onChange={(e) => {
                   setName(e.target.value);
                   if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
@@ -418,7 +420,7 @@ export function SellLeadForm() {
                 className={inputBase}
               />
               {errors.name && (
-                <p className="mt-1.5 font-body text-xs text-amber-800">
+                <p id="sell-name-error" className="mt-1.5 font-body text-xs text-amber-800">
                   {errors.name}
                 </p>
               )}
@@ -436,6 +438,8 @@ export function SellLeadForm() {
                 type="tel"
                 autoComplete="tel"
                 value={phone}
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? "sell-phone-error" : undefined}
                 onChange={(e) => {
                   setPhone(e.target.value);
                   if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
@@ -444,7 +448,7 @@ export function SellLeadForm() {
                 className={inputBase}
               />
               {errors.phone && (
-                <p className="mt-1.5 font-body text-xs text-amber-800">
+                <p id="sell-phone-error" className="mt-1.5 font-body text-xs text-amber-800">
                   {errors.phone}
                 </p>
               )}
@@ -463,6 +467,8 @@ export function SellLeadForm() {
               type="email"
               autoComplete="email"
               value={email}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "sell-email-error" : undefined}
               onChange={(e) => {
                 setEmail(e.target.value);
                 if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
@@ -471,7 +477,7 @@ export function SellLeadForm() {
               className={inputBase}
             />
             {errors.email && (
-              <p className="mt-1.5 font-body text-xs text-amber-800">
+              <p id="sell-email-error" className="mt-1.5 font-body text-xs text-amber-800">
                 {errors.email}
               </p>
             )}
@@ -549,6 +555,8 @@ export function SellLeadForm() {
                 autoCapitalize="characters"
                 autoComplete="postal-code"
                 value={postcode}
+                aria-invalid={Boolean(errors.postcode)}
+                aria-describedby={errors.postcode ? "sell-postcode-error" : undefined}
                 onChange={(e) => {
                   setStreetTouched(false);
                   setPdokStatus("idle");
@@ -561,7 +569,7 @@ export function SellLeadForm() {
                 className={inputBase}
               />
               {errors.postcode && (
-                <p className="mt-1.5 font-body text-xs text-amber-800">
+                <p id="sell-postcode-error" className="mt-1.5 font-body text-xs text-amber-800">
                   {errors.postcode}
                 </p>
               )}
@@ -578,6 +586,8 @@ export function SellLeadForm() {
                 id="sell-house-number"
                 type="text"
                 value={houseNumber}
+                aria-invalid={Boolean(errors.houseNumber)}
+                aria-describedby={errors.houseNumber ? "sell-house-error" : undefined}
                 onChange={(e) => {
                   setStreetTouched(false);
                   setPdokStatus("idle");
@@ -590,7 +600,7 @@ export function SellLeadForm() {
                 className={inputBase}
               />
               {errors.houseNumber && (
-                <p className="mt-1.5 font-body text-xs text-amber-800">
+                <p id="sell-house-error" className="mt-1.5 font-body text-xs text-amber-800">
                   {errors.houseNumber}
                 </p>
               )}
@@ -623,6 +633,8 @@ export function SellLeadForm() {
                 type="text"
                 autoComplete="street-address"
                 value={streetCity}
+                aria-invalid={Boolean(errors.streetCity)}
+                aria-describedby={errors.streetCity ? "sell-street-error" : undefined}
                 onChange={(e) => {
                   setStreetTouched(true);
                   setStreetCity(e.target.value);
@@ -785,6 +797,7 @@ export function SellLeadForm() {
                   min={1}
                   max={50000}
                   value={monthlyRent}
+                  aria-invalid={Boolean(errors.monthlyRent)}
                   onChange={(e) => {
                     setMonthlyRent(e.target.value);
                     if (errors.monthlyRent) {
@@ -868,6 +881,7 @@ export function SellLeadForm() {
                 id="sell-consent"
                 type="checkbox"
                 checked={consent}
+                aria-invalid={Boolean(errors.consent)}
                 onChange={(e) => {
                   setConsent(e.target.checked);
                   if (errors.consent) {

@@ -179,7 +179,7 @@ export function Faq() {
         </div>
 
         <Reveal delay={0.2} className="mt-10 flex justify-center">
-          <ButtonLink href="/sell" variant="secondary">
+          <ButtonLink href="/contact" variant="secondary">
             <TextRoll label={t("cta")} />
           </ButtonLink>
         </Reveal>
