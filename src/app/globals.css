@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --color-twilight: #03045e;
+  --color-teal: #0077b6;
+  --color-surf: #00b4d8;
+  --color-cyan-100: #caf0f8;
+  --color-cyan-50: #f4fcfe;
+
+  --color-bg: var(--color-cyan-50);
+  --color-surface: var(--color-cyan-100);
+  --color-ink: var(--color-twilight);
+  --color-primary: var(--color-teal);
+  --color-accent: var(--color-surf);
+
+  /* AA contrast text pairs */
+  --color-text-on-light: #03045e;
+  --color-text-on-primary: #ffffff;
+  --color-text-on-dark: #00b4d8;
+}
+
+@theme inline {
+  /* Core palette */
+  --color-twilight: #03045e;
+  --color-teal: #0077b6;
+  --color-surf: #00b4d8;
+  --color-cyan-100: #caf0f8;
+  --color-cyan-50: #f4fcfe;
+
+  /* Readable aliases */
+  --color-bg: #f4fcfe;
+  --color-surface: #caf0f8;
+  --color-ink: #03045e;
+  --color-primary: #0077b6;
+  --color-accent: #00b4d8;
+
+  /* AA contrast text tokens */
+  --color-on-light: #03045e;
+  --color-on-primary: #ffffff;
+  --color-on-dark: #00b4d8;
+
+  /* Typography */
+  --font-heading: var(--font-heading), Georgia, serif;
+  --font-body: var(--font-body), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), Georgia, serif;
+  color: var(--color-twilight);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.dark-surface :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--color-surf);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

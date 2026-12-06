@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "title": "Huurbaken",
+    "description": "Huurbaken"
+  },
+  "nav": {
+    "home": "Home",
+    "sell": "Sell",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "cta": "Leave your details"
+  },
+  "common": {
+    "brand": "Huurbaken",
+    "languageSwitch": "Switch language",
+    "skipToContent": "Skip to content",
+    "footerCopyright": "© Huurbaken"
+  },
+  "pages": {
+    "home": {
+      "title": "Huurbaken"
+    },
+    "sell": {
+      "title": "Sell"
+    },
+    "thanks": {
+      "title": "Thanks"
+    },
+    "about": {
+      "title": "About"
+    },
+    "contact": {
+      "title": "Contact"
+    },
+    "privacy": {
+      "title": "Privacy"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "backHome": "Back to home"
+    }
+  }
+}

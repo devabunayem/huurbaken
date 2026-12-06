@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "title": "Huurbaken",
+    "description": "Huurbaken"
+  },
+  "nav": {
+    "home": "Home",
+    "sell": "Verkopen",
+    "about": "Over ons",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "cta": "Laat gegevens achter"
+  },
+  "common": {
+    "brand": "Huurbaken",
+    "languageSwitch": "Taal wisselen",
+    "skipToContent": "Ga naar inhoud",
+    "footerCopyright": "© Huurbaken"
+  },
+  "pages": {
+    "home": {
+      "title": "Huurbaken"
+    },
+    "sell": {
+      "title": "Verkopen"
+    },
+    "thanks": {
+      "title": "Bedankt"
+    },
+    "about": {
+      "title": "Over ons"
+    },
+    "contact": {
+      "title": "Contact"
+    },
+    "privacy": {
+      "title": "Privacy"
+    },
+    "notFound": {
+      "title": "Pagina niet gevonden",
+      "backHome": "Terug naar home"
+    }
+  }
+}
