@@ -55,7 +55,11 @@ function AnimatedCheck({
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={`h-[18px] w-[18px] ${isHighlight ? "text-surf" : "text-teal"}`}
+        className={`h-[18px] w-[18px] transition-colors duration-300 ${
+          isHighlight
+            ? "text-surf"
+            : "text-teal group-hover/cmp:text-surf"
+        }`}
         aria-hidden="true"
       >
         <m.path
@@ -117,7 +121,7 @@ export function Comparison() {
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-[18px] w-[18px] text-twilight/40"
+            className="h-[18px] w-[18px] text-twilight/40 transition-colors duration-300 group-hover/cmp:text-white/75"
             aria-hidden="true"
           >
             <m.path
@@ -148,8 +152,10 @@ export function Comparison() {
     }
     return (
       <span
-        className={`font-body text-[13px] font-medium sm:text-[14px] ${
-          col === "huurbaken" ? "text-white" : "text-twilight"
+        className={`font-body text-[13px] font-medium transition-colors duration-300 sm:text-[14px] ${
+          col === "huurbaken"
+            ? "text-white"
+            : "text-twilight group-hover/cmp:text-white"
         }`}
       >
         {t(`rows.${rowKey}.${col}`)}
@@ -254,13 +260,13 @@ export function Comparison() {
               <Reveal
                 key={row.key}
                 delay={idx * 0.08}
-                className={`relative z-10 grid h-[52px] grid-cols-[1.4fr_1fr_1fr] items-center transition-colors duration-200 hover:bg-cyan-100/20 ${
-                  idx < rows.length - 1 ? "border-b border-twilight/10" : ""
+                className={`group/cmp relative z-10 grid h-[52px] grid-cols-[1.4fr_1fr_1fr] items-center rounded-[10px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-20 hover:scale-[1.015] hover:bg-twilight hover:shadow-[0_10px_28px_rgba(3,4,94,0.18)] ${
+                  idx < rows.length - 1 ? "border-b border-twilight/10 hover:border-transparent" : ""
                 }`}
               >
                 <div
                   role="rowheader"
-                  className="pr-4 font-body text-[13px] font-medium text-twilight sm:text-[14px]"
+                  className="pl-3 pr-4 font-body text-[13px] font-medium text-twilight transition-colors duration-300 group-hover/cmp:text-white sm:text-[14px]"
                 >
                   {t(`rows.${row.key}.label`)}
                 </div>
