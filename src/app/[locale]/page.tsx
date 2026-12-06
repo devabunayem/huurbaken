@@ -1,13 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Conditions } from "@/components/sections/Conditions";
-import { Comparison } from "@/components/sections/Comparison";
-import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
-import { Process } from "@/components/sections/Process";
-import { References } from "@/components/sections/References";
+import { LazyHomeSections } from "@/components/sections/LazyHomeSections";
 import { Stats } from "@/components/sections/Stats";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { SHOW_FAQ } from "@/lib/config";
 import { detectHeroArtwork } from "@/lib/hero-artwork";
 import { resolvePublicAsset } from "@/lib/images";
@@ -63,13 +57,13 @@ export default async function HomePage({
       )}
       <Hero artwork={heroArtwork} />
       <Stats />
-      <Conditions />
-      <References images={referenceImages} />
-      <Process />
-      <Comparison />
-      <Testimonials images={testimonialImages} avatars={testimonialAvatars} />
-      {SHOW_FAQ && <Faq />}
-      <FinalCta imageSrc={resolvePublicAsset("/images/cta-band.webp")} />
+      <LazyHomeSections
+        referenceImages={referenceImages}
+        testimonialImages={testimonialImages}
+        testimonialAvatars={testimonialAvatars}
+        ctaImageSrc={resolvePublicAsset("/images/cta-band.webp")}
+        showFaq={SHOW_FAQ}
+      />
     </>
   );
 }
