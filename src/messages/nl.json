@@ -257,7 +257,38 @@
     "cta": "Neem contact op",
     "imageAlt": "Gevel van Nederlandse woonbebouwing",
     "badgeText": "DIRECTE KOPER • GEEN MAKELAAR • NOTARIS-GEDEKTE OVERDRACHT • ",
-    "badgeLabel": "Vraag een indicatief bod aan"
+    "badgeLabel": "Vraag een indicatief bod aan",
+    "form": {
+      "heading": "Vertel ons over uw woning",
+      "subheading": "Beantwoord hieronder een paar basisvragen en wij bellen u binnen één werkdag.",
+      "name": "Volledige naam",
+      "email": "E-mailadres",
+      "phone": "Telefoonnummer",
+      "address": "Straat en huisnummer",
+      "postcode": "Postcode",
+      "propertyType": "Type vastgoed",
+      "types": {
+        "house": "Woning",
+        "apartment": "Appartement",
+        "building": "Pand / complex"
+      },
+      "monthlyRent": "Huidige maandhuur (€)",
+      "tenancyType": "Huurcontract",
+      "tenancyOptions": {
+        "indefinite": "Onbepaalde tijd",
+        "fixed": "Bepaalde tijd",
+        "multiple": "Meerdere eenheden / huurders"
+      },
+      "notes": "Vragen of extra toelichting (optioneel)",
+      "notesPlaceholder": "Bijv. gewenste overdrachtsdatum, ingangsjaar huur of vragen...",
+      "consent": "Ik ga ermee akkoord dat Huurbaken contact met mij opneemt over mijn woning.",
+      "submit": "Vraag gratis bod aan",
+      "submitting": "Verzenden...",
+      "successTitle": "Aanvraag ontvangen",
+      "successBody": "Bedankt! Ons aankoopteam belt u binnen één werkdag en stuurt binnen drie werkdagen een schriftelijk bod.",
+      "requiredError": "Vul alle verplichte velden in en vink het akkoord aan.",
+      "emailError": "Vul een geldig e-mailadres in."
+    }
   },
   "footer": {
     "addressLabel": "Adres",
