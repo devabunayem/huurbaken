@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { m, useScroll, useTransform } from "framer-motion";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal } from "@/components/motion/Reveal";
@@ -11,12 +12,15 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TextRoll } from "@/components/motion/TextRoll";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { MOTION, useMotionProfile } from "@/lib/motion";
+import { useMotionProfile } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface FinalCtaProps {
   imageSrc?: string;
 }
+
+const PROPERTY_TYPES = ["house", "apartment", "building"] as const;
+const RENT_RANGES = ["r1", "r2", "r3", "r4", "r5"] as const;
 
 export function FinalCta({ imageSrc }: FinalCtaProps) {
   const t = useTranslations("finalCta");
@@ -28,9 +32,10 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [postcode, setPostcode] = useState("");
-  const [propertyType, setPropertyType] = useState<"house" | "apartment" | "building">("house");
-  const [monthlyRent, setMonthlyRent] = useState("");
-  const [tenancyType, setTenancyType] = useState<"indefinite" | "fixed" | "multiple">("indefinite");
+  const [propertyType, setPropertyType] =
+    useState<(typeof PROPERTY_TYPES)[number]>("house");
+  const [rentRange, setRentRange] =
+    useState<(typeof RENT_RANGES)[number]>("r2");
   const [notes, setNotes] = useState("");
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,7 +69,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
       !phone.trim() ||
       !address.trim() ||
       !postcode.trim() ||
-      !monthlyRent.trim() ||
+      !notes.trim() ||
       !consent
     ) {
       setError(t("form.requiredError"));
@@ -153,247 +158,314 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
         </m.div>
       </div>
 
-      {/* Contact & basic property questions form right below the photo */}
+      {/* Custom-designed 2-column dark split inquiry card */}
       <div
         id="final-cta-form"
-        className="scroll-mt-20 bg-[#F7FAFC] py-[clamp(64px,8vw,110px)]"
+        className="scroll-mt-20 bg-white py-[clamp(64px,8vw,110px)]"
       >
-        <div className="mx-auto max-w-[820px] px-6 md:px-10">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
           <Reveal>
-            <div className="text-center">
-              <h3 className="font-heading text-[clamp(1.85rem,3.4vw,2.75rem)] leading-[1.1] tracking-tight text-twilight">
-                {t("form.heading")}
-              </h3>
-              <p className="mx-auto mt-3 max-w-[520px] font-body text-[15px] leading-[1.6] text-twilight/75">
-                {t("form.subheading")}
-              </p>
-            </div>
-          </Reveal>
+            <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#020636] p-7 text-white shadow-[0_32px_80px_-20px_rgba(3,4,94,0.45)] sm:p-11 lg:p-14">
+              {/* Ambient radial glows */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-teal/25 blur-[110px]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 -right-20 h-96 w-96 rounded-full bg-surf/20 blur-[120px]"
+              />
 
-          <Reveal delay={0.1}>
-            <div className="mt-10 rounded-3xl border border-twilight/10 bg-white p-6 shadow-[0_18px_45px_-18px_rgba(3,4,94,0.12)] sm:p-10">
-              {status === "success" ? (
-                <div className="py-10 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal/10 text-teal">
-                    <CheckCircle2 className="h-7 w-7" />
-                  </div>
-                  <h4 className="mt-4 font-heading text-2xl text-twilight">
-                    {t("form.successTitle")}
-                  </h4>
-                  <p className="mx-auto mt-2 max-w-[440px] font-body text-[15px] leading-[1.6] text-twilight/75">
-                    {t("form.successBody")}
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                  {/* Row 1: Contact details */}
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                    <div>
-                      <label
-                        htmlFor="cta-name"
-                        className="block font-body text-xs font-medium text-twilight"
-                      >
-                        {t("form.name")} *
-                      </label>
-                      <input
-                        id="cta-name"
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        className="mt-1.5 h-11 w-full rounded-xl border border-twilight/15 bg-white px-3.5 font-body text-sm text-twilight transition-colors focus:border-teal focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="cta-email"
-                        className="block font-body text-xs font-medium text-twilight"
-                      >
-                        {t("form.email")} *
-                      </label>
-                      <input
-                        id="cta-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="mt-1.5 h-11 w-full rounded-xl border border-twilight/15 bg-white px-3.5 font-body text-sm text-twilight transition-colors focus:border-teal focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="cta-phone"
-                        className="block font-body text-xs font-medium text-twilight"
-                      >
-                        {t("form.phone")} *
-                      </label>
-                      <input
-                        id="cta-phone"
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className="mt-1.5 h-11 w-full rounded-xl border border-twilight/15 bg-white px-3.5 font-body text-sm text-twilight transition-colors focus:border-teal focus:outline-none"
-                      />
-                    </div>
-                  </div>
+              <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
+                {/* Left Column: Value Proposition & Direct Advisor */}
+                <div className="flex flex-col justify-between lg:col-span-5">
+                  <div>
+                    <span className="inline-flex items-center rounded-full border border-surf/35 bg-surf/10 px-4 py-1.5 font-body text-xs font-medium tracking-wide text-cyan-100">
+                      {t("form.badge")}
+                    </span>
 
-                  {/* Row 2: Property address & postcode */}
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="cta-address"
-                        className="block font-body text-xs font-medium text-twilight"
-                      >
-                        {t("form.address")} *
-                      </label>
-                      <input
-                        id="cta-address"
-                        type="text"
-                        value={address}
-                        onChange={(e) => setAddress(e.target.value)}
-                        className="mt-1.5 h-11 w-full rounded-xl border border-twilight/15 bg-white px-3.5 font-body text-sm text-twilight transition-colors focus:border-teal focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="cta-postcode"
-                        className="block font-body text-xs font-medium text-twilight"
-                      >
-                        {t("form.postcode")} *
-                      </label>
-                      <input
-                        id="cta-postcode"
-                        type="text"
-                        value={postcode}
-                        onChange={(e) => setPostcode(e.target.value)}
-                        className="mt-1.5 h-11 w-full rounded-xl border border-twilight/15 bg-white px-3.5 font-body text-sm text-twilight transition-colors focus:border-teal focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Row 3: Property type, monthly rent & tenancy type */}
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                    <div>
-                      <span className="block font-body text-xs font-medium text-twilight">
-                        {t("form.propertyType")}
+                    <h3 className="mt-6 font-heading text-[clamp(2.1rem,3.6vw,3.15rem)] leading-[1.06] tracking-tight text-white">
+                      {t("form.heading")}{" "}
+                      <span className="block italic text-cyan-100">
+                        {t("form.headingItalic")}
                       </span>
-                      <div className="mt-1.5 grid grid-cols-3 gap-1.5">
-                        {(["house", "apartment", "building"] as const).map((typeKey) => (
-                          <button
-                            key={typeKey}
-                            type="button"
-                            onClick={() => setPropertyType(typeKey)}
-                            className={cn(
-                              "h-11 cursor-pointer rounded-xl border px-2 font-body text-xs font-medium transition-all",
-                              propertyType === typeKey
-                                ? "border-teal bg-teal text-white"
-                                : "border-twilight/15 bg-white text-twilight/75 hover:border-twilight/30"
-                            )}
-                          >
-                            {t(`form.types.${typeKey}`)}
-                          </button>
-                        ))}
+                    </h3>
+
+                    <ul className="mt-7 space-y-3.5">
+                      {(["bullet1", "bullet2", "bullet3"] as const).map((bKey) => (
+                        <li
+                          key={bKey}
+                          className="flex items-start gap-3 font-body text-[14px] leading-[1.55] text-white/85"
+                        >
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-surf"
+                            aria-hidden="true"
+                          />
+                          <span>{t(`form.${bKey}`)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Direct Advisor Block */}
+                  <div className="mt-10 border-t border-white/10 pt-8 lg:mt-12">
+                    <div className="flex items-center gap-4">
+                      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-twilight/60">
+                        <Image
+                          src="/images/testimonial-1-avatar.webp"
+                          alt={t("form.advisorName")}
+                          fill
+                          sizes="64px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div>
+                        <p className="font-heading text-xl leading-tight text-white">
+                          {t("form.advisorName")}
+                        </p>
+                        <p className="mt-0.5 font-body text-xs text-white/65">
+                          {t("form.advisorRole")}
+                        </p>
                       </div>
                     </div>
 
-                    <div>
-                      <label
-                        htmlFor="cta-rent"
-                        className="block font-body text-xs font-medium text-twilight"
+                    <div className="mt-5 space-y-2">
+                      <a
+                        href={`tel:${t("form.advisorPhone").replace(/\s+/g, "")}`}
+                        className="flex items-center gap-2.5 font-body text-sm text-white/85 transition-colors hover:text-white"
                       >
-                        {t("form.monthlyRent")} *
-                      </label>
-                      <input
-                        id="cta-rent"
-                        type="number"
-                        min={0}
-                        placeholder="1450"
-                        value={monthlyRent}
-                        onChange={(e) => setMonthlyRent(e.target.value)}
-                        className="mt-1.5 h-11 w-full rounded-xl border border-twilight/15 bg-white px-3.5 font-body text-sm text-twilight transition-colors focus:border-teal focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="cta-tenancy"
-                        className="block font-body text-xs font-medium text-twilight"
+                        <Phone className="h-4 w-4 text-surf" aria-hidden="true" />
+                        <span>{t("form.advisorPhone")}</span>
+                      </a>
+                      <a
+                        href="mailto:hello@huurbaken.nl"
+                        className="inline-block font-body text-sm font-medium text-surf transition-colors hover:text-cyan-100"
                       >
-                        {t("form.tenancyType")}
-                      </label>
-                      <select
-                        id="cta-tenancy"
-                        value={tenancyType}
-                        onChange={(e) =>
-                          setTenancyType(
-                            e.target.value as "indefinite" | "fixed" | "multiple"
-                          )
-                        }
-                        className="mt-1.5 h-11 w-full rounded-xl border border-twilight/15 bg-white px-3 font-body text-sm text-twilight transition-colors focus:border-teal focus:outline-none"
-                      >
-                        <option value="indefinite">
-                          {t("form.tenancyOptions.indefinite")}
-                        </option>
-                        <option value="fixed">
-                          {t("form.tenancyOptions.fixed")}
-                        </option>
-                        <option value="multiple">
-                          {t("form.tenancyOptions.multiple")}
-                        </option>
-                      </select>
+                        {t("form.advisorEmailLabel")} →
+                      </a>
                     </div>
                   </div>
+                </div>
 
-                  {/* Row 4: Optional notes */}
-                  <div>
-                    <label
-                      htmlFor="cta-notes"
-                      className="block font-body text-xs font-medium text-twilight"
-                    >
-                      {t("form.notes")}
-                    </label>
-                    <textarea
-                      id="cta-notes"
-                      rows={3}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder={t("form.notesPlaceholder")}
-                      className="mt-1.5 w-full rounded-xl border border-twilight/15 bg-white p-3.5 font-body text-sm text-twilight transition-colors focus:border-teal focus:outline-none"
-                    />
-                  </div>
+                {/* Right Column: Bespoke Underline-Style Form */}
+                <div className="lg:col-span-7">
+                  {status === "success" ? (
+                    <div className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surf/20 text-surf">
+                        <CheckCircle2 className="h-7 w-7" />
+                      </div>
+                      <h4 className="mt-5 font-heading text-3xl text-white">
+                        {t("form.successTitle")}
+                      </h4>
+                      <p className="mt-2.5 max-w-[420px] font-body text-[15px] leading-[1.6] text-white/80">
+                        {t("form.successBody")}
+                      </p>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                      {/* Full Name */}
+                      <div>
+                        <label
+                          htmlFor="cta-name"
+                          className="block font-body text-xs font-medium text-white/90"
+                        >
+                          {t("form.name")}
+                        </label>
+                        <input
+                          id="cta-name"
+                          type="text"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder={t("form.namePlaceholder")}
+                          className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                        />
+                      </div>
 
-                  {/* Consent + error + submit */}
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <label className="flex cursor-pointer items-start gap-2.5 font-body text-xs leading-relaxed text-twilight/75">
-                      <input
-                        type="checkbox"
-                        checked={consent}
-                        onChange={(e) => setConsent(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 rounded border-twilight/30 text-teal focus:ring-teal"
-                      />
-                      <span>{t("form.consent")}</span>
-                    </label>
+                      {/* Email & Phone */}
+                      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                        <div>
+                          <label
+                            htmlFor="cta-email"
+                            className="block font-body text-xs font-medium text-white/90"
+                          >
+                            {t("form.email")}
+                          </label>
+                          <input
+                            id="cta-email"
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder={t("form.emailPlaceholder")}
+                            className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label
+                            htmlFor="cta-phone"
+                            className="block font-body text-xs font-medium text-white/90"
+                          >
+                            {t("form.phone")}
+                          </label>
+                          <input
+                            id="cta-phone"
+                            type="tel"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder={t("form.phonePlaceholder")}
+                            className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                          />
+                        </div>
+                      </div>
 
-                    <button
-                      type="submit"
-                      disabled={status === "loading"}
-                      className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-twilight px-7 font-body text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-twilight/90 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {status === "loading" && (
-                        <Loader2 className="h-4 w-4 animate-spin" />
+                      {/* Address & Postcode */}
+                      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                        <div className="sm:col-span-2">
+                          <label
+                            htmlFor="cta-address"
+                            className="block font-body text-xs font-medium text-white/90"
+                          >
+                            {t("form.address")}
+                          </label>
+                          <input
+                            id="cta-address"
+                            type="text"
+                            value={address}
+                            onChange={(e) => setAddress(e.target.value)}
+                            placeholder={t("form.addressPlaceholder")}
+                            className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label
+                            htmlFor="cta-postcode"
+                            className="block font-body text-xs font-medium text-white/90"
+                          >
+                            {t("form.postcode")}
+                          </label>
+                          <input
+                            id="cta-postcode"
+                            type="text"
+                            value={postcode}
+                            onChange={(e) => setPostcode(e.target.value)}
+                            placeholder={t("form.postcodePlaceholder")}
+                            className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Property Type Pills */}
+                      <div>
+                        <span className="block font-body text-xs font-medium text-white/90">
+                          {t("form.propertyType")}
+                        </span>
+                        <div className="mt-2.5 flex flex-wrap gap-2.5">
+                          {PROPERTY_TYPES.map((typeKey) => {
+                            const active = propertyType === typeKey;
+                            return (
+                              <button
+                                key={typeKey}
+                                type="button"
+                                onClick={() => setPropertyType(typeKey)}
+                                className={cn(
+                                  "cursor-pointer rounded-lg border px-4 py-2 font-body text-xs font-medium transition-all duration-200",
+                                  active
+                                    ? "border-surf bg-surf/20 text-white shadow-[0_0_0_1px_rgba(0,180,216,0.4)]"
+                                    : "border-white/15 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white"
+                                )}
+                              >
+                                {t(`form.types.${typeKey}`)}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Monthly Rent Range Pills */}
+                      <div>
+                        <span className="block font-body text-xs font-medium text-white/90">
+                          {t("form.rentRange")}
+                        </span>
+                        <div className="mt-2.5 flex flex-wrap gap-2.5">
+                          {RENT_RANGES.map((rKey) => {
+                            const active = rentRange === rKey;
+                            return (
+                              <button
+                                key={rKey}
+                                type="button"
+                                onClick={() => setRentRange(rKey)}
+                                className={cn(
+                                  "cursor-pointer rounded-lg border px-4 py-2 font-body text-xs font-medium transition-all duration-200",
+                                  active
+                                    ? "border-surf bg-surf/20 text-white shadow-[0_0_0_1px_rgba(0,180,216,0.4)]"
+                                    : "border-white/15 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white"
+                                )}
+                              >
+                                {t(`form.rentRanges.${rKey}`)}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Notes / Lease Details */}
+                      <div>
+                        <label
+                          htmlFor="cta-notes"
+                          className="block font-body text-xs font-medium text-white/90"
+                        >
+                          {t("form.notes")}
+                        </label>
+                        <textarea
+                          id="cta-notes"
+                          rows={2}
+                          value={notes}
+                          onChange={(e) => setNotes(e.target.value)}
+                          placeholder={t("form.notesPlaceholder")}
+                          className="mt-2 w-full resize-none border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                        />
+                      </div>
+
+                      {/* Consent */}
+                      <label className="flex cursor-pointer items-start gap-2.5 font-body text-xs leading-relaxed text-white/70">
+                        <input
+                          type="checkbox"
+                          checked={consent}
+                          onChange={(e) => setConsent(e.target.checked)}
+                          className="mt-0.5 h-4 w-4 rounded border-white/30 bg-transparent accent-surf"
+                        />
+                        <span>{t("form.consent")}</span>
+                      </label>
+
+                      {error && (
+                        <p
+                          role="alert"
+                          className="font-body text-xs font-medium text-rose-300"
+                        >
+                          {error}
+                        </p>
                       )}
-                      {status === "loading" ? t("form.submitting") : t("form.submit")}
-                    </button>
-                  </div>
 
-                  {error && (
-                    <p
-                      role="alert"
-                      className="font-body text-xs font-medium text-red-600"
-                    >
-                      {error}
-                    </p>
+                      {/* Submit CTA */}
+                      <div>
+                        <button
+                          type="submit"
+                          disabled={status === "loading"}
+                          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0077B6] to-[#00B4D8] px-7 font-body text-sm font-medium text-white shadow-[0_12px_30px_rgba(0,180,216,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(0,180,216,0.45)] disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          {status === "loading" ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <ArrowRight className="h-4 w-4" />
+                          )}
+                          {status === "loading"
+                            ? t("form.submitting")
+                            : t("form.submit")}
+                        </button>
+                      </div>
+                    </form>
                   )}
-                </form>
-              )}
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>
