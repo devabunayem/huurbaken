@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:demo": "npx tsx scripts/seed-demo.ts",
+    "clear:demo": "npx tsx scripts/clear-demo.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
@@ -21,13 +23,13 @@
     "framer-motion": "^15.0.1",
     "lenis": "^1.3.30",
     "lucide-react": "^1.88.0",
+    "mongodb": "^7.10.0",
     "next": "16.5.0",
     "next-intl": "^4.16.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "^7.93.0",
     "recharts": "^3.11.3",
-    "resend": "^6.42.0",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
