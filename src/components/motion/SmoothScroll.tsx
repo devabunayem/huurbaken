@@ -1,32 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import { cancelFrame, frame, useReducedMotion } from "framer-motion";
-import type Lenis from "lenis";
+import { useReducedMotion } from "framer-motion";
 
 export function SmoothScroll() {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
-    if (
-      window.matchMedia("(pointer: coarse)").matches ||
-      window.innerWidth < 768
-    ) {
-      return;
-    }
-
-    let lenisInstance: Lenis | null = null;
-    let cancelled = false;
-
-    const update = (data: { timestamp: number }) => {
-      lenisInstance?.raf(data.timestamp);
-    };
-
     function handleAnchorClick(event: MouseEvent) {
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest("a[href]") as HTMLAnchorElement | null;
-      if (!anchor || !lenisInstance) return;
+      if (!anchor) return;
 
       const href = anchor.getAttribute("href");
       if (!href) return;
@@ -47,27 +31,17 @@ export function SmoothScroll() {
       const el = document.querySelector(hashPart);
       if (el instanceof HTMLElement) {
         event.preventDefault();
-        lenisInstance.scrollTo(el, { offset: -80 });
+        const top = el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: shouldReduceMotion ? "auto" : "smooth",
+        });
       }
     }
 
-    import("lenis").then(({ default: LenisCtor }) => {
-      if (cancelled) return;
-      lenisInstance = new LenisCtor({
-        lerp: 0.1,
-        smoothWheel: true,
-        syncTouch: false,
-      });
-      frame.update(update, true);
-      document.addEventListener("click", handleAnchorClick);
-    });
-
+    document.addEventListener("click", handleAnchorClick);
     return () => {
-      cancelled = true;
-      cancelFrame(update);
       document.removeEventListener("click", handleAnchorClick);
-      lenisInstance?.destroy();
-      lenisInstance = null;
     };
   }, [shouldReduceMotion]);
 
