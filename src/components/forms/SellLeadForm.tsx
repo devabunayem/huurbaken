@@ -391,7 +391,7 @@ export function SellLeadForm() {
         {/* 01: Contact details */}
         <fieldset className="space-y-4">
           <legend className="flex items-baseline gap-2.5 font-heading text-xl font-normal text-twilight">
-            <span className="font-body text-xs font-medium tabular-nums text-twilight/45">
+            <span className="font-body text-xs font-medium tabular-nums text-twilight/70">
               01
             </span>
             <span>{t("step1Title")}</span>
@@ -535,7 +535,7 @@ export function SellLeadForm() {
         {/* 02: Property location */}
         <fieldset className="space-y-4 border-t border-twilight/10 pt-8">
           <legend className="flex items-baseline gap-2.5 font-heading text-xl font-normal text-twilight">
-            <span className="font-body text-xs font-medium tabular-nums text-twilight/45">
+            <span className="font-body text-xs font-medium tabular-nums text-twilight/70">
               02
             </span>
             <span>{t("step2Title")}</span>
@@ -616,7 +616,7 @@ export function SellLeadForm() {
                 {t("streetCity")} *
               </label>
               {pdokStatus === "loading" && (
-                <span className="font-body text-xs text-twilight/55">
+                <span className="font-body text-xs text-twilight/70">
                   {t("pdokChecking")}
                 </span>
               )}
@@ -660,7 +660,7 @@ export function SellLeadForm() {
         {/* 03: Property type */}
         <fieldset className="space-y-4 border-t border-twilight/10 pt-8">
           <legend className="flex items-baseline gap-2.5 font-heading text-xl font-normal text-twilight">
-            <span className="font-body text-xs font-medium tabular-nums text-twilight/45">
+            <span className="font-body text-xs font-medium tabular-nums text-twilight/70">
               03
             </span>
             <span>{t("step3Title")}</span>
@@ -687,7 +687,7 @@ export function SellLeadForm() {
                   <Icon
                     className={cn(
                       "h-4 w-4",
-                      active ? "text-teal" : "text-twilight/55"
+                      active ? "text-teal" : "text-twilight/70"
                     )}
                     strokeWidth={1.5}
                     aria-hidden="true"
@@ -736,7 +736,7 @@ export function SellLeadForm() {
         {/* 04: Tenant, rent, message & consent */}
         <fieldset className="space-y-4 border-t border-twilight/10 pt-8">
           <legend className="flex items-baseline gap-2.5 font-heading text-xl font-normal text-twilight">
-            <span className="font-body text-xs font-medium tabular-nums text-twilight/45">
+            <span className="font-body text-xs font-medium tabular-nums text-twilight/70">
               04
             </span>
             <span>{t("step4Title")}</span>
@@ -860,7 +860,7 @@ export function SellLeadForm() {
               >
                 {t("message")}
               </label>
-              <span className="font-body text-xs tabular-nums text-twilight/45">
+              <span className="font-body text-xs tabular-nums text-twilight/70">
                 {message.length}/500
               </span>
             </div>

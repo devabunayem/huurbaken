@@ -159,7 +159,7 @@ export function LoginForm({ demoCredentials = null }: LoginFormProps) {
         </div>
       </form>
 
-      <p className="mt-6 text-center font-body text-xs text-twilight/55">
+      <p className="mt-6 text-center font-body text-xs text-twilight/70">
         Authorized staff only
       </p>
     </m.div>

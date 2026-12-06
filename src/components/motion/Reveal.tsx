@@ -15,6 +15,7 @@ interface RevealProps {
   once?: boolean;
   immediate?: boolean;
   className?: string;
+  role?: string;
 }
 
 const tagMap = {
@@ -35,6 +36,7 @@ export function Reveal({
   once = true,
   immediate = false,
   className,
+  role,
 }: RevealProps) {
   const { shouldReduceMotion, smallY, scaleDuration } = useMotionProfile();
   const Component = tagMap[as];
@@ -52,6 +54,7 @@ export function Reveal({
   if (immediate) {
     return (
       <Component
+        role={role}
         initial={initial}
         animate={target}
         transition={transition}
@@ -64,6 +67,7 @@ export function Reveal({
 
   return (
     <Component
+      role={role}
       initial={initial}
       whileInView={target}
       viewport={{ once, margin: MOTION.viewport.margin }}

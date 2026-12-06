@@ -64,7 +64,7 @@ export function FinalCta({ imageSrc: _imageSrc }: FinalCtaProps) {
               <TextRoll label={t("cta")} />
             </Link>
           </Magnetic>
-          <p className="mt-3 font-body text-xs text-twilight/55">
+          <p className="mt-3 font-body text-xs text-twilight/75">
             {t("ctaNote")}
           </p>
         </Reveal>

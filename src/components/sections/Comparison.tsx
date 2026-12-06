@@ -46,8 +46,8 @@ function AnimatedCheck({
           : { ...MOTION.spring, delay }
       }
       className="inline-flex items-center justify-center"
-      aria-label={label}
     >
+      <span className="sr-only">{label}</span>
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -108,8 +108,8 @@ export function Comparison() {
             delay: shouldReduceMotion ? 0 : 0.15 + rowIdx * 0.08,
           }}
           className="inline-flex items-center justify-center"
-          aria-label={t("noLabel")}
         >
+          <span className="sr-only">{t("noLabel")}</span>
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -220,6 +220,7 @@ export function Comparison() {
 
             {/* Header row */}
             <Reveal
+              role="row"
               className="relative z-10 grid min-h-[84px] grid-cols-[1.4fr_1fr_1fr] items-end border-b border-twilight/10 sm:h-[96px]"
             >
               <div
@@ -253,6 +254,7 @@ export function Comparison() {
             {rows.map((row, idx) => (
               <Reveal
                 key={row.key}
+                role="row"
                 delay={idx * 0.08}
                 className={`relative z-10 grid min-h-[52px] grid-cols-[1.4fr_1fr_1fr] items-center py-2 transition-colors duration-200 hover:bg-cyan-100/20 sm:h-[52px] sm:py-0 ${
                   idx < rows.length - 1 ? "border-b border-twilight/10" : ""
