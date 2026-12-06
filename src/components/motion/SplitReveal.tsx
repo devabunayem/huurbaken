@@ -39,7 +39,7 @@ export function SplitReveal({
   const fullLabel = resolvedSegments.map((s) => s.text).join(" ").trim();
 
   const Tag = as;
-  const wordDuration = scaleDuration(MOTION.duration.slow);
+  const wordDuration = scaleDuration(blur ? 1.05 : MOTION.duration.slow);
 
   let runningWordIndex = 0;
 
@@ -51,7 +51,8 @@ export function SplitReveal({
 
         const content = words.map((word, wordIdx) => {
           const currentIndex = runningWordIndex++;
-          const wordDelay = delay + segDelay + currentIndex * MOTION.stagger.words;
+          const wordDelay =
+            delay + segDelay + currentIndex * (blur ? 0.065 : MOTION.stagger.words);
 
           if (shouldReduceMotion) {
             return (
@@ -77,7 +78,7 @@ export function SplitReveal({
                   className="inline-block"
                   initial={
                     blur
-                      ? { y: "35%", opacity: 0, filter: "blur(12px)" }
+                      ? { y: "28%", opacity: 0, filter: "blur(16px)" }
                       : { y: "110%" }
                   }
                   {...(immediate

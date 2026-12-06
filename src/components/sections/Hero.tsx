@@ -537,7 +537,7 @@ export function Hero({ artwork }: HeroProps) {
             textHidden ? "pointer-events-none" : ""
           }`}
         >
-          <Reveal immediate blur delay={0.1}>
+          <Reveal immediate blur delay={0.25}>
             <p className="font-body text-[12px] font-medium tracking-[0.02em] text-twilight/70">
               {t("eyebrow")}
             </p>
@@ -547,19 +547,19 @@ export function Hero({ artwork }: HeroProps) {
             as="h1"
             immediate
             blur
-            delay={0.15}
+            delay={0.32}
             segments={h1Segments}
             className="mt-3.5 max-w-[900px] font-heading text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.05] tracking-tight text-twilight"
           />
 
-          <Reveal immediate blur delay={0.35}>
+          <Reveal immediate blur delay={0.62}>
             <p className="mt-4 max-w-[560px] font-body text-[16px] leading-[1.6] text-twilight/75 sm:text-[17px]">
               {t("body")}
             </p>
           </Reveal>
 
           <div className="mt-6 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-            <Reveal immediate delay={0.42} className="w-full sm:w-auto">
+            <Reveal immediate blur delay={0.78} className="w-full sm:w-auto">
               <Magnetic className="w-full sm:w-auto">
                 <Link
                   href="/sell"
