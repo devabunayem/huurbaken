@@ -1,100 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { m } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { MOTION, useMotionProfile } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const conditionKeys = ["item1", "item2", "item3", "item4"] as const;
-
-function ConditionIcon({
-  itemKey,
-  shouldReduceMotion,
-}: {
-  itemKey: (typeof conditionKeys)[number];
-  shouldReduceMotion: boolean;
-}) {
-  const transition = {
-    duration: shouldReduceMotion ? 0.2 : 0.8,
-    ease: MOTION.ease,
-  };
-  const drawProps = shouldReduceMotion
-    ? {}
-    : {
-        initial: { pathLength: 0 },
-        whileInView: { pathLength: 1 },
-        viewport: { once: true, margin: MOTION.viewport.margin },
-        transition,
-      };
-
-  const idlePulse = shouldReduceMotion
-    ? {}
-    : {
-        animate: { opacity: [0.55, 1, 0.55], scale: [0.96, 1.04, 0.96] },
-        transition: { duration: 3.2, repeat: Infinity, ease: "easeInOut" as const },
-      };
-
-  return (
-    <m.svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      animate={
-        shouldReduceMotion
-          ? undefined
-          : { y: [0, -1.5, 0], rotate: [0, 1.5, 0, -1.5, 0] }
-      }
-      transition={
-        shouldReduceMotion
-          ? undefined
-          : { duration: 5, repeat: Infinity, ease: "easeInOut" }
-      }
-      className="h-5 w-5 transition-transform duration-300 group-hover/cond:scale-110"
-      aria-hidden="true"
-    >
-      {itemKey === "item1" && (
-        <>
-          <m.path
-            d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"
-            {...drawProps}
-          />
-          <m.path d="M14 2v4a2 2 0 0 0 2 2h4" {...drawProps} />
-          <m.path d="M10 9H8" {...drawProps} {...idlePulse} />
-          <m.path d="M16 13H8" {...drawProps} {...idlePulse} />
-          <m.path d="M16 17H8" {...drawProps} {...idlePulse} />
-        </>
-      )}
-      {itemKey === "item2" && (
-        <>
-          <m.circle cx="12" cy="12" r="10" {...drawProps} />
-          <m.path d="m4.9 4.9 14.2 14.2" {...drawProps} {...idlePulse} />
-        </>
-      )}
-      {itemKey === "item3" && (
-        <>
-          <m.rect width="20" height="12" x="2" y="6" rx="2" {...drawProps} />
-          <m.circle cx="12" cy="12" r="2" {...drawProps} {...idlePulse} />
-          <m.path d="M6 12h.01M18 12h.01" {...drawProps} />
-        </>
-      )}
-      {itemKey === "item4" && (
-        <>
-          <m.path d="M8 2v4" {...drawProps} />
-          <m.path d="M16 2v4" {...drawProps} />
-          <m.rect width="18" height="18" x="3" y="4" rx="2" {...drawProps} />
-          <m.path d="M3 10h18" {...drawProps} {...idlePulse} />
-        </>
-      )}
-    </m.svg>
-  );
-}
+const conditionItems = [
+  { key: "item1", iconSrc: "/images/icons/search.webp" },
+  { key: "item2", iconSrc: "/images/icons/block.webp" },
+  { key: "item3", iconSrc: "/images/icons/analytics.webp" },
+  { key: "item4", iconSrc: "/images/icons/calendar.webp" },
+] as const;
 
 export function Conditions() {
   const t = useTranslations("conditions");
@@ -183,7 +104,7 @@ export function Conditions() {
           </div>
 
           <div className="flex flex-col gap-14 md:col-span-6 md:col-start-7">
-            {conditionKeys.map((key, idx) => {
+            {conditionItems.map(({ key, iconSrc }, idx) => {
               const isFocused = shouldReduceMotion || activeIndex === idx;
               return (
                 <article
@@ -207,15 +128,20 @@ export function Conditions() {
                         shouldReduceMotion ? { duration: 0.2 } : MOTION.spring
                       }
                       className={cn(
-                        "flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-500",
-                        onDark
-                          ? "bg-white/15 text-surf group-hover/cond:bg-surf group-hover/cond:text-twilight"
-                          : "bg-cyan-100 text-teal group-hover/cond:bg-teal group-hover/cond:text-white"
+                        "flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 transition-all duration-300 group-hover/cond:scale-105",
+                        onDark ? "ring-white/25" : "ring-twilight/10"
                       )}
                     >
-                      <ConditionIcon
-                        itemKey={key}
-                        shouldReduceMotion={shouldReduceMotion}
+                      <Image
+                        src={iconSrc}
+                        alt=""
+                        width={40}
+                        height={40}
+                        unoptimized
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-contain"
+                        aria-hidden="true"
                       />
                     </m.div>
                     <h3
