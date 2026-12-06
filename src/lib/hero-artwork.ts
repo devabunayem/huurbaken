@@ -86,9 +86,22 @@ export function detectHeroArtwork(): HeroArtworkConfig {
     }
   }
 
-  // Mode A: single image /public/images/hero.webp (+ hero-mobile.webp)
-  const heroAbs = path.join(publicDir, "images", "hero.webp");
-  const heroMobileAbs = path.join(publicDir, "images", "hero-mobile.webp");
+  // Mode A: single image /public/images/hero-v2.webp or hero.webp (+ mobile variant)
+  const heroV2Abs = path.join(publicDir, "images", "hero-v2.webp");
+  const heroAbs = fs.existsSync(heroV2Abs)
+    ? heroV2Abs
+    : path.join(publicDir, "images", "hero.webp");
+  const heroUrl = fs.existsSync(heroV2Abs)
+    ? "/images/hero-v2.webp"
+    : "/images/hero.webp";
+
+  const heroMobileV2Abs = path.join(publicDir, "images", "hero-mobile-v2.webp");
+  const heroMobileAbs = fs.existsSync(heroMobileV2Abs)
+    ? heroMobileV2Abs
+    : path.join(publicDir, "images", "hero-mobile.webp");
+  const heroMobileUrl = fs.existsSync(heroMobileV2Abs)
+    ? "/images/hero-mobile-v2.webp"
+    : "/images/hero-mobile.webp";
 
   if (fs.existsSync(heroAbs)) {
     const totalBytes =
@@ -99,10 +112,8 @@ export function detectHeroArtwork(): HeroArtworkConfig {
     return {
       mode: "single",
       layers: [],
-      singleSrc: "/images/hero.webp",
-      singleMobileSrc: fs.existsSync(heroMobileAbs)
-        ? "/images/hero-mobile.webp"
-        : undefined,
+      singleSrc: heroUrl,
+      singleMobileSrc: fs.existsSync(heroMobileAbs) ? heroMobileUrl : undefined,
       totalKb,
       exceedsBudget: totalKb > 900,
       missingAssets: fs.existsSync(heroMobileAbs)
