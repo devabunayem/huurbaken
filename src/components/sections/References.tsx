@@ -31,48 +31,71 @@ export function References({ images }: ReferencesProps) {
       aria-labelledby="references-heading"
       className="relative scroll-mt-20 overflow-hidden bg-white"
     >
-      {/* Top ocean wave transition: White -> Light Sky (#CAF0F8) -> Surf (#00B4D8) -> Deep Twilight (#03045E) */}
-      <div aria-hidden="true" className="relative w-full leading-none">
+      {/* Top wave mesh gradient: White -> #CAF0F8 -> #00B4D8 -> #0077B6 -> #03045E */}
+      <div
+        aria-hidden="true"
+        style={{
+          background:
+            "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 18%, #CAF0F8 62%, #00B4D8 100%)",
+        }}
+        className="relative w-full leading-none"
+      >
         <svg
-          viewBox="0 0 1440 160"
+          viewBox="0 0 1440 220"
           preserveAspectRatio="none"
-          className="block h-[72px] w-full sm:h-[110px] md:h-[140px]"
+          className="block h-[110px] w-full sm:h-[150px] md:h-[200px]"
         >
           <defs>
-            <linearGradient id="ref-wave-top-mid" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#CAF0F8" />
-              <stop offset="100%" stopColor="#00B4D8" />
+            <filter id="ref-mesh-blur-top" x="-10%" y="-20%" width="120%" height="140%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+            <linearGradient id="ref-top-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#CAF0F8" stopOpacity="0" />
+              <stop offset="45%" stopColor="#00B4D8" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#0077B6" stopOpacity="0.85" />
             </linearGradient>
-            <linearGradient id="ref-wave-top-deep" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0077B6" />
-              <stop offset="100%" stopColor="#03045E" />
+            <linearGradient id="ref-top-g2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#00B4D8" stopOpacity="0.15" />
+              <stop offset="55%" stopColor="#0077B6" stopOpacity="0.78" />
+              <stop offset="100%" stopColor="#03045E" stopOpacity="0.95" />
+            </linearGradient>
+            <linearGradient id="ref-top-g3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#0077B6" stopOpacity="0.82" />
+              <stop offset="65%" stopColor="#03045E" stopOpacity="0.98" />
+              <stop offset="100%" stopColor="#03045E" stopOpacity="1" />
             </linearGradient>
           </defs>
-          {/* Back soft cyan wave */}
+
+          {/* Soft blurred mesh waves */}
           <path
-            d="M0,48 C240,110 480,10 720,54 C960,98 1200,24 1440,68 L1440,160 L0,160 Z"
-            fill="url(#ref-wave-top-mid)"
-            opacity="0.75"
+            d="M-60,40 C260,130 540,-10 860,62 C1140,124 1320,30 1500,72 L1500,240 L-60,240 Z"
+            fill="url(#ref-top-g1)"
+            filter="url(#ref-mesh-blur-top)"
           />
-          {/* Mid surf-to-teal wave */}
           <path
-            d="M0,84 C320,24 620,124 960,72 C1180,38 1340,86 1440,94 L1440,160 L0,160 Z"
-            fill="#00B4D8"
-            opacity="0.65"
+            d="M-60,88 C300,22 640,148 980,82 C1220,36 1380,96 1500,104 L1500,240 L-60,240 Z"
+            fill="url(#ref-top-g2)"
+            filter="url(#ref-mesh-blur-top)"
           />
-          {/* Front deep ocean wave */}
           <path
-            d="M0,112 C280,152 580,68 920,108 C1160,136 1320,92 1440,118 L1440,160 L0,160 Z"
-            fill="url(#ref-wave-top-deep)"
+            d="M-60,126 C280,174 600,82 940,128 C1180,160 1340,108 1500,134 L1500,240 L-60,240 Z"
+            fill="url(#ref-top-g3)"
+            filter="url(#ref-mesh-blur-top)"
           />
+          {/* Seamless bottom anchor into #03045E */}
+          <rect x="0" y="188" width="1440" height="32" fill="url(#ref-top-g3)" />
         </svg>
       </div>
 
-      {/* Main ocean gradient body behind Recently bought + 3 cards + View all */}
+      {/* Main ocean mesh gradient body behind Recently bought + 3 cards + View all */}
       <div
         style={{
-          background:
-            "linear-gradient(180deg, #03045E 0%, #0077B6 55%, #03045E 100%)",
+          background: [
+            "radial-gradient(ellipse 75% 45% at 15% 25%, rgba(0, 180, 216, 0.24) 0%, transparent 70%)",
+            "radial-gradient(ellipse 70% 50% at 85% 60%, rgba(0, 119, 182, 0.42) 0%, transparent 70%)",
+            "radial-gradient(ellipse 80% 45% at 35% 88%, rgba(0, 180, 216, 0.18) 0%, transparent 70%)",
+            "linear-gradient(180deg, #03045E 0%, #03156E 50%, #03045E 100%)",
+          ].join(", "),
         }}
         className="relative py-[clamp(48px,7vw,96px)]"
       >
@@ -149,27 +172,57 @@ export function References({ images }: ReferencesProps) {
         </div>
       </div>
 
-      {/* Bottom ocean wave transition: Deep Twilight (#03045E) -> Surf (#00B4D8) -> Light Sky (#CAF0F8) -> White (#FFFFFF) */}
-      <div aria-hidden="true" className="relative w-full bg-[#03045E] leading-none">
+      {/* Bottom wave mesh gradient: #03045E -> #0077B6 -> #00B4D8 -> #CAF0F8 -> White */}
+      <div
+        aria-hidden="true"
+        style={{
+          background:
+            "linear-gradient(180deg, #03045E 0%, #0077B6 38%, #CAF0F8 76%, #FFFFFF 100%)",
+        }}
+        className="relative w-full leading-none"
+      >
         <svg
-          viewBox="0 0 1440 160"
+          viewBox="0 0 1440 220"
           preserveAspectRatio="none"
-          className="block h-[72px] w-full sm:h-[110px] md:h-[140px]"
+          className="block h-[110px] w-full sm:h-[150px] md:h-[200px]"
         >
+          <defs>
+            <filter id="ref-mesh-blur-bot" x="-10%" y="-20%" width="120%" height="140%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+            <linearGradient id="ref-bot-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#0077B6" stopOpacity="0.15" />
+              <stop offset="50%" stopColor="#00B4D8" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#CAF0F8" stopOpacity="0.9" />
+            </linearGradient>
+            <linearGradient id="ref-bot-g2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#00B4D8" stopOpacity="0.2" />
+              <stop offset="55%" stopColor="#CAF0F8" stopOpacity="0.88" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
+            </linearGradient>
+            <linearGradient id="ref-bot-g3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#CAF0F8" stopOpacity="0.7" />
+              <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.98" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+
           <path
-            d="M0,36 C280,96 580,12 920,64 C1160,100 1340,42 1440,60 L1440,160 L0,160 Z"
-            fill="#00B4D8"
-            opacity="0.55"
+            d="M-60,36 C280,108 580,8 920,66 C1180,110 1350,42 1500,64 L1500,240 L-60,240 Z"
+            fill="url(#ref-bot-g1)"
+            filter="url(#ref-mesh-blur-bot)"
           />
           <path
-            d="M0,74 C360,20 680,128 1020,76 C1220,44 1360,88 1440,96 L1440,160 L0,160 Z"
-            fill="#CAF0F8"
-            opacity="0.85"
+            d="M-60,86 C340,24 680,138 1020,84 C1240,50 1380,96 1500,108 L1500,240 L-60,240 Z"
+            fill="url(#ref-bot-g2)"
+            filter="url(#ref-mesh-blur-bot)"
           />
           <path
-            d="M0,106 C300,152 620,76 980,114 C1200,138 1340,98 1440,118 L1440,160 L0,160 Z"
-            fill="#FFFFFF"
+            d="M-60,130 C300,178 640,86 980,132 C1210,162 1350,112 1500,138 L1500,240 L-60,240 Z"
+            fill="url(#ref-bot-g3)"
+            filter="url(#ref-mesh-blur-bot)"
           />
+          <rect x="0" y="188" width="1440" height="32" fill="#FFFFFF" />
         </svg>
       </div>
     </section>
