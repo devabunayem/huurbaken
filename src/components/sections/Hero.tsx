@@ -466,7 +466,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
             {/* Reveal layer on top of full-frame image */}
             <div
               data-surface="dark"
-              className="dark-surface pointer-events-none absolute inset-x-0 bottom-24 z-10 mx-auto flex max-w-4xl flex-col items-center gap-3 px-4 text-center sm:bottom-32 sm:gap-4 sm:px-6"
+              className="dark-surface pointer-events-none absolute inset-x-0 bottom-32 z-10 mx-auto flex max-w-4xl flex-col items-center gap-3 px-4 text-center sm:bottom-44 sm:gap-4 sm:px-6"
             >
               <m.p
                 style={{
