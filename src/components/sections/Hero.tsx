@@ -281,24 +281,11 @@ export function Hero({ artwork }: HeroProps) {
   const fullEyebrowOpacity = useTransform(p, [0.76, 0.85], [0, 1]);
   const fullEyebrowY = useTransform(p, [0.76, 0.85], [12, 0]);
 
-  const chip1Opacity = useTransform(p, [0.91, 0.96], [0, 1]);
-  const chip1Y = useTransform(p, [0.91, 0.96], [16, 0]);
-  const chip2Opacity = useTransform(p, [0.93, 0.975], [0, 1]);
-  const chip2Y = useTransform(p, [0.93, 0.975], [16, 0]);
-  const chip3Opacity = useTransform(p, [0.95, 0.99], [0, 1]);
-  const chip3Y = useTransform(p, [0.95, 0.99], [16, 0]);
-
   const statOpacity = useTransform(p, [0.88, 0.96], [0, 1]);
   const statY = useTransform(p, [0.88, 0.96], [16, 0]);
 
   const ctaOpacity = useTransform(p, [0.94, 0.99], [0, 1]);
   const ctaY = useTransform(p, [0.94, 0.99], [16, 0]);
-
-  const chips = [
-    { label: t("reveal.chip1"), opacity: chip1Opacity, y: chip1Y },
-    { label: t("reveal.chip2"), opacity: chip2Opacity, y: chip2Y },
-    { label: t("reveal.chip3"), opacity: chip3Opacity, y: chip3Y },
-  ];
 
   const line1Text = t("reveal.statementLine1");
   const line2Text = t("reveal.statementLine2");
@@ -465,20 +452,6 @@ export function Hero({ artwork }: HeroProps) {
                     {line2Text}
                   </span>
                 </h2>
-                <div className="mt-6 flex flex-wrap gap-2.5">
-                  {chips.map((chip) => (
-                    <span
-                      key={chip.label}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.28] bg-white/[0.12] px-4 py-2.5 font-body text-[14px] font-medium text-white backdrop-blur-[16px]"
-                    >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-surf"
-                        aria-hidden="true"
-                      />
-                      {chip.label}
-                    </span>
-                  ))}
-                </div>
               </div>
 
               <div className="flex flex-col items-start gap-4 md:items-end">
@@ -691,7 +664,7 @@ export function Hero({ artwork }: HeroProps) {
 
               {/* Bottom row: Left statement + chips, Right stat + CTA */}
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end md:gap-8">
-                {/* 2 & 3. Bottom-left statement + 3 glass chips */}
+                {/* 2. Bottom-left statement */}
                 <div className="max-w-full">
                   <h2
                     aria-label={`${line1Text} ${line2Text}`}
@@ -733,23 +706,6 @@ export function Hero({ artwork }: HeroProps) {
                       })}
                     </span>
                   </h2>
-
-                  {/* 3 glass chips */}
-                  <div className="mt-5 flex flex-wrap items-center gap-2.5 md:mt-7">
-                    {chips.map((chip) => (
-                      <m.span
-                        key={chip.label}
-                        style={{ opacity: chip.opacity, y: chip.y }}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/[0.28] bg-white/[0.12] px-4 py-2.5 font-body text-[13px] font-medium text-white backdrop-blur-[16px] md:text-[14px]"
-                      >
-                        <span
-                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-surf"
-                          aria-hidden="true"
-                        />
-                        {chip.label}
-                      </m.span>
-                    ))}
-                  </div>
                 </div>
 
                 {/* 4 & 5. Bottom-right stat (desktop only) + white CTA */}
