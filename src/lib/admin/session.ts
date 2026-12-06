@@ -4,6 +4,7 @@ const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
 export interface AdminSessionPayload {
   email: string;
   role: "admin";
+  iat: number;
   exp: number;
 }
 
@@ -16,7 +17,9 @@ function toBase64Url(bytes: Uint8Array): string {
 }
 
 function fromBase64Url(str: string): Uint8Array {
-  const padded = str.replace(/-/g, "+").replace(/_/g, "/") + "==".slice(0, (4 - (str.length % 4)) % 4);
+  const padded =
+    str.replace(/-/g, "+").replace(/_/g, "/") +
+    "==".slice(0, (4 - (str.length % 4)) % 4);
   const binary = atob(padded);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) {
@@ -26,43 +29,56 @@ function fromBase64Url(str: string): Uint8Array {
 }
 
 async function importHmacKey(secret: string): Promise<CryptoKey> {
-  const enc = new TextEncoder();
   return crypto.subtle.importKey(
     "raw",
-    enc.encode(secret),
+    new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign", "verify"]
   );
 }
 
+/**
+ * Signs a standard HS256 JWT compatible with both Edge Proxy and Node `jsonwebtoken`.
+ */
 export async function signAdminSession(
   email: string,
   secret: string
 ): Promise<string> {
+  const now = Math.floor(Date.now() / 1000);
+  const header = toBase64Url(
+    new TextEncoder().encode(JSON.stringify({ alg: "HS256", typ: "JWT" }))
+  );
   const payload: AdminSessionPayload = {
     email,
     role: "admin",
-    exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
+    iat: now,
+    exp: now + SESSION_TTL_SECONDS,
   };
-  const data = toBase64Url(new TextEncoder().encode(JSON.stringify(payload)));
+  const body = toBase64Url(
+    new TextEncoder().encode(JSON.stringify(payload))
+  );
+  const signingInput = `${header}.${body}`;
   const key = await importHmacKey(secret);
   const sig = new Uint8Array(
-    await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data))
+    await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(signingInput))
   );
-  return `${data}.${toBase64Url(sig)}`;
+  return `${signingInput}.${toBase64Url(sig)}`;
 }
 
+/**
+ * Verifies an HS256 JWT using Web Crypto (works in Edge & Node).
+ */
 export async function verifyAdminSession(
   token: string | undefined,
   secret: string | undefined
 ): Promise<AdminSessionPayload | null> {
   if (!token || !secret) return null;
   const parts = token.split(".");
-  if (parts.length !== 2) return null;
+  if (parts.length !== 3) return null;
 
-  const [data, sigB64] = parts;
-  if (!data || !sigB64) return null;
+  const [headerB64, payloadB64, sigB64] = parts;
+  if (!headerB64 || !payloadB64 || !sigB64) return null;
 
   try {
     const key = await importHmacKey(secret);
@@ -71,11 +87,11 @@ export async function verifyAdminSession(
       "HMAC",
       key,
       sigBytes.buffer as ArrayBuffer,
-      new TextEncoder().encode(data)
+      new TextEncoder().encode(`${headerB64}.${payloadB64}`)
     );
     if (!valid) return null;
 
-    const json = new TextDecoder().decode(fromBase64Url(data));
+    const json = new TextDecoder().decode(fromBase64Url(payloadB64));
     const parsed = JSON.parse(json) as Partial<AdminSessionPayload>;
     if (
       parsed.role !== "admin" ||

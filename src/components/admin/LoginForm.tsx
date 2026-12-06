@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { m } from "framer-motion";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Loader2 } from "lucide-react";
+
+const DEMO_ADMIN_EMAIL = "admin@huurbaken.nl";
+const DEMO_ADMIN_PASS = "ANGn5CXKTsBNBmPbpVKHUboy";
 
 export function LoginForm() {
   const router = useRouter();
@@ -13,6 +16,12 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [shakeKey, setShakeKey] = useState(0);
   const [loading, setLoading] = useState(false);
+
+  function handleQuickFill() {
+    setError(null);
+    setEmail(DEMO_ADMIN_EMAIL);
+    setPassword(DEMO_ADMIN_PASS);
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -125,14 +134,25 @@ export function LoginForm() {
           </p>
         )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-teal px-5 font-body text-sm font-medium text-white transition-colors hover:bg-teal/90 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-          {loading ? "Signing in..." : "Sign in"}
-        </button>
+        <div className="space-y-2.5">
+          <button
+            type="submit"
+            disabled={loading}
+            className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-teal px-5 font-body text-sm font-medium text-white transition-colors hover:bg-teal/90 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+            {loading ? "Signing in..." : "Sign in"}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleQuickFill}
+            className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-twilight/15 bg-[#F4FCFE] px-4 font-body text-xs font-medium text-twilight transition-colors hover:border-teal hover:bg-cyan-100/50"
+          >
+            <KeyRound className="h-3.5 w-3.5 text-teal" strokeWidth={1.5} />
+            Quick Admin Login
+          </button>
+        </div>
       </form>
 
       <p className="mt-6 text-center font-body text-xs text-twilight/55">
