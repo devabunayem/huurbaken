@@ -235,11 +235,11 @@ export function SellLeadForm() {
   }
 
   const inputBase =
-    "mt-1.5 h-11 w-full rounded-xl border border-twilight/15 bg-[#F9FCFE] px-3.5 font-body text-[15px] text-twilight placeholder:text-twilight/35 transition-colors focus:border-teal focus:bg-white focus:outline-none";
+    "mt-1.5 h-11 w-full rounded-lg border border-twilight/15 bg-white px-3.5 font-body text-sm text-twilight placeholder:text-twilight/40 transition-colors duration-150 focus:border-twilight focus:outline-none";
 
   return (
-    <div className="mt-8 rounded-2xl border border-white/80 bg-white/95 p-6 shadow-[0_24px_60px_-24px_rgba(3,4,94,0.16)] backdrop-blur-md sm:p-10">
-      <form onSubmit={handleSubmit} noValidate className="space-y-9">
+    <div className="mt-8 rounded-2xl border border-twilight/10 bg-white p-6 shadow-sm sm:p-8">
+      <form onSubmit={handleSubmit} noValidate className="space-y-8">
         {/* Hidden honeypot for spam bots */}
         <input
           type="text"
@@ -254,8 +254,8 @@ export function SellLeadForm() {
 
         {/* 01: Contact details */}
         <fieldset className="space-y-4">
-          <legend className="flex items-baseline gap-2.5 font-heading text-xl text-twilight">
-            <span className="font-body text-xs font-medium tracking-[0.14em] text-teal">
+          <legend className="flex items-baseline gap-2.5 font-heading text-xl font-normal text-twilight">
+            <span className="font-body text-xs font-medium tabular-nums text-twilight/45">
               01
             </span>
             <span>{t("step1Title")}</span>
@@ -265,7 +265,7 @@ export function SellLeadForm() {
             <div>
               <label
                 htmlFor="sell-name"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("name")} *
               </label>
@@ -291,7 +291,7 @@ export function SellLeadForm() {
             <div>
               <label
                 htmlFor="sell-phone"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("phone")} *
               </label>
@@ -316,10 +316,10 @@ export function SellLeadForm() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="sm:col-span-1">
+            <div>
               <label
                 htmlFor="sell-email"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("email")} *
               </label>
@@ -345,7 +345,7 @@ export function SellLeadForm() {
             <div>
               <label
                 htmlFor="sell-role"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("role")}
               </label>
@@ -367,7 +367,7 @@ export function SellLeadForm() {
             <div>
               <label
                 htmlFor="sell-best-time"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("bestTime")}
               </label>
@@ -392,8 +392,8 @@ export function SellLeadForm() {
 
         {/* 02: Property location */}
         <fieldset className="space-y-4 border-t border-twilight/10 pt-8">
-          <legend className="flex items-baseline gap-2.5 font-heading text-xl text-twilight">
-            <span className="font-body text-xs font-medium tracking-[0.14em] text-teal">
+          <legend className="flex items-baseline gap-2.5 font-heading text-xl font-normal text-twilight">
+            <span className="font-body text-xs font-medium tabular-nums text-twilight/45">
               02
             </span>
             <span>{t("step2Title")}</span>
@@ -403,7 +403,7 @@ export function SellLeadForm() {
             <div>
               <label
                 htmlFor="sell-postcode"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("postcode")} *
               </label>
@@ -434,7 +434,7 @@ export function SellLeadForm() {
             <div>
               <label
                 htmlFor="sell-house-number"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("houseNumber")} *
               </label>
@@ -465,18 +465,18 @@ export function SellLeadForm() {
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="sell-street-city"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("streetCity")} *
               </label>
               {pdokStatus === "loading" && (
-                <span className="font-body text-[11px] text-teal">
+                <span className="font-body text-xs text-twilight/55">
                   {t("pdokChecking")}
                 </span>
               )}
               {pdokStatus === "found" && (
-                <span className="inline-flex items-center gap-1 font-body text-[11px] text-teal">
-                  <Check className="h-3 w-3" />
+                <span className="inline-flex items-center gap-1 font-body text-xs text-teal">
+                  <Check className="h-3.5 w-3.5" strokeWidth={1.5} />
                   {t("pdokAuto")}
                 </span>
               )}
@@ -506,8 +506,8 @@ export function SellLeadForm() {
 
         {/* 03: Property type */}
         <fieldset className="space-y-4 border-t border-twilight/10 pt-8">
-          <legend className="flex items-baseline gap-2.5 font-heading text-xl text-twilight">
-            <span className="font-body text-xs font-medium tracking-[0.14em] text-teal">
+          <legend className="flex items-baseline gap-2.5 font-heading text-xl font-normal text-twilight">
+            <span className="font-body text-xs font-medium tabular-nums text-twilight/45">
               03
             </span>
             <span>{t("step3Title")}</span>
@@ -525,14 +525,18 @@ export function SellLeadForm() {
                     setErrors((p) => ({ ...p, unitCount: undefined }));
                   }}
                   className={cn(
-                    "flex min-h-[76px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-3.5 text-center transition-all duration-200",
+                    "flex h-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border px-3 text-center transition-colors duration-150",
                     active
-                      ? "border-twilight bg-twilight text-white"
-                      : "border-twilight/15 bg-[#F9FCFE] text-twilight/80 hover:border-teal/50 hover:bg-white"
+                      ? "border-teal bg-teal/[0.06] text-twilight"
+                      : "border-twilight/15 bg-white text-twilight/70 hover:border-twilight/30 hover:text-twilight"
                   )}
                 >
                   <Icon
-                    className={cn("h-4 w-4", active ? "text-surf" : "text-teal")}
+                    className={cn(
+                      "h-4 w-4",
+                      active ? "text-teal" : "text-twilight/55"
+                    )}
+                    strokeWidth={1.5}
                     aria-hidden="true"
                   />
                   <span className="font-body text-xs font-medium leading-snug">
@@ -547,7 +551,7 @@ export function SellLeadForm() {
             <div>
               <label
                 htmlFor="sell-unit-count"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("unitCount")} *
               </label>
@@ -578,15 +582,15 @@ export function SellLeadForm() {
 
         {/* 04: Tenant, rent, message & consent */}
         <fieldset className="space-y-4 border-t border-twilight/10 pt-8">
-          <legend className="flex items-baseline gap-2.5 font-heading text-xl text-twilight">
-            <span className="font-body text-xs font-medium tracking-[0.14em] text-teal">
+          <legend className="flex items-baseline gap-2.5 font-heading text-xl font-normal text-twilight">
+            <span className="font-body text-xs font-medium tabular-nums text-twilight/45">
               04
             </span>
             <span>{t("step4Title")}</span>
           </legend>
 
           <div>
-            <span className="block font-body text-xs font-medium text-twilight">
+            <span className="block font-body text-xs font-medium text-twilight/85">
               {t("rentedOut")} *
             </span>
             <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -601,20 +605,20 @@ export function SellLeadForm() {
                       setErrors((p) => ({ ...p, monthlyRent: undefined }));
                     }}
                     className={cn(
-                      "flex min-h-[46px] cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-left font-body text-sm transition-all",
+                      "flex h-11 cursor-pointer items-center gap-3 rounded-lg border px-3.5 text-left font-body text-sm transition-colors duration-150",
                       active
-                        ? "border-twilight bg-twilight text-white"
-                        : "border-twilight/15 bg-[#F9FCFE] text-twilight/80 hover:border-teal/50"
+                        ? "border-teal bg-teal/[0.06] text-twilight"
+                        : "border-twilight/15 bg-white text-twilight/70 hover:border-twilight/30 hover:text-twilight"
                     )}
                   >
                     <span
                       className={cn(
                         "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
-                        active ? "border-surf bg-surf" : "border-twilight/30"
+                        active ? "border-teal" : "border-twilight/30"
                       )}
                     >
                       {active && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-twilight" />
+                        <span className="h-2 w-2 rounded-full bg-teal" />
                       )}
                     </span>
                     <span>{val === "yes" ? t("rentedYes") : t("rentedNo")}</span>
@@ -629,7 +633,7 @@ export function SellLeadForm() {
               <div>
                 <label
                   htmlFor="sell-monthly-rent"
-                  className="block font-body text-xs font-medium text-twilight"
+                  className="block font-body text-xs font-medium text-twilight/85"
                 >
                   {t("monthlyRent")} *
                 </label>
@@ -659,7 +663,7 @@ export function SellLeadForm() {
               <div>
                 <label
                   htmlFor="sell-lease-type"
-                  className="block font-body text-xs font-medium text-twilight"
+                  className="block font-body text-xs font-medium text-twilight/85"
                 >
                   {t("leaseType")}
                 </label>
@@ -683,11 +687,11 @@ export function SellLeadForm() {
           )}
 
           {estimateMin !== null && estimateMax !== null && (
-            <div className="rounded-xl border border-teal/20 bg-cyan-100/35 px-4 py-3.5">
-              <span className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-teal">
+            <div className="rounded-lg border border-twilight/10 bg-[#F7FAFC] px-4 py-3.5">
+              <span className="block font-body text-xs font-medium text-twilight/60">
                 {t("indicativeLabel")}
               </span>
-              <p className="mt-1 font-heading text-2xl text-twilight tabular-nums">
+              <p className="mt-1 font-heading text-2xl font-normal text-twilight tabular-nums">
                 € {estimateMin.toLocaleString("en-US")} – €{" "}
                 {estimateMax.toLocaleString("en-US")}
               </p>
@@ -698,11 +702,11 @@ export function SellLeadForm() {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="sell-message"
-                className="block font-body text-xs font-medium text-twilight"
+                className="block font-body text-xs font-medium text-twilight/85"
               >
                 {t("message")}
               </label>
-              <span className="font-body text-[11px] text-twilight/45 tabular-nums">
+              <span className="font-body text-xs tabular-nums text-twilight/45">
                 {message.length}/500
               </span>
             </div>
@@ -713,12 +717,12 @@ export function SellLeadForm() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={t("messagePlaceholder")}
-              className="mt-1.5 w-full resize-none rounded-xl border border-twilight/15 bg-[#F9FCFE] p-3.5 font-body text-[15px] text-twilight placeholder:text-twilight/35 transition-colors focus:border-teal focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full resize-none rounded-lg border border-twilight/15 bg-white p-3.5 font-body text-sm text-twilight placeholder:text-twilight/40 transition-colors duration-150 focus:border-twilight focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="flex cursor-pointer items-start gap-3 font-body text-xs leading-relaxed text-twilight/80">
+            <label className="flex cursor-pointer items-start gap-3 font-body text-xs leading-relaxed text-twilight/75">
               <input
                 type="checkbox"
                 checked={consent}
@@ -740,7 +744,6 @@ export function SellLeadForm() {
                 >
                   {t("privacyLink")}
                 </Link>
-                .
               </span>
             </label>
             {errors.consent && (
@@ -755,14 +758,16 @@ export function SellLeadForm() {
           )}
         </fieldset>
 
-        {/* Submit Button (44px+) */}
+        {/* Submit Button (44px) */}
         <div className="border-t border-twilight/10 pt-6">
           <button
             type="submit"
             disabled={status === "loading"}
-            className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-twilight px-7 font-body text-sm font-medium text-white transition-all hover:bg-twilight/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-twilight px-6 font-body text-sm font-medium text-white transition-colors duration-150 hover:bg-twilight/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {status === "loading" && <Loader2 className="h-4 w-4 animate-spin" />}
+            {status === "loading" && (
+              <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
+            )}
             {status === "loading" ? t("submitting") : t("submit")}
           </button>
         </div>
