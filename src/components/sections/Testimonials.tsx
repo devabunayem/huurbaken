@@ -5,7 +5,6 @@ import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { MOTION, useMotionProfile } from "@/lib/motion";
