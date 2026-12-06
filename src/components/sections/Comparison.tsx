@@ -28,10 +28,12 @@ function AnimatedCheck({
   delay,
   label,
   shouldReduceMotion,
+  isHighlight = false,
 }: {
   delay: number;
   label: string;
   shouldReduceMotion: boolean;
+  isHighlight?: boolean;
 }) {
   return (
     <m.span
@@ -53,7 +55,7 @@ function AnimatedCheck({
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="h-[18px] w-[18px] text-teal"
+        className={`h-[18px] w-[18px] ${isHighlight ? "text-surf" : "text-teal"}`}
         aria-hidden="true"
       >
         <m.path
@@ -91,6 +93,7 @@ export function Comparison() {
           delay={delay}
           label={t("yesLabel")}
           shouldReduceMotion={shouldReduceMotion}
+          isHighlight={col === "huurbaken"}
         />
       );
     }
@@ -144,7 +147,11 @@ export function Comparison() {
       );
     }
     return (
-      <span className="font-body text-[13px] font-medium text-twilight sm:text-[14px]">
+      <span
+        className={`font-body text-[13px] font-medium sm:text-[14px] ${
+          col === "huurbaken" ? "text-white" : "text-twilight"
+        }`}
+      >
         {t(`rows.${rowKey}.${col}`)}
       </span>
     );
@@ -197,7 +204,7 @@ export function Comparison() {
                 duration: scaleDuration(1),
                 ease: MOTION.ease,
               }}
-              className="pointer-events-none absolute inset-y-0 left-[41.1765%] w-[29.4118%] rounded-[14px] border-[1.5px] border-twilight bg-white"
+              className="pointer-events-none absolute inset-y-0 left-[41.1765%] w-[29.4118%] rounded-[14px] border-[1.5px] border-twilight bg-twilight"
             >
               <m.div
                 initial={{ opacity: 0 }}
@@ -207,7 +214,7 @@ export function Comparison() {
                   duration: scaleDuration(0.4),
                   delay: shouldReduceMotion ? 0 : 0.85,
                 }}
-                className="h-full w-full rounded-[14px] shadow-[0_8px_30px_rgba(3,4,94,0.06)]"
+                className="h-full w-full rounded-[14px] shadow-[0_12px_36px_rgba(3,4,94,0.22)]"
               />
             </m.div>
 
@@ -222,10 +229,10 @@ export function Comparison() {
                 {t("columns.feature")}
               </div>
               <div role="columnheader" className="px-3 text-center">
-                <div className="font-heading text-[22px] leading-tight text-twilight">
+                <div className="font-heading text-[22px] leading-tight text-white">
                   {t("columns.huurbaken")}
                 </div>
-                <div className="mt-1 font-body text-[12px] text-twilight/70">
+                <div className="mt-1 font-body text-[12px] text-white/75">
                   {t("columns.huurbakenSub")}
                 </div>
               </div>
@@ -244,7 +251,7 @@ export function Comparison() {
               <Reveal
                 key={row.key}
                 delay={idx * 0.08}
-                className={`relative z-10 grid h-[52px] grid-cols-[1.4fr_1fr_1fr] items-center transition-colors duration-200 hover:bg-cyan-100/40 ${
+                className={`relative z-10 grid h-[52px] grid-cols-[1.4fr_1fr_1fr] items-center transition-colors duration-200 hover:bg-cyan-100/20 ${
                   idx < rows.length - 1 ? "border-b border-twilight/10" : ""
                 }`}
               >
