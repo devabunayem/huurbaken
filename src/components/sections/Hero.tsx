@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal } from "@/components/motion/Reveal";
+import { ScrollVelocity } from "@/components/motion/ScrollVelocity";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TextRoll } from "@/components/motion/TextRoll";
 import { Link } from "@/i18n/navigation";
@@ -36,6 +37,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
   const [viewport, setViewport] = useState<ViewportSize | null>(null);
   const [textHidden, setTextHidden] = useState(false);
   const [isPinned, setIsPinned] = useState(false);
+  const [showVelocity, setShowVelocity] = useState(false);
 
   useEffect(() => {
     function updateViewport() {
@@ -63,6 +65,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
 
   useMotionValueEvent(p, "change", (latest) => {
     setTextHidden(latest > 0.35);
+    setShowVelocity(latest > 0.78);
     const pinnedNow = latest > 0.001 && latest < 0.999;
     setIsPinned(pinnedNow);
 
@@ -129,6 +132,9 @@ export function Hero({ hasHeroImage }: HeroProps) {
 
   const chip3Opacity = useTransform(p, [0.85, 0.95], [0, 1]);
   const chip3Y = useTransform(p, [0.85, 0.95], [24, 0]);
+
+  const velocityOpacity = useTransform(p, [0.78, 0.92], [0, 1]);
+  const velocityY = useTransform(p, [0.78, 0.92], [20, 0]);
 
   const chips = [
     { label: t("reveal.chip1"), opacity: chip1Opacity, y: chip1Y },
@@ -460,7 +466,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
             {/* Reveal layer on top of full-frame image */}
             <div
               data-surface="dark"
-              className="dark-surface pointer-events-none absolute inset-x-0 bottom-8 z-10 mx-auto flex max-w-4xl flex-col items-center gap-4 px-4 text-center sm:bottom-12 sm:px-6"
+              className="dark-surface pointer-events-none absolute inset-x-0 bottom-24 z-10 mx-auto flex max-w-4xl flex-col items-center gap-3 px-4 text-center sm:bottom-32 sm:gap-4 sm:px-6"
             >
               <m.p
                 style={{
@@ -487,6 +493,33 @@ export function Hero({ hasHeroImage }: HeroProps) {
                 ))}
               </div>
             </div>
+
+            {/* ScrollVelocity marquee anchored to the bottom of the full-screen hero photo */}
+            <m.div
+              style={{
+                opacity: velocityOpacity,
+                y: velocityY,
+              }}
+              className={`dark-surface absolute inset-x-0 bottom-3 z-20 pb-1 sm:bottom-5 ${
+                showVelocity ? "pointer-events-auto" : "pointer-events-none"
+              }`}
+            >
+              <ScrollVelocity
+                texts={[
+                  `${t("reveal.chip1")} • ${t("reveal.chip2")} • ${t("reveal.chip3")}`,
+                  t("reveal.eyebrow"),
+                ]}
+                velocity={55}
+                skewWithVelocity={8}
+                scaleWithVelocity={0.08}
+                outlineAlternate
+                fadeEdges
+                pauseOnHover
+                draggable
+                gap={24}
+                color="#FFFFFF"
+              />
+            </m.div>
           </m.div>
         </div>
 
