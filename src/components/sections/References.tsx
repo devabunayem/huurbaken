@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { m, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { m, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
@@ -43,9 +43,27 @@ export function References({ images }: ReferencesProps) {
   // and back out to white as the section leaves the viewport.
   const backdropOpacity = useTransform(
     smoothProgress,
-    [0.12, 0.28, 0.72, 0.88],
+    [0.08, 0.22, 0.78, 0.92],
     [0, 1, 1, 0]
   );
+
+  useMotionValueEvent(backdropOpacity, "change", (latest) => {
+    window.dispatchEvent(
+      new CustomEvent("huurbaken:deep-backdrop", {
+        detail: { active: latest > 0.4 },
+      })
+    );
+  });
+
+  useEffect(() => {
+    return () => {
+      window.dispatchEvent(
+        new CustomEvent("huurbaken:deep-backdrop", {
+          detail: { active: false },
+        })
+      );
+    };
+  }, []);
 
   return (
     <section

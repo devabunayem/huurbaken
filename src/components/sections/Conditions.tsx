@@ -101,6 +101,16 @@ export function Conditions() {
   const { shouldReduceMotion, largeY } = useMotionProfile();
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [onDark, setOnDark] = useState(false);
+
+  useEffect(() => {
+    function handleBackdrop(event: Event) {
+      const custom = event as CustomEvent<{ active?: boolean }>;
+      setOnDark(Boolean(custom.detail?.active));
+    }
+    window.addEventListener("huurbaken:deep-backdrop", handleBackdrop);
+    return () => window.removeEventListener("huurbaken:deep-backdrop", handleBackdrop);
+  }, []);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
@@ -142,16 +152,31 @@ export function Conditions() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:sticky md:top-[120px] md:col-span-5 md:self-start">
             <Reveal>
-              <Eyebrow>{t("eyebrow")}</Eyebrow>
+              <Eyebrow
+                className={cn(
+                  "transition-colors duration-300",
+                  onDark && "text-surf"
+                )}
+              >
+                {t("eyebrow")}
+              </Eyebrow>
             </Reveal>
             <SplitReveal
               as="h2"
               id="conditions-heading"
               text={t("title")}
-              className="mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight text-twilight"
+              className={cn(
+                "mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight transition-colors duration-300",
+                onDark ? "text-white" : "text-twilight"
+              )}
             />
             <Reveal delay={0.12}>
-              <p className="mt-4 font-body text-[15px] leading-[1.6] text-twilight/75 sm:text-[16px]">
+              <p
+                className={cn(
+                  "mt-4 font-body text-[15px] leading-[1.6] transition-colors duration-300 sm:text-[16px]",
+                  onDark ? "text-cyan-100/85" : "text-twilight/75"
+                )}
+              >
                 {t("body")}
               </p>
             </Reveal>
@@ -181,17 +206,32 @@ export function Conditions() {
                       transition={
                         shouldReduceMotion ? { duration: 0.2 } : MOTION.spring
                       }
-                      className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-100 text-teal transition-colors duration-300 group-hover/cond:bg-teal group-hover/cond:text-white"
+                      className={cn(
+                        "flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-300",
+                        onDark
+                          ? "bg-white/15 text-surf group-hover/cond:bg-surf group-hover/cond:text-twilight"
+                          : "bg-cyan-100 text-teal group-hover/cond:bg-teal group-hover/cond:text-white"
+                      )}
                     >
                       <ConditionIcon
                         itemKey={key}
                         shouldReduceMotion={shouldReduceMotion}
                       />
                     </m.div>
-                    <h3 className="mt-4 font-heading text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.1] text-twilight">
+                    <h3
+                      className={cn(
+                        "mt-4 font-heading text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.1] transition-colors duration-300",
+                        onDark ? "text-white" : "text-twilight"
+                      )}
+                    >
                       {t(`items.${key}.title`)}
                     </h3>
-                    <p className="mt-2.5 max-w-[460px] font-body text-[14px] leading-[1.6] text-twilight/75">
+                    <p
+                      className={cn(
+                        "mt-2.5 max-w-[460px] font-body text-[14px] leading-[1.6] transition-colors duration-300",
+                        onDark ? "text-cyan-100/85" : "text-twilight/75"
+                      )}
+                    >
                       {t(`items.${key}.description`)}
                     </p>
                   </Reveal>
