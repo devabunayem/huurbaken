@@ -1,4 +1,13 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { Conditions } from "@/components/sections/Conditions";
+import { Comparison } from "@/components/sections/Comparison";
+import { FinalCta } from "@/components/sections/FinalCta";
+import { Hero } from "@/components/sections/Hero";
+import { Process } from "@/components/sections/Process";
+import { References } from "@/components/sections/References";
+import { Stats } from "@/components/sections/Stats";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { resolvePublicAsset } from "@/lib/images";
 
 export default async function HomePage({
   params,
@@ -7,13 +16,29 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "pages.home" });
+
+  const hasHeroImage = Boolean(resolvePublicAsset("/images/hero.webp"));
+  const referenceImages = [
+    resolvePublicAsset("/images/ref-1.webp"),
+    resolvePublicAsset("/images/ref-2.webp"),
+    resolvePublicAsset("/images/ref-3.webp"),
+  ];
+  const testimonialImages = [
+    resolvePublicAsset("/images/testimonial-1.webp"),
+    resolvePublicAsset("/images/testimonial-2.webp"),
+    resolvePublicAsset("/images/testimonial-3.webp"),
+  ];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <h1 className="font-heading text-4xl font-semibold text-twilight sm:text-5xl">
-        {t("title")}
-      </h1>
-    </section>
+    <>
+      <Hero hasHeroImage={hasHeroImage} />
+      <Stats />
+      <Conditions />
+      <References images={referenceImages} />
+      <Process />
+      <Comparison />
+      <Testimonials images={testimonialImages} />
+      <FinalCta imageSrc={resolvePublicAsset("/images/cta-band.webp")} />
+    </>
   );
 }

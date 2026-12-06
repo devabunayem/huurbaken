@@ -1,8 +1,9 @@
-import { Fraunces, Inter } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 
-export const fraunces = Fraunces({
+export const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400"],
+  style: ["normal", "italic"],
   variable: "--font-heading",
   display: "swap",
 });

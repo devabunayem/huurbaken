@@ -1,4 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SellLeadForm } from "@/components/forms/SellLeadForm";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export default async function SellPage({
   params,
@@ -7,11 +10,15 @@ export default async function SellPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "pages.sell" });
+  const t = await getTranslations({ locale, namespace: "sellPage" });
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <h1 className="font-heading text-4xl font-semibold text-twilight">{t("title")}</h1>
+    <section className="bg-cyan-50 py-16 sm:py-24">
+      <div className="mx-auto max-w-2xl px-6 md:px-10">
+        <Eyebrow>{t("eyebrow")}</Eyebrow>
+        <SectionHeading className="mt-3">{t("title")}</SectionHeading>
+        <SellLeadForm />
+      </div>
     </section>
   );
 }

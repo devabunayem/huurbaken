@@ -7,15 +7,251 @@
     "home": "Home",
     "sell": "Verkopen",
     "about": "Over ons",
-    "contact": "Contact",
     "privacy": "Privacy",
-    "cta": "Laat gegevens achter"
+    "howItWorks": "Hoe het werkt",
+    "references": "Referenties",
+    "faq": "Veelgestelde vragen",
+    "contact": "Contact",
+    "cta": "Laat uw gegevens achter",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten"
   },
   "common": {
     "brand": "Huurbaken",
     "languageSwitch": "Taal wisselen",
     "skipToContent": "Ga naar inhoud",
     "footerCopyright": "© Huurbaken"
+  },
+  "hero": {
+    "eyebrow": "Directe koper, geen makelaar ertussen",
+    "h1a": "Verkoop uw verhuurde vastgoed",
+    "h1b": "zonder de huurovereenkomst te beëindigen",
+    "body": "Huurbaken koopt woningen en gebouwen met de huurder erin. U ontvangt één bod van een directe koper, een duidelijke planning en een notarisdatum waar u mee instemt. De huur blijft binnenkomen tot de sleutels worden overgedragen.",
+    "cta1": "Vraag een indicatief bod aan",
+    "cta2": "Hoe het werkt",
+    "imageAlt": "Verhuurde woning direct aangekocht door Huurbaken",
+    "reveal": {
+      "eyebrow": "Directe koper. Duidelijke planning. Notaris-gedekt.",
+      "chip1": "Eén direct bod",
+      "chip2": "Huurder blijft wonen",
+      "chip3": "Huur blijft doorlopen tot de overdracht"
+    }
+  },
+  "stats": {
+    "heading": "Kerncijfers",
+    "rows": {
+      "row1": {
+        "value": "142+",
+        "title": "Verhuurde panden aangekocht",
+        "description": "Woningen en gebouwen overgenomen met zittende huurder sinds 2019."
+      },
+      "row2": {
+        "value": "3",
+        "title": "Werkdagen",
+        "description": "Van uw eerste gesprek tot een schriftelijk indicatief bod in uw inbox."
+      },
+      "row3": {
+        "value": "100%",
+        "title": "Huurovereenkomsten voortgezet",
+        "description": "Geen enkele huurovereenkomst is opgezegd om een aankoop mogelijk te maken."
+      },
+      "row4": {
+        "value": "0",
+        "title": "Makelaarscourtage",
+        "description": "Wij kopen voor onze eigen portefeuille, dus u betaalt geen bemiddelingskosten."
+      }
+    }
+  },
+  "conditions": {
+    "eyebrow": "De voorwaarden",
+    "title": "Wat verkoop aan Huurbaken voor u betekent",
+    "body": "U behoudt de huurinkomsten tot aan de overdracht, en de koper neemt alle rechten en plichten uit de huurovereenkomst over.",
+    "items": {
+      "item1": {
+        "title": "De huurovereenkomst loopt gewoon door",
+        "description": "Dezelfde huurder, dezelfde voorwaarden. Geen opzegging, geen verhuizing te regelen en geen maandenlange leegstand."
+      },
+      "item2": {
+        "title": "Geen makelaarscourtage",
+        "description": "Geen advertenties, geen bezichtigingsrondes en geen factuur achteraf. Wij kopen voor eigen portefeuille, zonder verkoopkosten voor u."
+      },
+      "item3": {
+        "title": "Overdrachtskosten zijn voor ons",
+        "description": "De notaris- en kadasterkosten van de levering nemen wij voor onze rekening. De afgesproken koopsom is wat u ontvangt."
+      },
+      "item4": {
+        "title": "Een overdrachtsdatum waar u op kunt rekenen",
+        "description": "U bepaalt de streefdatum. Als de huurovereenkomst of stukken meer tijd vragen, melden wij dat vóór ondertekening, niet achteraf."
+      }
+    }
+  },
+  "references": {
+    "eyebrow": "Referenties",
+    "title": "Recent aangekocht",
+    "body": "Een selectie van verhuurde objecten die wij hebben overgenomen met behoud van de zittende huurder.",
+    "cta": "Bekijk alle",
+    "items": {
+      "item1": {
+        "title": "Herenhuis, Rotterdam",
+        "description": "Vierkamer-herenhuis met een huurder voor onbepaalde tijd. Zonder opzegging aangekocht; de huurder is gebleven.",
+        "alt": "Verhuurd herenhuis in Rotterdam"
+      },
+      "item2": {
+        "title": "Appartementencomplex, Apeldoorn",
+        "description": "Zes verhuurde appartementen binnen één VvE. Twee contracten in het eerste jaar onder ons eigendom verlengd.",
+        "alt": "Verhuurd appartementencomplex in Apeldoorn"
+      },
+      "item3": {
+        "title": "Eengezinswoning, Utrecht",
+        "description": "Woning op erfpachtgrond met een huurder die er elf jaar woont. Erfpachtvoorwaarden voorafgaand aan het bod afgewikkeld.",
+        "alt": "Verhuurde eengezinswoning in Utrecht"
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Hoe het werkt",
+    "title": "Van eerste gesprek tot notaris in vier stappen",
+    "body": "Elke stap heeft één verantwoordelijke en één datum. Waar een stap van de huurder afhangt, geven wij dat vóór ondertekening aan.",
+    "steps": {
+      "step1": {
+        "number": "01",
+        "title": "Een gesprek over het object",
+        "description": "U geeft het adres, de kale huur en de huurovereenkomst door. Vijftien minuten is meestal genoeg om te bepalen of wij kunnen kopen."
+      },
+      "step2": {
+        "number": "02",
+        "title": "Een indicatief bod binnen drie werkdagen",
+        "description": "Wij beoordelen het huurcontract, het huuroverzicht en de onderhoudshistorie en sturen een schriftelijk bod met de onderliggende aannames."
+      },
+      "step3": {
+        "number": "03",
+        "title": "Opname en definitief bod",
+        "description": "In overleg met de huurder bekijken wij het pand samen. Eventuele bevindingen worden vóór ondertekening verrekend, niet daarna."
+      },
+      "step4": {
+        "number": "04",
+        "title": "Levering bij de notaris",
+        "description": "U kiest de gewenste datum. De huur wordt tot de overdrachtsdatum verrekend en het huurcontract loopt door onder de nieuwe eigenaar."
+      }
+    }
+  },
+  "comparison": {
+    "eyebrow": "De vergelijking die u al maakt",
+    "title": "Direct aan ons verkopen, of via een makelaar?",
+    "body": "Beide routes zijn mogelijk. Het verschil zit in wie het huurrisico draagt, hoe lang u wacht en wat het u onder de streep kost.",
+    "yesLabel": "Ja",
+    "noLabel": "Nee",
+    "columns": {
+      "feature": "Wat er voor u verandert",
+      "huurbaken": "Huurbaken",
+      "huurbakenSub": "Directe koper, één bod",
+      "agent": "Verkoop via een makelaar",
+      "agentSub": "Openbare marktverkoop"
+    },
+    "rows": {
+      "row1": {
+        "label": "De huurder kan blijven wonen"
+      },
+      "row2": {
+        "label": "Courtage",
+        "huurbaken": "Geen",
+        "agent": "1,5–2% van de koopsom"
+      },
+      "row3": {
+        "label": "Tijd tot een schriftelijk bod"
+      },
+      "row4": {
+        "label": "Bezichtigingen en open dagen"
+      },
+      "row5": {
+        "label": "Overdrachtskosten"
+      },
+      "row6": {
+        "label": "Als de markt tijdens de verkoop draait"
+      }
+    }
+  },
+  "testimonials": {
+    "heading": "Wat verkopers zeggen",
+    "prevLabel": "Vorige klantervaring",
+    "nextLabel": "Volgende klantervaring",
+    "dotsLabel": "Navigatie klantervaringen",
+    "goToSlide": "Ga naar klantervaring {number}",
+    "items": {
+      "item1": {
+        "quote": "Onze huurder woonde er al negen jaar en kon zonder enige onderbreking blijven, terwijl de overdracht op onze gekozen datum plaatsvond.",
+        "name": "Hendrik van der Berg",
+        "role": "Particuliere verhuurder, Rotterdam",
+        "alt": "Portret van Hendrik van der Berg"
+      },
+      "item2": {
+        "quote": "Binnen drie werkdagen ontvingen wij een helder schriftelijk bod en voorkwamen wij maanden aan bezichtigingen en onzekerheid.",
+        "name": "Marlies Vermeer",
+        "role": "Vermeer Vastgoed Beheer, Utrecht",
+        "alt": "Portret van Marlies Vermeer"
+      },
+      "item3": {
+        "quote": "De huur liep door tot aan de afspraak bij de notaris en elke stap in de planning werd vooraf duidelijk gecommuniceerd.",
+        "name": "Pieter de Vries",
+        "role": "Portefeuille-eigenaar, Apeldoorn",
+        "alt": "Portret van Pieter de Vries"
+      }
+    }
+  },
+  "finalCta": {
+    "eyebrow": "Vrijblijvend, zonder makelaar",
+    "title": "Laat uw gegevens achter en ontvang een indicatief bod",
+    "body": "Vul het formulier in en wij bellen u binnen één werkdag. Een schriftelijk indicatief bod volgt binnen drie werkdagen. U zit nergens aan vast.",
+    "cta": "Laat uw gegevens achter",
+    "imageAlt": "Gevel van Nederlandse woonbebouwing",
+    "badgeText": "DIRECTE KOPER • GEEN MAKELAAR • NOTARIS-GEDEKTE OVERDRACHT • ",
+    "badgeLabel": "Vraag een indicatief bod aan"
+  },
+  "footer": {
+    "addressLabel": "Adres",
+    "addressValue": "Prinsengracht 210, 1016 HD Amsterdam",
+    "contactLabel": "Contact",
+    "email": "hello@huurbaken.nl",
+    "phone": "+31 20 123 45 67",
+    "copyright": "Huurbaken B.V. Alle rechten voorbehouden."
+  },
+  "sellPage": {
+    "eyebrow": "Indicatief bod",
+    "title": "Vraag een indicatief bod aan",
+    "stepLabel": "Stap {step} van 3",
+    "step1Title": "Objectgegevens",
+    "step2Title": "Huurgegevens & indicatie",
+    "step3Title": "Uw contactgegevens",
+    "address": "Straat en huisnummer",
+    "postcode": "Postcode",
+    "propertyType": "Type vastgoed",
+    "types": {
+      "house": "Woning",
+      "apartment": "Appartement",
+      "building": "Pand / complex"
+    },
+    "monthlyRent": "Kale maandhuur (€)",
+    "indicativeLabel": "Indicatieve bandbreedte",
+    "name": "Volledige naam",
+    "email": "E-mailadres",
+    "phone": "Telefoonnummer",
+    "consent": "Ik ga ermee akkoord dat Huurbaken contact met mij opneemt over mijn indicatief bod.",
+    "back": "Vorige",
+    "next": "Volgende",
+    "submit": "Aanvraag versturen",
+    "submitting": "Versturen...",
+    "submitted": "Verstuurd",
+    "requiredError": "Vul dit verplichte veld in.",
+    "emailError": "Vul een geldig e-mailadres in."
+  },
+  "thanksPage": {
+    "title": "Bedankt voor uw aanvraag",
+    "subtitle": "Wij hebben uw gegevens ontvangen en bellen u binnen één werkdag.",
+    "nextTitle": "Wat er nu gebeurt",
+    "step1": "Telefonisch contact binnen 1 werkdag om de gegevens door te nemen",
+    "step2": "Schriftelijk indicatief bod binnen 3 werkdagen",
+    "step3": "Gezamenlijke opname en levering bij de notaris op uw datum",
+    "backHome": "Terug naar home"
   },
   "pages": {
     "home": {

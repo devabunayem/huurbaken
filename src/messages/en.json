@@ -7,15 +7,251 @@
     "home": "Home",
     "sell": "Sell",
     "about": "About",
-    "contact": "Contact",
     "privacy": "Privacy",
-    "cta": "Leave your details"
+    "howItWorks": "How it works",
+    "references": "References",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "cta": "Leave your details",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "common": {
     "brand": "Huurbaken",
     "languageSwitch": "Switch language",
     "skipToContent": "Skip to content",
     "footerCopyright": "© Huurbaken"
+  },
+  "hero": {
+    "eyebrow": "Direct buyer, no agent in between",
+    "h1a": "Sell your rented property",
+    "h1b": "without ending the tenancy",
+    "body": "Huurbaken buys homes and buildings with the tenant staying in place. You get one offer from a direct buyer, a clear timeline and a notary date you agree to. The rent keeps coming in until the keys change hands.",
+    "cta1": "Request an indicative offer",
+    "cta2": "How it works",
+    "imageAlt": "Rented residential property acquired directly by Huurbaken",
+    "reveal": {
+      "eyebrow": "Direct buyer. Clear timeline. Notary-backed.",
+      "chip1": "One direct offer",
+      "chip2": "Tenant stays in place",
+      "chip3": "Rent continues until closing"
+    }
+  },
+  "stats": {
+    "heading": "Key figures",
+    "rows": {
+      "row1": {
+        "value": "142+",
+        "title": "Rented properties bought",
+        "description": "Homes and buildings taken over with the tenant staying in place since 2019."
+      },
+      "row2": {
+        "value": "3",
+        "title": "Working days",
+        "description": "From your first call to a written indicative offer in your inbox."
+      },
+      "row3": {
+        "value": "100%",
+        "title": "Leases continued",
+        "description": "No tenancy was ended to make a purchase work. Not one."
+      },
+      "row4": {
+        "value": "0",
+        "title": "Agency fee",
+        "description": "We buy for our own portfolio, so no commission is charged to you."
+      }
+    }
+  },
+  "conditions": {
+    "eyebrow": "The conditions",
+    "title": "What buying from Huurbaken means for you",
+    "body": "You keep the rent until the transfer, and the buyer takes on the obligations that come with the lease.",
+    "items": {
+      "item1": {
+        "title": "The lease simply continues",
+        "description": "Same tenant, same terms. No notice to give, no relocation to arrange and no months of standing empty."
+      },
+      "item2": {
+        "title": "No agency commission",
+        "description": "No listing, no viewing rounds, no invoice at the end. We buy for our own portfolio, so there is no seller's fee."
+      },
+      "item3": {
+        "title": "Transfer costs are ours",
+        "description": "The notary and land-registry costs of the transfer are for us. The price you agree is the price you receive."
+      },
+      "item4": {
+        "title": "A closing date you can plan around",
+        "description": "You set the target date. If the lease or the documents make it slower, we tell you before you sign, not after."
+      }
+    }
+  },
+  "references": {
+    "eyebrow": "References",
+    "title": "Recently bought",
+    "body": "A selection of rented properties we took over, with the tenant staying in place.",
+    "cta": "View all",
+    "items": {
+      "item1": {
+        "title": "Townhouse, Rotterdam",
+        "description": "Four-room townhouse with a tenant on an indefinite lease. Bought without notice, the tenant stayed.",
+        "alt": "Rented townhouse in Rotterdam"
+      },
+      "item2": {
+        "title": "Apartment complex, Apeldoorn",
+        "description": "Six rented apartments in one VvE. Two leases renewed in the first year under our ownership.",
+        "alt": "Rented apartment complex in Apeldoorn"
+      },
+      "item3": {
+        "title": "Family house, Utrecht",
+        "description": "House on leased land with a tenant of eleven years. Ground-lease terms were settled before the offer.",
+        "alt": "Rented family house in Utrecht"
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "How it works",
+    "title": "From first call to notary in four steps",
+    "body": "Every step has one owner and one date. Where a step depends on the tenant, we say so before you sign.",
+    "steps": {
+      "step1": {
+        "number": "01",
+        "title": "A call about the property",
+        "description": "You give us the address, the rent and the lease. Fifteen minutes is usually enough for us to tell you whether we can buy it."
+      },
+      "step2": {
+        "number": "02",
+        "title": "An indicative offer within three working days",
+        "description": "We work from the lease, the rent statement and the maintenance history, and put a number in writing with the assumptions behind it."
+      },
+      "step3": {
+        "number": "03",
+        "title": "Inspection and final offer",
+        "description": "Where the tenant agrees, we inspect together. Anything we find is settled before you sign, not after."
+      },
+      "step4": {
+        "number": "04",
+        "title": "Transfer at the notary",
+        "description": "You choose the target date. Rent is settled up to the transfer and the lease continues under the new owner."
+      }
+    }
+  },
+  "comparison": {
+    "eyebrow": "The comparison you are already making",
+    "title": "Selling to us, or listing with an agent?",
+    "body": "Both are legitimate routes. The difference is who carries the tenancy, how long you wait and what it costs you at the end.",
+    "yesLabel": "Yes",
+    "noLabel": "No",
+    "columns": {
+      "feature": "What changes for you",
+      "huurbaken": "Huurbaken",
+      "huurbakenSub": "Direct buyer, one offer",
+      "agent": "Listing with an agent",
+      "agentSub": "Open market sale"
+    },
+    "rows": {
+      "row1": {
+        "label": "The tenant can stay"
+      },
+      "row2": {
+        "label": "Commission",
+        "huurbaken": "None",
+        "agent": "1.5–2% of the price"
+      },
+      "row3": {
+        "label": "Time to a written offer"
+      },
+      "row4": {
+        "label": "Viewings and open days"
+      },
+      "row5": {
+        "label": "Transfer costs"
+      },
+      "row6": {
+        "label": "If the market shifts mid-sale"
+      }
+    }
+  },
+  "testimonials": {
+    "heading": "What sellers say",
+    "prevLabel": "Previous testimonial",
+    "nextLabel": "Next testimonial",
+    "dotsLabel": "Testimonial navigation",
+    "goToSlide": "Go to testimonial {number}",
+    "items": {
+      "item1": {
+        "quote": "Our tenant had lived there for nine years and stayed without a single disruption, while our transfer closed on the exact date we chose.",
+        "name": "Hendrik van der Berg",
+        "role": "Private landlord, Rotterdam",
+        "alt": "Portrait of Hendrik van der Berg"
+      },
+      "item2": {
+        "quote": "We received a clear written offer within three working days and avoided months of viewings or uncertainty.",
+        "name": "Marlies Vermeer",
+        "role": "Vermeer Vastgoed Beheer, Utrecht",
+        "alt": "Portrait of Marlies Vermeer"
+      },
+      "item3": {
+        "quote": "Rent kept arriving until the notary appointment, and every step in the timeline was communicated upfront.",
+        "name": "Pieter de Vries",
+        "role": "Portfolio owner, Apeldoorn",
+        "alt": "Portrait of Pieter de Vries"
+      }
+    }
+  },
+  "finalCta": {
+    "eyebrow": "No obligation, no agent",
+    "title": "Leave your details and get an indicative offer",
+    "body": "Fill in the form and we call you within one working day. A written indicative offer follows within three. You are not committing to anything.",
+    "cta": "Leave your details",
+    "imageAlt": "Dutch residential building facade",
+    "badgeText": "DIRECT BUYER • NO AGENT • NOTARY BACKED • ",
+    "badgeLabel": "Request an indicative offer"
+  },
+  "footer": {
+    "addressLabel": "Address",
+    "addressValue": "Prinsengracht 210, 1016 HD Amsterdam",
+    "contactLabel": "Contact",
+    "email": "hello@huurbaken.nl",
+    "phone": "+31 20 123 45 67",
+    "copyright": "Huurbaken B.V. All rights reserved."
+  },
+  "sellPage": {
+    "eyebrow": "Indicative offer",
+    "title": "Request an indicative offer",
+    "stepLabel": "Step {step} of 3",
+    "step1Title": "Property details",
+    "step2Title": "Rental & indicative range",
+    "step3Title": "Your contact details",
+    "address": "Street and house number",
+    "postcode": "Postcode",
+    "propertyType": "Property type",
+    "types": {
+      "house": "House",
+      "apartment": "Apartment",
+      "building": "Building"
+    },
+    "monthlyRent": "Monthly rent (€)",
+    "indicativeLabel": "Indicative offer range",
+    "name": "Full name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "consent": "I agree to be contacted regarding my indicative offer.",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit request",
+    "submitting": "Submitting...",
+    "submitted": "Submitted",
+    "requiredError": "Please fill in this required field.",
+    "emailError": "Please enter a valid email address."
+  },
+  "thanksPage": {
+    "title": "Thank you for your request",
+    "subtitle": "We have received your details and will call you within one working day.",
+    "nextTitle": "What happens next",
+    "step1": "Call within 1 working day to verify property details",
+    "step2": "Written indicative offer within 3 working days",
+    "step3": "Joint inspection & notary transfer on your chosen date",
+    "backHome": "Back to home"
   },
   "pages": {
     "home": {

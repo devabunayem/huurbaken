@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { fraunces, inter } from "@/lib/fonts";
+import { instrumentSerif, inter } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "Admin | Huurbaken",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="nl" className={`${fraunces.variable} ${inter.variable} h-full antialiased`}>
+    <html lang="nl" className={`${instrumentSerif.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full bg-bg text-ink font-body">{children}</body>
     </html>
   );
