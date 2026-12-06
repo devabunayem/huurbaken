@@ -389,13 +389,30 @@
       "submit": "Something went wrong while sending. Please try again."
     }
   },
+  "validation": {
+    "required": "Please fill in this field.",
+    "invalid_postcode": "Please check your postcode (for example 1234 AB).",
+    "invalid_email": "Please check your email address.",
+    "invalid_phone": "Please enter a valid phone number (9–20 digits).",
+    "unit_range": "Please enter between 1 and 99 units.",
+    "rent_range": "Please enter a valid monthly rent (up to €50,000).",
+    "max_length": "Maximum 500 characters.",
+    "consent_required": "Please tick the box so we can contact you.",
+    "too_many_requests": "You've sent several requests recently. Please try again in an hour.",
+    "server_error": "Something went wrong while sending. Please try again."
+  },
   "thanksPage": {
     "title": "Thank you for your request",
-    "subtitle": "We've received your details and will call you within one working day.",
+    "subtitle": "We received your details. We call you within one working day.",
+    "referenceLabel": "Your reference",
+    "copyRef": "Copy",
+    "copied": "Copied",
+    "estimateLabel": "Indicative offer range",
+    "estimateNote": "Indicative estimate based on your monthly rent. A formal written offer follows within 3 working days.",
     "nextTitle": "What happens next",
-    "step1": "A quick call within 1 working day to review your property",
-    "step2": "A clear written offer in your inbox within 3 working days",
-    "step3": "Walkthrough & notary closing on the date you choose",
+    "step1": "We call you within 1 working day to verify your property details",
+    "step2": "You receive a written offer within 3 working days",
+    "step3": "Walkthrough and notary transfer on the date you choose",
     "backHome": "Back to home"
   },
   "pages": {

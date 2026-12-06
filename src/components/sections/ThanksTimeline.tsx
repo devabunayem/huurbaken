@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { m } from "framer-motion";
+import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -12,7 +15,25 @@ const stepKeys = ["step1", "step2", "step3"] as const;
 
 export function ThanksTimeline() {
   const t = useTranslations("thanksPage");
+  const searchParams = useSearchParams();
   const { shouldReduceMotion, scaleDuration } = useMotionProfile();
+  const [copied, setCopied] = useState(false);
+
+  const refCode = searchParams.get("ref")?.trim() || null;
+  const minRaw = Number(searchParams.get("min"));
+  const maxRaw = Number(searchParams.get("max"));
+  const hasEstimate =
+    Number.isFinite(minRaw) &&
+    Number.isFinite(maxRaw) &&
+    minRaw > 0 &&
+    maxRaw >= minRaw;
+
+  function handleCopy() {
+    if (!refCode) return;
+    navigator.clipboard.writeText(refCode);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  }
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-20 md:px-10">
@@ -64,7 +85,59 @@ export function ThanksTimeline() {
         </Reveal>
       </div>
 
-      <div className="mt-14 rounded-2xl border border-twilight/10 bg-white p-6 sm:p-8">
+      {/* Reference & Indicative Estimate Card */}
+      {(refCode || hasEstimate) && (
+        <Reveal immediate delay={0.45}>
+          <div className="mt-10 rounded-2xl border border-twilight/10 bg-white p-6 shadow-xs sm:p-7">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              {refCode && (
+                <div>
+                  <span className="block font-body text-xs text-twilight/60">
+                    {t("referenceLabel")}
+                  </span>
+                  <div className="mt-1 flex items-center gap-3">
+                    <span className="font-mono text-xl font-semibold tracking-wide text-twilight">
+                      {refCode}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-twilight/15 bg-white px-2.5 font-body text-xs font-medium text-twilight transition-colors hover:bg-cyan-50"
+                    >
+                      {copied ? (
+                        <Check className="h-3.5 w-3.5 text-teal" strokeWidth={1.5} />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5 text-twilight/60" strokeWidth={1.5} />
+                      )}
+                      {copied ? t("copied") : t("copyRef")}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {hasEstimate && (
+                <div className="sm:text-right">
+                  <span className="block font-body text-xs text-twilight/60">
+                    {t("estimateLabel")}
+                  </span>
+                  <p className="mt-1 font-heading text-2xl text-twilight tabular-nums">
+                    € {minRaw.toLocaleString("en-US")} – €{" "}
+                    {maxRaw.toLocaleString("en-US")}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {hasEstimate && (
+              <p className="mt-4 border-t border-twilight/[0.08] pt-3 font-body text-xs text-twilight/60">
+                {t("estimateNote")}
+              </p>
+            )}
+          </div>
+        </Reveal>
+      )}
+
+      <div className="mt-8 rounded-2xl border border-twilight/10 bg-white p-6 sm:p-8">
         <h2 className="font-heading text-2xl text-twilight">{t("nextTitle")}</h2>
 
         <div className="relative mt-6 space-y-6 pl-7">
@@ -103,12 +176,12 @@ export function ThanksTimeline() {
             </Reveal>
           ))}
         </div>
-      </div>
 
-      <div className="mt-8 flex justify-center">
-        <ButtonLink href="/" variant="secondary">
-          <TextRoll label={t("backHome")} />
-        </ButtonLink>
+        <div className="mt-8">
+          <ButtonLink href="/" variant="secondary">
+            <TextRoll label={t("backHome")} />
+          </ButtonLink>
+        </div>
       </div>
     </div>
   );

@@ -3,29 +3,32 @@
 import { useEffect, useState } from "react";
 import { Building2, Check, Home, Landmark, Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, useRouter } from "@/i18n/navigation";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { Link, useRouter } from "@/i18n/navigation";
+import { computeIndicativeEstimate } from "@/lib/estimate";
 import { cn } from "@/lib/utils";
+import {
+  leadSubmissionSchema,
+  normalizePostcode,
+  POSTCODE_REGEX,
+} from "@/lib/validations/lead";
 
 type PropertyType = "house" | "apartment" | "building";
-type FieldErrors = Partial<
-  Record<
-    | "postcode"
-    | "houseNumber"
-    | "streetCity"
-    | "unitCount"
-    | "monthlyRent"
-    | "name"
-    | "email"
-    | "phone"
-    | "consent"
-    | "submit",
-    string
-  >
->;
+type FieldKey =
+  | "name"
+  | "phone"
+  | "email"
+  | "postcode"
+  | "houseNumber"
+  | "streetCity"
+  | "units"
+  | "monthlyRent"
+  | "consent"
+  | "submit";
 
-const POSTCODE_REGEX = /^[1-9][0-9]{3}\s?[A-Za-z]{2}$/;
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+type FieldErrors = Partial<Record<FieldKey, string>>;
+
+const DRAFT_KEY = "hb_sell_form_draft_v1";
 
 const PROPERTY_CARDS: { key: PropertyType; Icon: typeof Home }[] = [
   { key: "house", Icon: Home },
@@ -33,7 +36,7 @@ const PROPERTY_CARDS: { key: PropertyType; Icon: typeof Home }[] = [
   { key: "building", Icon: Landmark },
 ];
 
-function formatPostcode(raw: string): string {
+function formatPostcodeInput(raw: string): string {
   const cleaned = raw.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 6);
   if (cleaned.length > 4) {
     return `${cleaned.slice(0, 4)} ${cleaned.slice(4)}`;
@@ -41,15 +44,21 @@ function formatPostcode(raw: string): string {
   return cleaned;
 }
 
-function isValidPhone(raw: string): boolean {
-  const cleaned = raw.trim();
-  if (!/^[+\d\s()-]+$/.test(cleaned)) return false;
-  const digits = cleaned.replace(/\D/g, "");
-  return digits.length >= 9;
+function splitStreetCity(combined: string): { street: string; city: string } {
+  const trimmed = combined.trim();
+  const commaIdx = trimmed.lastIndexOf(",");
+  if (commaIdx > 0) {
+    return {
+      street: trimmed.slice(0, commaIdx).trim(),
+      city: trimmed.slice(commaIdx + 1).trim(),
+    };
+  }
+  return { street: trimmed, city: trimmed };
 }
 
 export function SellLeadForm() {
   const t = useTranslations("sellPage");
+  const tVal = useTranslations("validation");
   const locale = useLocale() === "nl" ? "nl" : "en";
   const router = useRouter();
 
@@ -74,20 +83,99 @@ export function SellLeadForm() {
   // 04: Tenant, rent, message & consent
   const [rentedOut, setRentedOut] = useState<"yes" | "no">("yes");
   const [monthlyRent, setMonthlyRent] = useState("");
-  const [leaseType, setLeaseType] = useState<"" | "indefinite" | "fixed" | "notSure">("");
+  const [leaseType, setLeaseType] = useState<"" | "indefinite" | "fixed" | "unsure">("");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
-  const [consentAt, setConsentAt] = useState<string | null>(null);
 
   // Hidden honeypot
   const [honeypot, setHoneypot] = useState("");
 
+  const [draftHydrated, setDraftHydrated] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
 
-  // Auto-lookup street & city via Dutch PDOK Locatieserver when postcode + houseNumber are valid
+  // Restore saved draft on mount
   useEffect(() => {
-    const pc = postcode.replace(/\s+/g, "");
+    queueMicrotask(() => {
+      try {
+        const raw = window.localStorage.getItem(DRAFT_KEY);
+        if (raw) {
+          const d = JSON.parse(raw) as Record<string, unknown>;
+          if (typeof d.name === "string") setName(d.name);
+          if (typeof d.phone === "string") setPhone(d.phone);
+          if (typeof d.email === "string") setEmail(d.email);
+          if (d.role === "owner" || d.role === "heir" || d.role === "other") setRole(d.role);
+          if (d.bestTime === "morning" || d.bestTime === "afternoon" || d.bestTime === "evening") {
+            setBestTime(d.bestTime);
+          }
+          if (typeof d.postcode === "string") setPostcode(d.postcode);
+          if (typeof d.houseNumber === "string") setHouseNumber(d.houseNumber);
+          if (typeof d.streetCity === "string") setStreetCity(d.streetCity);
+          if (d.propertyType === "house" || d.propertyType === "apartment" || d.propertyType === "building") {
+            setPropertyType(d.propertyType);
+          }
+          if (typeof d.unitCount === "string") setUnitCount(d.unitCount);
+          if (d.rentedOut === "yes" || d.rentedOut === "no") setRentedOut(d.rentedOut);
+          if (typeof d.monthlyRent === "string") setMonthlyRent(d.monthlyRent);
+          if (d.leaseType === "indefinite" || d.leaseType === "fixed" || d.leaseType === "unsure") {
+            setLeaseType(d.leaseType);
+          }
+          if (typeof d.message === "string") setMessage(d.message);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+      setDraftHydrated(true);
+    });
+  }, []);
+
+  // Auto-save progress to localStorage
+  useEffect(() => {
+    if (!draftHydrated) return;
+    try {
+      window.localStorage.setItem(
+        DRAFT_KEY,
+        JSON.stringify({
+          name,
+          phone,
+          email,
+          role,
+          bestTime,
+          postcode,
+          houseNumber,
+          streetCity,
+          propertyType,
+          unitCount,
+          rentedOut,
+          monthlyRent,
+          leaseType,
+          message,
+        })
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [
+    draftHydrated,
+    name,
+    phone,
+    email,
+    role,
+    bestTime,
+    postcode,
+    houseNumber,
+    streetCity,
+    propertyType,
+    unitCount,
+    rentedOut,
+    monthlyRent,
+    leaseType,
+    message,
+  ]);
+
+  // Auto-lookup street & city via Dutch PDOK Locatieserver
+  useEffect(() => {
+    const pc = normalizePostcode(postcode);
     const hn = houseNumber.trim();
     if (!POSTCODE_REGEX.test(pc) || !hn) {
       return;
@@ -131,107 +219,154 @@ export function SellLeadForm() {
   }, [postcode, houseNumber, streetTouched]);
 
   const parsedRent = Number(monthlyRent.replace(",", "."));
-  const hasValidRent =
-    rentedOut === "yes" &&
-    Number.isFinite(parsedRent) &&
-    parsedRent > 0 &&
-    parsedRent <= 50000;
+  const estimate = computeIndicativeEstimate(
+    propertyType,
+    rentedOut === "yes",
+    Number.isFinite(parsedRent) ? parsedRent : null
+  );
 
-  const estimateMin = hasValidRent
-    ? Math.round((parsedRent * 12 * 14) / 1000) * 1000
-    : null;
-  const estimateMax = hasValidRent
-    ? Math.round((parsedRent * 12 * 16.5) / 1000) * 1000
-    : null;
-
-  function validateAll(): boolean {
-    const nextErrors: FieldErrors = {};
-
-    if (!name.trim()) nextErrors.name = t("errors.name");
-    if (!isValidPhone(phone)) nextErrors.phone = t("errors.phone");
-    if (!EMAIL_REGEX.test(email.trim())) nextErrors.email = t("errors.email");
-
-    if (!POSTCODE_REGEX.test(postcode.trim())) {
-      nextErrors.postcode = t("errors.postcode");
+  function translateCode(code: string): string {
+    if (
+      code === "required" ||
+      code === "invalid_postcode" ||
+      code === "invalid_email" ||
+      code === "invalid_phone" ||
+      code === "unit_range" ||
+      code === "rent_range" ||
+      code === "max_length" ||
+      code === "consent_required" ||
+      code === "too_many_requests" ||
+      code === "server_error"
+    ) {
+      return tVal(code);
     }
-    if (!houseNumber.trim()) {
-      nextErrors.houseNumber = t("errors.houseNumber");
-    }
-    if (streetCity.trim().length < 2) {
-      nextErrors.streetCity = t("errors.streetCity");
-    }
+    return tVal("server_error");
+  }
 
-    if (propertyType === "building") {
-      const units = Number(unitCount);
-      if (!Number.isInteger(units) || units < 1 || units > 99) {
-        nextErrors.unitCount = t("errors.unitCount");
+  function focusFirstInvalid(errMap: FieldErrors) {
+    const idMap: Array<[FieldKey, string]> = [
+      ["name", "sell-name"],
+      ["phone", "sell-phone"],
+      ["email", "sell-email"],
+      ["postcode", "sell-postcode"],
+      ["houseNumber", "sell-house-number"],
+      ["streetCity", "sell-street-city"],
+      ["units", "sell-unit-count"],
+      ["monthlyRent", "sell-monthly-rent"],
+      ["consent", "sell-consent"],
+    ];
+    for (const [key, domId] of idMap) {
+      if (errMap[key]) {
+        document.getElementById(domId)?.focus();
+        break;
       }
     }
-
-    if (rentedOut === "yes") {
-      if (!Number.isFinite(parsedRent) || parsedRent <= 0 || parsedRent > 50000) {
-        nextErrors.monthlyRent = t("errors.monthlyRent");
-      }
-    }
-
-    if (!consent) {
-      nextErrors.consent = t("errors.consent");
-    }
-
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!validateAll()) return;
+    if (status === "loading" || status === "success") return;
 
+    const { street, city } = splitStreetCity(streetCity);
+    const payload = {
+      locale,
+      postcode,
+      houseNumber,
+      street,
+      city,
+      propertyType,
+      units: propertyType === "building" && unitCount ? Number(unitCount) : null,
+      isRented: rentedOut === "yes",
+      monthlyRent:
+        rentedOut === "yes" && monthlyRent.trim() !== "" ? parsedRent : null,
+      leaseType,
+      name,
+      email,
+      phone,
+      role,
+      bestTime,
+      message,
+      consent,
+      honeypot,
+    };
+
+    const parsed = leadSubmissionSchema.safeParse(payload);
+    if (!parsed.success) {
+      const nextErrors: FieldErrors = {};
+      for (const issue of parsed.error.issues) {
+        const rawKey = String(issue.path[0] || "submit");
+        const key: FieldKey =
+          rawKey === "street" || rawKey === "city"
+            ? "streetCity"
+            : (rawKey as FieldKey);
+        if (!nextErrors[key]) {
+          nextErrors[key] = translateCode(issue.message);
+        }
+      }
+      setErrors(nextErrors);
+      focusFirstInvalid(nextErrors);
+      return;
+    }
+
+    setErrors({});
     setStatus("loading");
-    const nowIso = new Date().toISOString();
 
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          postcode: postcode.trim(),
-          houseNumber: houseNumber.trim(),
-          streetCity: streetCity.trim(),
-          propertyType,
-          unitCount: propertyType === "building" ? Number(unitCount) : null,
-          rentedOut,
-          monthlyRent: rentedOut === "yes" ? parsedRent : null,
-          leaseType,
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          role,
-          bestTime,
-          message: message.trim(),
-          consent: true,
-          locale,
-          honeypot,
-          estimate_min: estimateMin,
-          estimate_max: estimateMax,
-          created_at: nowIso,
-          status: "new",
-          consent_at: consentAt || nowIso,
-        }),
+        body: JSON.stringify(payload),
       });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        reference?: string;
+        estimate?: { min: number; max: number } | null;
+        error?: string;
+        fieldErrors?: Record<string, string>;
+      };
 
       if (!res.ok) {
         setStatus("idle");
-        setErrors({ submit: t("errors.submit") });
+        if (res.status === 429) {
+          setErrors({ submit: tVal("too_many_requests") });
+          return;
+        }
+        if (data.fieldErrors) {
+          const serverFieldErrs: FieldErrors = {};
+          for (const [k, code] of Object.entries(data.fieldErrors)) {
+            const mappedKey: FieldKey =
+              k === "street" || k === "city" ? "streetCity" : (k as FieldKey);
+            serverFieldErrs[mappedKey] = translateCode(code);
+          }
+          setErrors(serverFieldErrs);
+          focusFirstInvalid(serverFieldErrs);
+          return;
+        }
+        setErrors({ submit: tVal("server_error") });
         return;
       }
 
+      try {
+        window.localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+
       setStatus("success");
+      const query: Record<string, string> = {};
+      if (data.reference) query.ref = data.reference;
+      if (data.estimate?.min && data.estimate?.max) {
+        query.min = String(data.estimate.min);
+        query.max = String(data.estimate.max);
+      }
+
       setTimeout(() => {
-        router.push("/thanks");
-      }, 450);
+        router.push({ pathname: "/thanks", query });
+      }, 350);
     } catch {
       setStatus("idle");
-      setErrors({ submit: t("errors.submit") });
+      setErrors({ submit: tVal("server_error") });
     }
   }
 
@@ -417,7 +552,7 @@ export function SellLeadForm() {
                 onChange={(e) => {
                   setStreetTouched(false);
                   setPdokStatus("idle");
-                  setPostcode(formatPostcode(e.target.value));
+                  setPostcode(formatPostcodeInput(e.target.value));
                   if (errors.postcode) {
                     setErrors((p) => ({ ...p, postcode: undefined }));
                   }
@@ -528,7 +663,7 @@ export function SellLeadForm() {
                   type="button"
                   onClick={() => {
                     setPropertyType(key);
-                    setErrors((p) => ({ ...p, unitCount: undefined }));
+                    setErrors((p) => ({ ...p, units: undefined }));
                   }}
                   className={cn(
                     "flex h-20 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border px-3 text-center transition-colors duration-150",
@@ -570,16 +705,16 @@ export function SellLeadForm() {
                 value={unitCount}
                 onChange={(e) => {
                   setUnitCount(e.target.value);
-                  if (errors.unitCount) {
-                    setErrors((p) => ({ ...p, unitCount: undefined }));
+                  if (errors.units) {
+                    setErrors((p) => ({ ...p, units: undefined }));
                   }
                 }}
                 placeholder={t("unitCountPlaceholder")}
                 className={inputBase}
               />
-              {errors.unitCount && (
+              {errors.units && (
                 <p className="mt-1.5 font-body text-xs text-amber-800">
-                  {errors.unitCount}
+                  {errors.units}
                 </p>
               )}
             </div>
@@ -678,7 +813,7 @@ export function SellLeadForm() {
                   value={leaseType}
                   onChange={(e) =>
                     setLeaseType(
-                      e.target.value as "" | "indefinite" | "fixed" | "notSure"
+                      e.target.value as "" | "indefinite" | "fixed" | "unsure"
                     )
                   }
                   className={inputBase}
@@ -686,20 +821,20 @@ export function SellLeadForm() {
                   <option value="">{t("leaseOptions.placeholder")}</option>
                   <option value="indefinite">{t("leaseOptions.indefinite")}</option>
                   <option value="fixed">{t("leaseOptions.fixed")}</option>
-                  <option value="notSure">{t("leaseOptions.notSure")}</option>
+                  <option value="unsure">{t("leaseOptions.notSure")}</option>
                 </select>
               </div>
             </div>
           )}
 
-          {estimateMin !== null && estimateMax !== null && (
+          {estimate && (
             <div className="rounded-lg border border-twilight/10 bg-[#F7FAFC] px-4 py-3.5">
               <span className="block font-body text-xs font-medium text-twilight/60">
                 {t("indicativeLabel")}
               </span>
               <p className="mt-1 font-heading text-2xl font-normal text-twilight tabular-nums">
-                € {estimateMin.toLocaleString("en-US")} – €{" "}
-                {estimateMax.toLocaleString("en-US")}
+                € {estimate.min.toLocaleString("en-US")} – €{" "}
+                {estimate.max.toLocaleString("en-US")}
               </p>
             </div>
           )}
@@ -730,12 +865,11 @@ export function SellLeadForm() {
           <div>
             <label className="flex cursor-pointer items-start gap-3 font-body text-xs leading-relaxed text-twilight/75">
               <input
+                id="sell-consent"
                 type="checkbox"
                 checked={consent}
                 onChange={(e) => {
-                  const checked = e.target.checked;
-                  setConsent(checked);
-                  setConsentAt(checked ? new Date().toISOString() : null);
+                  setConsent(e.target.checked);
                   if (errors.consent) {
                     setErrors((p) => ({ ...p, consent: undefined }));
                   }
@@ -760,7 +894,12 @@ export function SellLeadForm() {
           </div>
 
           {errors.submit && (
-            <p className="font-body text-xs text-amber-800">{errors.submit}</p>
+            <p
+              role="alert"
+              className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 font-body text-xs text-amber-900"
+            >
+              {errors.submit}
+            </p>
           )}
         </fieldset>
 

@@ -389,13 +389,30 @@
       "submit": "Er ging iets mis bij het verzenden. Probeer het nog eens."
     }
   },
+  "validation": {
+    "required": "Vul dit veld in.",
+    "invalid_postcode": "Controleer uw postcode (bijvoorbeeld 1234 AB).",
+    "invalid_email": "Controleer uw e-mailadres.",
+    "invalid_phone": "Vul een geldig telefoonnummer in (9–20 cijfers).",
+    "unit_range": "Vul een aantal tussen 1 en 99 in.",
+    "rent_range": "Vul een geldige maandhuur in (maximaal €50.000).",
+    "max_length": "Maximaal 500 tekens.",
+    "consent_required": "Vink het vakje aan zodat wij contact kunnen opnemen.",
+    "too_many_requests": "U heeft recent meerdere aanvragen verstuurd. Probeer het over een uur opnieuw.",
+    "server_error": "Er ging iets mis bij het verzenden. Probeer het nog eens."
+  },
   "thanksPage": {
     "title": "Bedankt voor uw aanvraag",
-    "subtitle": "Wij hebben uw gegevens ontvangen en bellen u binnen één werkdag.",
+    "subtitle": "Wij hebben uw gegevens ontvangen. Wij bellen u binnen één werkdag.",
+    "referenceLabel": "Uw referentienummer",
+    "copyRef": "Kopieer",
+    "copied": "Gekopieerd",
+    "estimateLabel": "Indicatieve bandbreedte",
+    "estimateNote": "Indicatieve schatting op basis van uw maandhuur. Een schriftelijk bod volgt binnen 3 werkdagen.",
     "nextTitle": "Wat er nu gebeurt",
-    "step1": "Telefonisch contact binnen 1 werkdag om de gegevens door te nemen",
-    "step2": "Schriftelijk indicatief bod binnen 3 werkdagen",
-    "step3": "Gezamenlijke opname en levering bij de notaris op uw datum",
+    "step1": "Wij bellen u binnen 1 werkdag om de gegevens door te nemen",
+    "step2": "U ontvangt binnen 3 werkdagen een schriftelijk bod",
+    "step3": "Gezamenlijke opname en overdracht bij de notaris op uw datum",
     "backHome": "Terug naar home"
   },
   "pages": {
