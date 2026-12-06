@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { m, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
@@ -27,43 +26,45 @@ export function References({ images }: ReferencesProps) {
   const t = useTranslations("references");
   const { isMobile, shouldReduceMotion } = useMotionProfile();
   const sectionRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 28,
-    mass: 0.3,
-  });
-
-  // Smoothly fade the full-screen deep twilight backdrop in as References enters
-  // and back out to white as the section leaves the viewport.
-  const backdropOpacity = useTransform(
-    smoothProgress,
-    [0.08, 0.22, 0.78, 0.92],
-    [0, 1, 1, 0]
-  );
-
-  useMotionValueEvent(backdropOpacity, "change", (latest) => {
-    window.dispatchEvent(
-      new CustomEvent("huurbaken:deep-backdrop", {
-        detail: { active: latest > 0.4 },
-      })
-    );
-  });
+  const [isDeepActive, setIsDeepActive] = useState(false);
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
+
+    function updateDeepState() {
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const active = rect.top < vh * 0.62 && rect.bottom > vh * 0.35;
+
+      setIsDeepActive((prev) => {
+        if (prev !== active) {
+          window.dispatchEvent(
+            new CustomEvent("huurbaken:deep-backdrop", {
+              detail: { active },
+            })
+          );
+        }
+        return active;
+      });
+    }
+
+    updateDeepState();
+    window.addEventListener("scroll", updateDeepState, { passive: true });
+    window.addEventListener("resize", updateDeepState, { passive: true });
     return () => {
+      window.removeEventListener("scroll", updateDeepState);
+      window.removeEventListener("resize", updateDeepState);
       window.dispatchEvent(
         new CustomEvent("huurbaken:deep-backdrop", {
           detail: { active: false },
         })
       );
     };
-  }, []);
+  }, [shouldReduceMotion]);
+
+  const showDark = shouldReduceMotion || isDeepActive;
 
   return (
     <section
@@ -76,26 +77,43 @@ export function References({ images }: ReferencesProps) {
       )}
     >
       {!shouldReduceMotion && (
-        <m.div
+        <div
           aria-hidden="true"
-          style={{ opacity: backdropOpacity }}
-          className="pointer-events-none fixed inset-0 z-0 bg-twilight"
+          className={cn(
+            "pointer-events-none fixed inset-0 z-0 bg-twilight transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            isDeepActive ? "opacity-100" : "opacity-0"
+          )}
         />
       )}
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-6 md:px-10">
         <div className="text-center">
           <Reveal>
-            <Eyebrow className="text-surf">{t("eyebrow")}</Eyebrow>
+            <Eyebrow
+              className={cn(
+                "transition-colors duration-500",
+                showDark ? "text-surf" : "text-twilight/70"
+              )}
+            >
+              {t("eyebrow")}
+            </Eyebrow>
           </Reveal>
           <SplitReveal
             as="h2"
             id="references-heading"
             text={t("title")}
-            className="mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight text-white"
+            className={cn(
+              "mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight transition-colors duration-500",
+              showDark ? "text-white" : "text-twilight"
+            )}
           />
           <Reveal delay={0.12}>
-            <p className="mx-auto mt-4 max-w-[460px] font-body text-[15px] leading-[1.6] text-cyan-100/85 sm:text-[16px]">
+            <p
+              className={cn(
+                "mx-auto mt-4 max-w-[460px] font-body text-[15px] leading-[1.6] transition-colors duration-500 sm:text-[16px]",
+                showDark ? "text-cyan-100/90" : "text-twilight/75"
+              )}
+            >
               {t("body")}
             </p>
           </Reveal>
@@ -137,7 +155,11 @@ export function References({ images }: ReferencesProps) {
         </div>
 
         <Reveal delay={0.15} className="mt-12 flex justify-center">
-          <ButtonLink href="/contact" variant="secondary" className="border-white/25 bg-white text-twilight hover:bg-cyan-100">
+          <ButtonLink
+            href="/contact"
+            variant="secondary"
+            className="border-white/25 bg-white text-twilight hover:bg-cyan-100"
+          >
             <TextRoll label={t("cta")} />
           </ButtonLink>
         </Reveal>

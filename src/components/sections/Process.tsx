@@ -82,7 +82,7 @@ export function Process() {
             <Reveal>
               <Eyebrow
                 className={cn(
-                  "transition-colors duration-300",
+                  "transition-colors duration-500",
                   onDark && "text-surf"
                 )}
               >
@@ -94,7 +94,7 @@ export function Process() {
               id="process-heading"
               text={t("title")}
               className={cn(
-                "mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight transition-colors duration-300",
+                "mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight transition-colors duration-500",
                 onDark ? "text-white" : "text-twilight"
               )}
             />
@@ -103,7 +103,7 @@ export function Process() {
             <Reveal delay={0.15}>
               <p
                 className={cn(
-                  "font-body text-[15px] leading-[1.6] transition-colors duration-300 sm:text-[16px] md:pt-7",
+                  "font-body text-[15px] leading-[1.6] transition-colors duration-500 sm:text-[16px] md:pt-7",
                   onDark ? "text-cyan-100/85" : "text-twilight/75"
                 )}
               >
@@ -118,14 +118,14 @@ export function Process() {
           <div
             aria-hidden="true"
             className={cn(
-              "absolute bottom-2 left-0 top-2 w-px transition-colors duration-300 md:left-12",
+              "absolute bottom-2 left-0 top-2 w-px transition-colors duration-500 md:left-12",
               onDark ? "bg-white/20" : "bg-twilight/15"
             )}
           >
             <m.div
               style={{ scaleY: shouldReduceMotion ? 1 : scrollYProgress }}
               className={cn(
-                "h-full w-full origin-top transition-colors duration-300",
+                "h-full w-full origin-top transition-colors duration-500",
                 onDark ? "bg-surf" : "bg-teal"
               )}
             />
@@ -150,7 +150,7 @@ export function Process() {
                     padZero={2}
                     duration={0.6}
                     className={cn(
-                      "font-heading text-[24px] transition-colors duration-300",
+                      "font-heading text-[24px] transition-colors duration-500",
                       onDark ? "text-white" : "text-twilight"
                     )}
                   />
@@ -160,14 +160,14 @@ export function Process() {
                     as="h3"
                     text={t(`steps.${key}.title`)}
                     className={cn(
-                      "font-heading text-[clamp(1.4rem,2.2vw,1.9rem)] leading-[1.15] transition-colors duration-300",
+                      "font-heading text-[clamp(1.4rem,2.2vw,1.9rem)] leading-[1.15] transition-colors duration-500",
                       onDark ? "text-white" : "text-twilight"
                     )}
                   />
                   <Reveal delay={0.1}>
                     <p
                       className={cn(
-                        "mt-2 font-body text-[14px] leading-[1.6] transition-colors duration-300",
+                        "mt-2 font-body text-[14px] leading-[1.6] transition-colors duration-500",
                         onDark ? "text-cyan-100/85" : "text-twilight/75"
                       )}
                     >

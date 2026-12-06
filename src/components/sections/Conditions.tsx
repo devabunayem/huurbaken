@@ -154,7 +154,7 @@ export function Conditions() {
             <Reveal>
               <Eyebrow
                 className={cn(
-                  "transition-colors duration-300",
+                  "transition-colors duration-500",
                   onDark && "text-surf"
                 )}
               >
@@ -166,14 +166,14 @@ export function Conditions() {
               id="conditions-heading"
               text={t("title")}
               className={cn(
-                "mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight transition-colors duration-300",
+                "mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight transition-colors duration-500",
                 onDark ? "text-white" : "text-twilight"
               )}
             />
             <Reveal delay={0.12}>
               <p
                 className={cn(
-                  "mt-4 font-body text-[15px] leading-[1.6] transition-colors duration-300 sm:text-[16px]",
+                  "mt-4 font-body text-[15px] leading-[1.6] transition-colors duration-500 sm:text-[16px]",
                   onDark ? "text-cyan-100/85" : "text-twilight/75"
                 )}
               >
@@ -207,7 +207,7 @@ export function Conditions() {
                         shouldReduceMotion ? { duration: 0.2 } : MOTION.spring
                       }
                       className={cn(
-                        "flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-300",
+                        "flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-500",
                         onDark
                           ? "bg-white/15 text-surf group-hover/cond:bg-surf group-hover/cond:text-twilight"
                           : "bg-cyan-100 text-teal group-hover/cond:bg-teal group-hover/cond:text-white"
@@ -220,7 +220,7 @@ export function Conditions() {
                     </m.div>
                     <h3
                       className={cn(
-                        "mt-4 font-heading text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.1] transition-colors duration-300",
+                        "mt-4 font-heading text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.1] transition-colors duration-500",
                         onDark ? "text-white" : "text-twilight"
                       )}
                     >
@@ -228,7 +228,7 @@ export function Conditions() {
                     </h3>
                     <p
                       className={cn(
-                        "mt-2.5 max-w-[460px] font-body text-[14px] leading-[1.6] transition-colors duration-300",
+                        "mt-2.5 max-w-[460px] font-body text-[14px] leading-[1.6] transition-colors duration-500",
                         onDark ? "text-cyan-100/85" : "text-twilight/75"
                       )}
                     >
