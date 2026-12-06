@@ -1,7 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { LazySection } from "@/components/motion/LazySection";
 
 const Conditions = dynamic(
   () => import("@/components/sections/Conditions").then((m) => m.Conditions),
@@ -47,31 +47,42 @@ export function LazyHomeSections({
   ctaImageSrc,
   showFaq,
 }: LazyHomeSectionsProps) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const mountRest = () => {
+      if (!cancelled) setReady(true);
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(mountRest, { timeout: 200 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+
+    const timer = window.setTimeout(mountRest, 120);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  if (!ready) {
+    return null;
+  }
+
   return (
     <>
-      <LazySection minHeight={640}>
-        <Conditions />
-      </LazySection>
-      <LazySection minHeight={680} anchorPrefix="references">
-        <References images={referenceImages} />
-      </LazySection>
-      <LazySection minHeight={620} anchorPrefix="how-it-works">
-        <Process />
-      </LazySection>
-      <LazySection minHeight={680}>
-        <Comparison />
-      </LazySection>
-      <LazySection minHeight={560}>
-        <Testimonials images={testimonialImages} avatars={testimonialAvatars} />
-      </LazySection>
-      {showFaq && (
-        <LazySection minHeight={640} anchorPrefix="faq">
-          <Faq />
-        </LazySection>
-      )}
-      <LazySection minHeight={520}>
-        <FinalCta imageSrc={ctaImageSrc} />
-      </LazySection>
+      <Conditions />
+      <References images={referenceImages} />
+      <Process />
+      <Comparison />
+      <Testimonials images={testimonialImages} avatars={testimonialAvatars} />
+      {showFaq && <Faq />}
+      <FinalCta imageSrc={ctaImageSrc} />
     </>
   );
 }

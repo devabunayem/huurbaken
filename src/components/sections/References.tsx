@@ -39,28 +39,21 @@ export function References({ images }: ReferencesProps) {
       }}
       className="relative scroll-mt-20 overflow-hidden pt-[clamp(170px,19vw,260px)] pb-[clamp(170px,19vw,260px)]"
     >
-      {/* Top white stepped-ridge overlay with soft Gaussian blur so the mesh gradient rises in a zig-zag/stepped contour */}
+      {/* Top white stepped-ridge overlay (GPU-composited layer for smooth Lenis scroll) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[220px] sm:h-[260px] md:h-[300px]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[220px] will-change-transform sm:h-[260px] md:h-[300px]"
+        style={{ transform: "translateZ(0)" }}
       >
         <svg
           viewBox="0 0 1440 260"
           preserveAspectRatio="none"
-          className="h-full w-full"
+          className="h-full w-full blur-[16px]"
         >
-          <defs>
-            <filter id="ref-ridge-blur-top" x="-10%" y="-20%" width="120%" height="150%">
-              <feGaussianBlur stdDeviation="18" />
-            </filter>
-          </defs>
-          {/* Solid top edge anchor so top 0px is 100% pure #FFFFFF */}
           <rect x="-40" y="-40" width="1520" height="56" fill="#FFFFFF" />
-          {/* Blurred rising stepped-ridge silhouette matching sketch */}
           <path
             d="M-60,-20 L1500,-20 L1500,52 L1440,56 L1120,148 L1120,76 L640,162 L640,104 L280,192 Q255,148 228,170 L-60,236 Z"
             fill="#FFFFFF"
-            filter="url(#ref-ridge-blur-top)"
           />
         </svg>
       </div>
@@ -138,27 +131,21 @@ export function References({ images }: ReferencesProps) {
         </Reveal>
       </div>
 
-      {/* Bottom white stepped-ridge overlay with soft Gaussian blur */}
+      {/* Bottom white stepped-ridge overlay (GPU-composited layer for smooth Lenis scroll) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[220px] sm:h-[260px] md:h-[300px]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[220px] will-change-transform sm:h-[260px] md:h-[300px]"
+        style={{ transform: "translateZ(0)" }}
       >
         <svg
           viewBox="0 0 1440 260"
           preserveAspectRatio="none"
-          className="h-full w-full"
+          className="h-full w-full blur-[16px]"
         >
-          <defs>
-            <filter id="ref-ridge-blur-bot" x="-10%" y="-30%" width="120%" height="150%">
-              <feGaussianBlur stdDeviation="18" />
-            </filter>
-          </defs>
           <path
             d="M-60,280 L1500,280 L1500,24 L1120,118 L1120,56 L640,148 L640,92 L280,182 Q255,138 228,160 L-60,224 Z"
             fill="#FFFFFF"
-            filter="url(#ref-ridge-blur-bot)"
           />
-          {/* Solid bottom edge anchor so bottom 0px is 100% pure #FFFFFF */}
           <rect x="-40" y="242" width="1520" height="58" fill="#FFFFFF" />
         </svg>
       </div>
