@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 36" fill="none">
-  <rect y="2" width="32" height="32" rx="8" fill="#03045E"/>
-  <path d="M16 7.5L7.5 15.5V27.5H24.5V15.5L16 7.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="13" y="17.5" width="6" height="6" rx="1.5" fill="#00B4D8"/>
-  <circle cx="16" cy="12.8" r="1.25" fill="#CAF0F8"/>
-  <text x="42" y="25" fill="#03045E" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="-0.02em">Huurbaken</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 44" fill="none">
+  <g transform="translate(-12 -13.5) scale(0.068)">
+    <path fill="#000752" d="M246 751H777L819 792H204L246 751Z"/>
+    <path fill="#000752" d="M284 517L351 474V752H284V517Z"/>
+    <path fill="#000752" d="M375 374L436 336V752H375V374Z"/>
+    <path fill="#000752" d="M461 232L668 361V546L616 516V394L512 331V752H461V232Z"/>
+    <path fill="#000752" d="M538 500L743 620V752H692V648L591 588V752H538V500Z"/>
+    <circle cx="645" cy="670.5" r="33" fill="#00A5D9"/>
+  </g>
+  <text x="52" y="30" fill="#000752" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="-0.02em">Huurbaken</text>
 </svg>
