@@ -39,11 +39,11 @@ export function References({ images }: ReferencesProps) {
     mass: 0.3,
   });
 
-  // Smoothly fade the full-screen light cyan-100 backdrop in as References enters
+  // Smoothly fade the full-screen deep twilight backdrop in as References enters
   // and back out to white as the section leaves the viewport.
   const backdropOpacity = useTransform(
     smoothProgress,
-    [0.08, 0.25, 0.75, 0.92],
+    [0.12, 0.28, 0.72, 0.88],
     [0, 1, 1, 0]
   );
 
@@ -54,30 +54,30 @@ export function References({ images }: ReferencesProps) {
       aria-labelledby="references-heading"
       className={cn(
         "relative scroll-mt-20 py-[clamp(80px,10vw,140px)]",
-        shouldReduceMotion ? "bg-cyan-100" : "bg-transparent"
+        shouldReduceMotion ? "bg-twilight" : "bg-transparent"
       )}
     >
       {!shouldReduceMotion && (
         <m.div
           aria-hidden="true"
           style={{ opacity: backdropOpacity }}
-          className="pointer-events-none fixed inset-0 z-0 bg-cyan-100"
+          className="pointer-events-none fixed inset-0 z-0 bg-twilight"
         />
       )}
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-6 md:px-10">
         <div className="text-center">
           <Reveal>
-            <Eyebrow>{t("eyebrow")}</Eyebrow>
+            <Eyebrow className="text-surf">{t("eyebrow")}</Eyebrow>
           </Reveal>
           <SplitReveal
             as="h2"
             id="references-heading"
             text={t("title")}
-            className="mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight text-twilight"
+            className="mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight text-white"
           />
           <Reveal delay={0.12}>
-            <p className="mx-auto mt-4 max-w-[460px] font-body text-[15px] leading-[1.6] text-twilight/75 sm:text-[16px]">
+            <p className="mx-auto mt-4 max-w-[460px] font-body text-[15px] leading-[1.6] text-cyan-100/85 sm:text-[16px]">
               {t("body")}
             </p>
           </Reveal>
@@ -119,7 +119,7 @@ export function References({ images }: ReferencesProps) {
         </div>
 
         <Reveal delay={0.15} className="mt-12 flex justify-center">
-          <ButtonLink href="/contact" variant="secondary" className="bg-white hover:bg-white/90">
+          <ButtonLink href="/contact" variant="secondary" className="border-white/25 bg-white text-twilight hover:bg-cyan-100">
             <TextRoll label={t("cta")} />
           </ButtonLink>
         </Reveal>
