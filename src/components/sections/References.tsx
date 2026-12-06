@@ -31,24 +31,18 @@ export function References({ images }: ReferencesProps) {
       aria-labelledby="references-heading"
       style={{
         background: [
-          "radial-gradient(ellipse 75% 28% at 18% 30%, rgba(0, 180, 216, 0.22) 0%, transparent 70%)",
-          "radial-gradient(ellipse 70% 30% at 85% 58%, rgba(0, 119, 182, 0.36) 0%, transparent 70%)",
-          "radial-gradient(ellipse 80% 25% at 32% 80%, rgba(0, 180, 216, 0.16) 0%, transparent 70%)",
-          "linear-gradient(180deg, #FFFFFF 0%, #CAF0F8 5%, #00B4D8 10%, #0077B6 15%, #03045E 21%, #03045E 79%, #0077B6 85%, #00B4D8 90%, #CAF0F8 95%, #FFFFFF 100%)",
+          "radial-gradient(ellipse 75% 28% at 18% 30%, rgba(0, 180, 216, 0.24) 0%, transparent 70%)",
+          "radial-gradient(ellipse 70% 30% at 85% 58%, rgba(0, 119, 182, 0.38) 0%, transparent 70%)",
+          "radial-gradient(ellipse 80% 25% at 32% 80%, rgba(0, 180, 216, 0.18) 0%, transparent 70%)",
+          "linear-gradient(180deg, #CAF0F8 0%, #00B4D8 9%, #0077B6 16%, #03045E 24%, #03045E 76%, #0077B6 84%, #00B4D8 91%, #CAF0F8 100%)",
         ].join(", "),
       }}
-      className="relative scroll-mt-20 overflow-hidden pt-[clamp(140px,16vw,230px)] pb-[clamp(140px,16vw,230px)]"
+      className="relative scroll-mt-20 overflow-hidden pt-[clamp(170px,19vw,260px)] pb-[clamp(170px,19vw,260px)]"
     >
-      {/* Top organic blurred wave mesh (fades to transparent at top & bottom edges = zero hard seams) */}
+      {/* Top white stepped-ridge overlay with soft Gaussian blur so the mesh gradient rises in a zig-zag/stepped contour */}
       <div
         aria-hidden="true"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 22%, black 74%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 22%, black 74%, transparent 100%)",
-        }}
-        className="pointer-events-none absolute inset-x-0 top-0 h-[240px] sm:h-[290px] md:h-[340px]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[220px] sm:h-[260px] md:h-[300px]"
       >
         <svg
           viewBox="0 0 1440 260"
@@ -56,29 +50,17 @@ export function References({ images }: ReferencesProps) {
           className="h-full w-full"
         >
           <defs>
-            <filter id="ref-mesh-top" x="-15%" y="-25%" width="130%" height="150%">
-              <feGaussianBlur stdDeviation="22" />
+            <filter id="ref-ridge-blur-top" x="-10%" y="-20%" width="120%" height="150%">
+              <feGaussianBlur stdDeviation="18" />
             </filter>
-            <linearGradient id="ref-wave-a" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#CAF0F8" stopOpacity="0.45" />
-              <stop offset="50%" stopColor="#00B4D8" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#0077B6" stopOpacity="0.7" />
-            </linearGradient>
-            <linearGradient id="ref-wave-b" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#00B4D8" stopOpacity="0.3" />
-              <stop offset="55%" stopColor="#0077B6" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#03045E" stopOpacity="0.75" />
-            </linearGradient>
           </defs>
+          {/* Solid top edge anchor so top 0px is 100% pure #FFFFFF */}
+          <rect x="-40" y="-40" width="1520" height="56" fill="#FFFFFF" />
+          {/* Blurred rising stepped-ridge silhouette matching sketch */}
           <path
-            d="M-80,50 C260,150 560,0 880,76 C1160,142 1340,36 1520,84 L1520,260 L-80,260 Z"
-            fill="url(#ref-wave-a)"
-            filter="url(#ref-mesh-top)"
-          />
-          <path
-            d="M-80,108 C300,32 640,174 980,98 C1220,44 1390,114 1520,126 L1520,260 L-80,260 Z"
-            fill="url(#ref-wave-b)"
-            filter="url(#ref-mesh-top)"
+            d="M-60,-20 L1500,-20 L1500,52 L1440,56 L1120,148 L1120,76 L640,162 L640,104 L280,192 Q255,148 228,170 L-60,236 Z"
+            fill="#FFFFFF"
+            filter="url(#ref-ridge-blur-top)"
           />
         </svg>
       </div>
@@ -156,16 +138,10 @@ export function References({ images }: ReferencesProps) {
         </Reveal>
       </div>
 
-      {/* Bottom organic blurred wave mesh (fades to transparent at top & bottom edges = zero hard seams) */}
+      {/* Bottom white stepped-ridge overlay with soft Gaussian blur */}
       <div
         aria-hidden="true"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 26%, black 78%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to bottom, transparent 0%, black 26%, black 78%, transparent 100%)",
-        }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[240px] sm:h-[290px] md:h-[340px]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[220px] sm:h-[260px] md:h-[300px]"
       >
         <svg
           viewBox="0 0 1440 260"
@@ -173,30 +149,17 @@ export function References({ images }: ReferencesProps) {
           className="h-full w-full"
         >
           <defs>
-            <filter id="ref-mesh-bot" x="-15%" y="-25%" width="130%" height="150%">
-              <feGaussianBlur stdDeviation="22" />
+            <filter id="ref-ridge-blur-bot" x="-10%" y="-30%" width="120%" height="150%">
+              <feGaussianBlur stdDeviation="18" />
             </filter>
-            <linearGradient id="ref-wave-c" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0077B6" stopOpacity="0.7" />
-              <stop offset="50%" stopColor="#00B4D8" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#CAF0F8" stopOpacity="0.45" />
-            </linearGradient>
-            <linearGradient id="ref-wave-d" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#03045E" stopOpacity="0.65" />
-              <stop offset="55%" stopColor="#00B4D8" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#CAF0F8" stopOpacity="0.3" />
-            </linearGradient>
           </defs>
           <path
-            d="M-80,0 L1520,0 L1520,176 C1200,118 900,224 560,154 C280,96 80,192 -80,150 Z"
-            fill="url(#ref-wave-c)"
-            filter="url(#ref-mesh-bot)"
+            d="M-60,280 L1500,280 L1500,24 L1120,118 L1120,56 L640,148 L640,92 L280,182 Q255,138 228,160 L-60,224 Z"
+            fill="#FFFFFF"
+            filter="url(#ref-ridge-blur-bot)"
           />
-          <path
-            d="M-80,0 L1520,0 L1520,118 C1180,186 840,74 500,136 C260,180 60,104 -80,92 Z"
-            fill="url(#ref-wave-d)"
-            filter="url(#ref-mesh-bot)"
-          />
+          {/* Solid bottom edge anchor so bottom 0px is 100% pure #FFFFFF */}
+          <rect x="-40" y="242" width="1520" height="58" fill="#FFFFFF" />
         </svg>
       </div>
     </section>
