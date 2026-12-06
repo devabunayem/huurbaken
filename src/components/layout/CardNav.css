@@ -277,6 +277,59 @@
   gap: 2px 16px;
 }
 
+/* Instant SSR/pre-hydration mobile layout to prevent desktop-to-mobile flash */
+@media (max-width: 639px) {
+  .card-nav .card-nav__bar {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .card-nav .card-nav__logo {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    padding-left: 10px;
+  }
+
+  .card-nav .card-nav__actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    padding-right: 4px;
+  }
+
+  .card-nav .card-nav__actions .card-nav__cta {
+    display: none;
+  }
+
+  .card-nav .card-nav__menu {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    padding: 0 10px;
+  }
+
+  .card-nav .card-nav__menu-label {
+    display: none;
+  }
+
+  .card-nav .card-nav__cards {
+    flex-direction: column;
+  }
+
+  .card-nav .card-nav__card {
+    flex: none;
+    min-height: 0;
+    gap: 10px;
+    padding: 14px 14px 12px;
+  }
+
+  .card-nav .card-nav__links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+  }
+}
+
 .card-nav__card[data-tinted] {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),

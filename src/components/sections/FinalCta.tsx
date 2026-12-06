@@ -1,13 +1,23 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TextRoll } from "@/components/motion/TextRoll";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { WorldMap } from "@/components/ui/map";
 import { Link } from "@/i18n/navigation";
+
+const WorldMap = dynamic(
+  () => import("@/components/ui/map").then((mod) => mod.WorldMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="aspect-[2/1] w-full rounded-2xl bg-cyan-100/20" />
+    ),
+  }
+);
 
 interface FinalCtaProps {
   imageSrc?: string;

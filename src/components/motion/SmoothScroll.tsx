@@ -9,6 +9,12 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (shouldReduceMotion) return;
+    if (
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 768
+    ) {
+      return;
+    }
 
     let lenisInstance: Lenis | null = null;
     let cancelled = false;

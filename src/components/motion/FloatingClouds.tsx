@@ -31,8 +31,9 @@ export function FloatingClouds() {
           alt=""
           width={2400}
           height={1000}
+          sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 580px"
           priority
-          className="h-auto w-full object-contain drop-shadow-[0_12px_28px_rgba(0,119,182,0.08)]"
+          className="h-auto w-full object-contain sm:drop-shadow-[0_12px_28px_rgba(0,119,182,0.08)]"
         />
       </m.div>
 
@@ -55,7 +56,8 @@ export function FloatingClouds() {
           alt=""
           width={1600}
           height={800}
-          className="h-auto w-full object-contain drop-shadow-[0_12px_28px_rgba(0,119,182,0.08)]"
+          sizes="(max-width: 640px) 300px, (max-width: 1024px) 440px, 540px"
+          className="h-auto w-full object-contain sm:drop-shadow-[0_12px_28px_rgba(0,119,182,0.08)]"
         />
       </m.div>
     </div>

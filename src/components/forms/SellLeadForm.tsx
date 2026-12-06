@@ -235,7 +235,7 @@ export function SellLeadForm() {
   }
 
   const inputBase =
-    "mt-1.5 h-11 w-full rounded-lg border border-twilight/15 bg-white px-3.5 font-body text-sm text-twilight placeholder:text-twilight/40 transition-colors duration-150 focus:border-twilight focus:outline-none";
+    "mt-1.5 h-11 w-full rounded-lg border border-twilight/15 bg-white px-3.5 font-body text-base text-twilight placeholder:text-twilight/40 transition-colors duration-150 focus:border-twilight focus:outline-none sm:text-sm";
 
   return (
     <div className="mt-8 rounded-2xl border border-twilight/10 bg-white p-6 shadow-sm sm:p-8">
@@ -717,7 +717,7 @@ export function SellLeadForm() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={t("messagePlaceholder")}
-              className="mt-1.5 w-full resize-none rounded-lg border border-twilight/15 bg-white p-3.5 font-body text-sm text-twilight placeholder:text-twilight/40 transition-colors duration-150 focus:border-twilight focus:outline-none"
+              className="mt-1.5 w-full resize-none rounded-lg border border-twilight/15 bg-white p-3.5 font-body text-base text-twilight placeholder:text-twilight/40 transition-colors duration-150 focus:border-twilight focus:outline-none sm:text-sm"
             />
           </div>
 
