@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Huurbaken",
-    "description": "Huurbaken"
+    "description": "Sell your rented property directly to Huurbaken while your tenant stays in place."
   },
   "nav": {
     "home": "Home",
@@ -9,7 +9,7 @@
     "about": "About",
     "privacy": "Privacy",
     "howItWorks": "How it works",
-    "references": "References",
+    "references": "Recent purchases",
     "faq": "FAQ",
     "contact": "Contact",
     "cta": "Contact us",
@@ -18,12 +18,12 @@
     "menuWord": "Menu",
     "closeWord": "Close",
     "cardNav": {
-      "sellTitle": "Selling",
-      "sellDesc": "Direct offer with the tenant staying in place.",
-      "aboutTitle": "Huurbaken",
-      "aboutDesc": "How we buy, references and answers.",
+      "sellTitle": "Sell your property",
+      "sellDesc": "Get a direct offer while your tenant stays in place.",
+      "aboutTitle": "About Huurbaken",
+      "aboutDesc": "How we work, past purchases, and common questions.",
       "contactTitle": "Contact",
-      "contactDesc": "Speak directly with our acquisition team.",
+      "contactDesc": "Talk directly with our buying team.",
       "contactPage": "Contact page"
     }
   },
@@ -34,180 +34,180 @@
     "footerCopyright": "© Huurbaken"
   },
   "hero": {
-    "eyebrow": "Direct buyer, no agent in between",
+    "eyebrow": "Direct buyer • No agent needed",
     "h1a": "Sell your rented property",
-    "h1b": "without ending the tenancy",
-    "body": "Huurbaken buys homes and buildings with the tenant staying in place. You get one offer from a direct buyer, a clear timeline and a notary date you agree to. The rent keeps coming in until the keys change hands.",
-    "cta1": "Request an indicative offer",
-    "cta2": "How it works",
+    "h1b": "while your tenant stays",
+    "body": "We buy rented homes and apartment buildings directly from landlords. You get one fair written offer, a clear timeline, and a closing date that works for you—while your rent keeps coming in.",
+    "cta1": "Request a free offer",
+    "cta2": "See how it works",
     "imageAlt": "Historic canal houses at blue hour with lit windows",
     "reveal": {
       "eyebrow": "Direct buyer. Clear timeline. Notary-backed.",
-      "statementLine1": "The tenant stays.",
-      "statementLine2": "The keys change hands.",
+      "statementLine1": "Your tenant stays.",
+      "statementLine2": "You get paid.",
       "chip1": "One direct offer",
       "chip2": "Tenant stays in place",
       "chip3": "Rent continues until closing",
       "statValue": "142+",
       "statLabel": "rented properties bought",
-      "cta": "Request an indicative offer"
+      "cta": "Request a free offer"
     }
   },
   "stats": {
-    "heading": "Key figures",
+    "heading": "By the numbers",
     "rows": {
       "row1": {
         "value": "142+",
         "title": "Rented properties bought",
-        "description": "Homes and buildings taken over with the tenant staying in place since 2019."
+        "description": "Homes and buildings purchased directly from landlords since 2019, with every tenant staying put."
       },
       "row2": {
         "value": "3",
         "title": "Working days",
-        "description": "From your first call to a written indicative offer in your inbox."
+        "description": "From our first phone call to a clear, written offer in your inbox."
       },
       "row3": {
         "value": "100%",
-        "title": "Leases continued",
-        "description": "No tenancy was ended to make a purchase work. Not one."
+        "title": "Tenants kept their home",
+        "description": "We have never ended a lease to complete a purchase. Not once."
       },
       "row4": {
         "value": "0",
-        "title": "Agency fee",
-        "description": "We buy for our own portfolio, so no commission is charged to you."
+        "title": "Agency fees",
+        "description": "We buy directly for our own portfolio, so you never pay a broker commission."
       }
     }
   },
   "conditions": {
-    "eyebrow": "The conditions",
-    "title": "What buying from Huurbaken means for you",
-    "body": "You keep the rent until the transfer, and the buyer takes on the obligations that come with the lease.",
+    "eyebrow": "What to expect",
+    "title": "What selling to Huurbaken means for you",
+    "body": "You keep collecting rent until closing day, and we take over the property along with the existing lease.",
     "items": {
       "item1": {
-        "title": "The lease simply continues",
-        "description": "Same tenant, same terms. No notice to give, no relocation to arrange and no months of standing empty."
+        "title": "Your tenant stays in place",
+        "description": "Same tenant, same lease terms. No eviction notices, no relocation hassle, and no months of lost rent."
       },
       "item2": {
-        "title": "No agency commission",
-        "description": "No listing, no viewing rounds, no invoice at the end. We buy for our own portfolio, so there is no seller's fee."
+        "title": "Zero agency fees",
+        "description": "No public listings, no endless viewings, and no surprise invoices. We buy directly for our own portfolio."
       },
       "item3": {
-        "title": "Transfer costs are ours",
-        "description": "The notary and land-registry costs of the transfer are for us. The price you agree is the price you receive."
+        "title": "We cover transfer costs",
+        "description": "We pay all notary and land-registry fees. The price we agree on is the exact amount you receive."
       },
       "item4": {
-        "title": "A closing date you can plan around",
-        "description": "You set the target date. If the lease or the documents make it slower, we tell you before you sign, not after."
+        "title": "You pick the closing date",
+        "description": "Choose a handover date that suits you. If anything in the lease affects timing, we tell you upfront before you sign."
       }
     }
   },
   "references": {
-    "eyebrow": "References",
+    "eyebrow": "Recent purchases",
     "title": "Recently bought",
-    "body": "A selection of rented properties we took over, with the tenant staying in place.",
+    "body": "A few of the rented homes we bought directly from landlords—with every tenant staying right where they are.",
     "cta": "View all",
     "items": {
       "item1": {
         "title": "Townhouse, Rotterdam",
-        "description": "Four-room townhouse with a tenant on an indefinite lease. Bought without notice, the tenant stayed.",
+        "description": "Four-room townhouse with a long-term tenant. Purchased directly from the landlord with zero disruption to the tenant.",
         "alt": "Brick townhouse in Rotterdam with a tenant living in it"
       },
       "item2": {
-        "title": "Apartment complex, Apeldoorn",
-        "description": "Six rented apartments in one VvE. Two leases renewed in the first year under our ownership.",
+        "title": "Apartment building, Apeldoorn",
+        "description": "Six rented apartments in one VvE. We took over all leases and renewed two within our first year.",
         "alt": "Six-unit brick apartment block in Apeldoorn"
       },
       "item3": {
-        "title": "Family house, Utrecht",
-        "description": "House on leased land with a tenant of eleven years. Ground-lease terms were settled before the offer.",
+        "title": "Family home, Utrecht",
+        "description": "Family home on leasehold land with a tenant of 11 years. We settled all ground-lease details upfront before making our offer.",
         "alt": "Family house in Utrecht with a front garden"
       }
     }
   },
   "process": {
     "eyebrow": "How it works",
-    "title": "From first call to notary in four steps",
-    "body": "Every step has one owner and one date. Where a step depends on the tenant, we say so before you sign.",
+    "title": "From first call to closing in four simple steps",
+    "body": "Clear steps, one dedicated contact person, and no surprises along the way.",
     "steps": {
       "step1": {
         "number": "01",
-        "title": "A call about the property",
-        "description": "You give us the address, the rent and the lease. Fifteen minutes is usually enough for us to tell you whether we can buy it."
+        "title": "Tell us about your property",
+        "description": "Share the address, current rent, and lease details. A 15-minute call is usually all we need to see if it's a fit."
       },
       "step2": {
         "number": "02",
-        "title": "An indicative offer within three working days",
-        "description": "We work from the lease, the rent statement and the maintenance history, and put a number in writing with the assumptions behind it."
+        "title": "Get a written offer in 3 working days",
+        "description": "We review your lease, rental income, and maintenance history, then send you a clear written offer with full transparency."
       },
       "step3": {
         "number": "03",
-        "title": "Inspection and final offer",
-        "description": "Where the tenant agrees, we inspect together. Anything we find is settled before you sign, not after."
+        "title": "Quick walkthrough & final offer",
+        "description": "With your tenant's permission, we visit the property together. Everything is agreed in writing before you sign."
       },
       "step4": {
         "number": "04",
-        "title": "Transfer at the notary",
-        "description": "You choose the target date. Rent is settled up to the transfer and the lease continues under the new owner."
+        "title": "Smooth handover at the notary",
+        "description": "You choose the closing date. You keep the rent right up to transfer day, and we seamlessly take over the lease."
       }
     }
   },
   "comparison": {
-    "eyebrow": "The comparison you are already making",
-    "title": "Selling to us, or listing with an agent?",
-    "body": "Both are legitimate routes. The difference is who carries the tenancy, how long you wait and what it costs you at the end.",
+    "eyebrow": "Compare your options",
+    "title": "Sell directly to us, or list with an agent?",
+    "body": "Both routes can get your property sold. The real difference is whether your tenant can stay, how fast you get certainty, and what you pay in fees.",
     "yesLabel": "Yes",
     "noLabel": "No",
     "columns": {
-      "feature": "What changes for you",
+      "feature": "What matters to you",
       "huurbaken": "Huurbaken",
-      "huurbakenSub": "Direct buyer, one offer",
-      "agent": "Listing with an agent",
-      "agentSub": "Open market sale"
+      "huurbakenSub": "Direct buyer, one clear offer",
+      "agent": "Real estate agent",
+      "agentSub": "Open-market sale"
     },
     "rows": {
       "row1": {
-        "label": "The tenant can stay"
+        "label": "Your tenant can stay in the home"
       },
       "row2": {
-        "label": "Commission",
-        "huurbaken": "None",
-        "agent": "1.5–2% of the price"
+        "label": "Sales commission",
+        "huurbaken": "None (€0)",
+        "agent": "1.5–2% of sale price"
       },
       "row3": {
-        "label": "Time to a written offer"
+        "label": "Written offer within 3 working days"
       },
       "row4": {
-        "label": "Viewings and open days"
+        "label": "No public viewings or open houses"
       },
       "row5": {
-        "label": "Transfer costs"
+        "label": "Official notary-handled transfer"
       },
       "row6": {
-        "label": "If the market shifts mid-sale"
+        "label": "Rent continues until closing day"
       }
     }
   },
   "testimonials": {
-    "heading": "What sellers say",
+    "heading": "What landlords say",
     "prevLabel": "Previous testimonial",
     "nextLabel": "Next testimonial",
     "dotsLabel": "Testimonial navigation",
     "goToSlide": "Go to testimonial {number}",
     "items": {
       "item1": {
-        "quote": "Our tenant had lived there for nine years and stayed without a single disruption, while our transfer closed on the exact date we chose.",
+        "quote": "Our tenant had lived there for nine years and didn't have to move at all. Everything closed at the notary on the exact date we picked.",
         "name": "Hendrik van der Berg",
         "role": "Private landlord, Rotterdam",
         "alt": "Portrait of {name}, property owner"
       },
       "item2": {
-        "quote": "We received a clear written offer within three working days and avoided months of viewings or uncertainty.",
+        "quote": "We received a clear written offer within three working days—saving us months of viewings, paperwork, and uncertainty.",
         "name": "Marlies Vermeer",
         "role": "Vermeer Vastgoed Beheer, Utrecht",
         "alt": "Portrait of {name}, property owner"
       },
       "item3": {
-        "quote": "Rent kept arriving until the notary appointment, and every step in the timeline was communicated upfront.",
+        "quote": "Rent kept coming in right up to the notary appointment, and every step of the timeline was explained clearly from day one.",
         "name": "Pieter de Vries",
         "role": "Portfolio owner, Apeldoorn",
         "alt": "Portrait of {name}, property owner"
@@ -216,48 +216,48 @@
   },
   "faq": {
     "eyebrow": "FAQ",
-    "title": "Questions owners ask first",
-    "intro": "Short answers. For anything specific to your lease, call us and we will tell you straight away.",
+    "title": "Common questions from landlords",
+    "intro": "Straightforward answers to what owners ask us most. Have a specific question about your lease? Give us a call and we'll help right away.",
     "cta": "Contact us",
     "items": [
       {
-        "q": "Does my tenant have to leave?",
-        "a": "No. The lease continues with the same tenant and the same terms. The buyer takes over the landlord's obligations from the transfer date."
+        "q": "Does my tenant have to move out?",
+        "a": "No. Your tenant stays on the exact same lease terms. From the transfer date, we simply step in as the new landlord."
       },
       {
-        "q": "Do I pay any commission or fees?",
-        "a": "No agency commission and no listing costs. The notary and land-registry costs of the transfer are for us. The price you agree is the price you receive."
+        "q": "Do I pay any commission or hidden fees?",
+        "a": "Never. There are no agency commissions or listing fees, and we cover the notary and land-registry transfer costs. The price we agree on is what you receive."
       },
       {
-        "q": "How fast will I get an offer?",
-        "a": "We call you within one working day. A written indicative offer follows within three working days."
+        "q": "How quickly will I receive an offer?",
+        "a": "We'll call you within one working day after you reach out, and send a clear written offer within three working days."
       },
       {
-        "q": "Is the indicative offer binding?",
-        "a": "No. It is based on the lease, the rent statement and the maintenance history, with the assumptions written out. You commit to nothing until you agree to a final offer."
+        "q": "Am I committed if I request an offer?",
+        "a": "Not at all. Our initial offer is completely free and non-binding. We explain how we calculated it, and you only commit if you decide to sign the final agreement."
       },
       {
-        "q": "Which properties do you buy?",
-        "a": "Rented homes, apartment buildings and single units within a VvE, as long as there is a tenant in place."
+        "q": "What types of properties do you buy?",
+        "a": "We buy rented houses, apartment buildings, and individual rented apartments within a VvE—as long as there is a tenant in place."
       },
       {
-        "q": "What happens to the rent before the transfer?",
-        "a": "You keep collecting the rent until the transfer date. It is settled up at the notary."
+        "q": "Who gets the rent before the closing date?",
+        "a": "You do. You keep collecting the full rent right up to the day of the notary transfer, and it's settled cleanly at closing."
       },
       {
-        "q": "Will you contact my tenant?",
-        "a": "Only when the tenant's cooperation is needed, for example for an inspection. We agree timing and wording with you first."
+        "q": "Will you contact my tenant directly?",
+        "a": "Only when needed, such as to schedule a quick inspection. We always agree on the timing and message with you first."
       }
     ]
   },
   "finalCta": {
-    "eyebrow": "No obligation, no agent",
-    "title": "Leave your details and get an indicative offer",
-    "body": "Fill in the form and we call you within one working day. A written indicative offer follows within three. You are not committing to anything.",
-    "cta": "Contact us",
+    "eyebrow": "Free & non-binding • No agent",
+    "title": "Share your details for a free written offer",
+    "body": "Leave your property details below and we'll call you within one working day, followed by a written offer within three. No strings attached.",
+    "cta": "Request a free offer",
     "imageAlt": "Dutch residential building facade",
     "badgeText": "DIRECT BUYER • NO AGENT • NOTARY BACKED • ",
-    "badgeLabel": "Request an indicative offer"
+    "badgeLabel": "Request a free offer"
   },
   "footer": {
     "addressLabel": "Address",
@@ -268,11 +268,11 @@
     "copyright": "Huurbaken B.V. All rights reserved."
   },
   "sellPage": {
-    "eyebrow": "Indicative offer",
-    "title": "Request an indicative offer",
+    "eyebrow": "Free offer",
+    "title": "Request a no-obligation offer",
     "stepLabel": "Step {step} of 3",
     "step1Title": "Property details",
-    "step2Title": "Rental & indicative range",
+    "step2Title": "Rental income & estimated range",
     "step3Title": "Your contact details",
     "address": "Street and house number",
     "postcode": "Postcode",
@@ -283,11 +283,11 @@
       "building": "Building"
     },
     "monthlyRent": "Monthly rent (€)",
-    "indicativeLabel": "Indicative offer range",
+    "indicativeLabel": "Estimated offer range",
     "name": "Full name",
     "email": "Email address",
     "phone": "Phone number",
-    "consent": "I agree to be contacted regarding my indicative offer.",
+    "consent": "I agree that Huurbaken may contact me about my property offer.",
     "back": "Back",
     "next": "Next",
     "submit": "Submit request",
@@ -298,11 +298,11 @@
   },
   "thanksPage": {
     "title": "Thank you for your request",
-    "subtitle": "We have received your details and will call you within one working day.",
+    "subtitle": "We've received your details and will call you within one working day.",
     "nextTitle": "What happens next",
-    "step1": "Call within 1 working day to verify property details",
-    "step2": "Written indicative offer within 3 working days",
-    "step3": "Joint inspection & notary transfer on your chosen date",
+    "step1": "A quick call within 1 working day to review your property",
+    "step2": "A clear written offer in your inbox within 3 working days",
+    "step3": "Walkthrough & notary closing on the date you choose",
     "backHome": "Back to home"
   },
   "pages": {
