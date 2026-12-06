@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireAdminApi } from "@/lib/admin/auth";
 import type { LeadRecord } from "@/lib/admin/types";
+import { getDb } from "@/lib/db/mongodb";
 
 function escapeCsvCell(value: unknown): string {
   if (value === null || value === undefined) return "";
@@ -19,73 +20,73 @@ export async function GET(request: NextRequest) {
   const auth = await requireAdminApi();
   if ("error" in auth) return auth.error;
 
-  const { supabase } = auth;
   const sp = request.nextUrl.searchParams;
-
   const idsParam = sp.get("ids");
-  const status = sp.get("status");
-  const propertyType = sp.get("propertyType");
-  const locale = sp.get("locale");
-  const tenantStatus = sp.get("tenantStatus");
-  const minRent = sp.get("minRent");
-  const search = sp.get("search")?.trim();
-  const range = sp.get("range") || "all";
-
-  let query = supabase
-    .from("leads")
-    .select("*")
-    .order("created_at", { ascending: false });
+  const filter: Record<string, unknown> = {};
 
   if (idsParam) {
     const ids = idsParam
       .split(",")
       .map((id) => id.trim())
-      .filter((id) => /^[0-9a-f-]{36}$/i.test(id));
+      .filter(Boolean);
     if (ids.length > 0) {
-      query = query.in("id", ids);
+      filter.id = { $in: ids };
     }
   } else {
+    const status = sp.get("status");
     if (status && ["new", "contacted", "closed"].includes(status)) {
-      query = query.eq("status", status);
+      filter.status = status;
     }
+    const propertyType = sp.get("propertyType");
     if (
       propertyType &&
       ["house", "apartment", "building"].includes(propertyType)
     ) {
-      query = query.eq("property_type", propertyType);
+      filter.property_type = propertyType;
     }
+    const locale = sp.get("locale");
     if (locale && ["nl", "en"].includes(locale)) {
-      query = query.eq("locale", locale);
+      filter.locale = locale;
     }
+    const tenantStatus = sp.get("tenantStatus");
     if (tenantStatus && ["rented", "empty"].includes(tenantStatus)) {
-      query = query.eq("tenant_status", tenantStatus);
+      filter.tenant_status = tenantStatus;
     }
-    if (minRent && !Number.isNaN(Number(minRent))) {
-      query = query.gte("monthly_rent", Number(minRent));
+    const minRent = sp.get("minRent");
+    if (minRent && !Number.isNaN(Number(minRent)) && Number(minRent) > 0) {
+      filter.monthly_rent = { $gte: Number(minRent) };
     }
+    const range = sp.get("range") || "all";
     if (range === "7d" || range === "30d") {
       const days = range === "7d" ? 7 : 30;
       const since = new Date(Date.now() - days * 86400000).toISOString();
-      query = query.gte("created_at", since);
+      filter.created_at = { $gte: since };
     }
+    const search = sp.get("search")?.trim();
     if (search) {
-      const safe = search.replace(/[%_,]/g, "");
-      if (safe) {
-        query = query.or(
-          `name.ilike.%${safe}%,address.ilike.%${safe}%,email.ilike.%${safe}%,postcode.ilike.%${safe}%`
-        );
-      }
+      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = { $regex: escaped, $options: "i" };
+      filter.$or = [
+        { name: regex },
+        { address: regex },
+        { email: regex },
+        { postcode: regex },
+        { reference: regex },
+      ];
     }
   }
 
-  const { data, error } = await query.limit(2000);
-  if (error) {
-    return NextResponse.json({ error: "Export failed" }, { status: 500 });
-  }
+  const db = await getDb();
+  const rows = (await db
+    .collection("leads")
+    .find(filter, { projection: { _id: 0 } })
+    .sort({ created_at: -1 })
+    .limit(2000)
+    .toArray()) as unknown as LeadRecord[];
 
-  const rows = (data || []) as LeadRecord[];
   const headers = [
     "id",
+    "reference",
     "created_at",
     "status",
     "name",
@@ -119,9 +120,7 @@ export async function GET(request: NextRequest) {
     ),
   ];
 
-  // UTF-8 with BOM for clean Excel opening
-  const bom = "\uFEFF";
-  const csvBody = bom + csvLines.join("\r\n");
+  const csvBody = "\uFEFF" + csvLines.join("\r\n");
 
   return new NextResponse(csvBody, {
     status: 200,

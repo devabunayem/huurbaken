@@ -1,6 +1,8 @@
+import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { requireAdminApi } from "@/lib/admin/auth";
 import { bulkUpdateLeadsSchema } from "@/lib/admin/schemas";
+import { getDb } from "@/lib/db/mongodb";
 
 const ALLOWED_SORT_COLS = new Set([
   "created_at",
@@ -11,142 +13,136 @@ const ALLOWED_SORT_COLS = new Set([
   "property_type",
 ]);
 
-export async function GET(request: NextRequest) {
-  const auth = await requireAdminApi();
-  if ("error" in auth) return auth.error;
-
-  const { supabase } = auth;
-  const sp = request.nextUrl.searchParams;
-  const mode = sp.get("mode") || "list";
-
-  // Count by status across the whole table (for sidebar badge & tabs)
-  const [
-    { count: allCount },
-    { count: newCount },
-    { count: contactedCount },
-    { count: closedCount },
-  ] = await Promise.all([
-    supabase.from("leads").select("*", { count: "exact", head: true }),
-    supabase
-      .from("leads")
-      .select("*", { count: "exact", head: true })
-      .eq("status", "new"),
-    supabase
-      .from("leads")
-      .select("*", { count: "exact", head: true })
-      .eq("status", "contacted"),
-    supabase
-      .from("leads")
-      .select("*", { count: "exact", head: true })
-      .eq("status", "closed"),
-  ]);
-
-  const counts = {
-    all: allCount ?? 0,
-    new: newCount ?? 0,
-    contacted: contactedCount ?? 0,
-    closed: closedCount ?? 0,
-  };
-
-  if (mode === "overview") {
-    const range = sp.get("range") || "30d";
-    const { data: allLeads, error } = await supabase
-      .from("leads")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(2000);
-
-    if (error) {
-      return NextResponse.json(
-        { error: "Could not load leads" },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({
-      counts,
-      leads: allLeads || [],
-      range,
-    });
-  }
-
-  // Server-side paginated Leads list
-  const page = Math.max(1, Number(sp.get("page") || "1"));
-  const pageSize = 25;
-  const from = (page - 1) * pageSize;
-  const to = from + pageSize - 1;
+function buildFilterQuery(sp: URLSearchParams) {
+  const filter: Record<string, unknown> = {};
 
   const status = sp.get("status");
-  const propertyType = sp.get("propertyType");
-  const locale = sp.get("locale");
-  const tenantStatus = sp.get("tenantStatus");
-  const minRent = sp.get("minRent");
-  const range = sp.get("range") || "all";
-  const search = sp.get("search")?.trim();
-  const sortByRaw = sp.get("sortBy") || "created_at";
-  const sortBy = ALLOWED_SORT_COLS.has(sortByRaw) ? sortByRaw : "created_at";
-  const sortDir = sp.get("sortDir") === "asc";
-
-  let query = supabase
-    .from("leads")
-    .select("*", { count: "exact" })
-    .order(sortBy, { ascending: sortDir });
-
   if (status && ["new", "contacted", "closed"].includes(status)) {
-    query = query.eq("status", status);
+    filter.status = status;
   }
+
+  const propertyType = sp.get("propertyType");
   if (
     propertyType &&
     ["house", "apartment", "building"].includes(propertyType)
   ) {
-    query = query.eq("property_type", propertyType);
+    filter.property_type = propertyType;
   }
+
+  const locale = sp.get("locale");
   if (locale && ["nl", "en"].includes(locale)) {
-    query = query.eq("locale", locale);
+    filter.locale = locale;
   }
+
+  const tenantStatus = sp.get("tenantStatus");
   if (tenantStatus && ["rented", "empty"].includes(tenantStatus)) {
-    query = query.eq("tenant_status", tenantStatus);
+    filter.tenant_status = tenantStatus;
   }
+
+  const minRent = sp.get("minRent");
   if (minRent && !Number.isNaN(Number(minRent)) && Number(minRent) > 0) {
-    query = query.gte("monthly_rent", Number(minRent));
+    filter.monthly_rent = { $gte: Number(minRent) };
   }
+
+  const range = sp.get("range") || "all";
   if (range === "7d" || range === "30d") {
     const days = range === "7d" ? 7 : 30;
     const since = new Date(Date.now() - days * 86400000).toISOString();
-    query = query.gte("created_at", since);
+    filter.created_at = { $gte: since };
   }
+
+  const search = sp.get("search")?.trim();
   if (search) {
-    const safe = search.replace(/[%_,]/g, "");
-    if (safe) {
-      query = query.or(
-        `name.ilike.%${safe}%,address.ilike.%${safe}%,email.ilike.%${safe}%,postcode.ilike.%${safe}%`
-      );
-    }
+    const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = { $regex: escaped, $options: "i" };
+    filter.$or = [
+      { name: regex },
+      { address: regex },
+      { email: regex },
+      { postcode: regex },
+      { reference: regex },
+    ];
   }
 
-  const { data, count, error } = await query.range(from, to);
+  return filter;
+}
 
-  if (error) {
+export async function GET(request: NextRequest) {
+  const auth = await requireAdminApi();
+  if ("error" in auth) return auth.error;
+
+  try {
+    const db = await getDb();
+    const leadsCol = db.collection("leads");
+    const sp = request.nextUrl.searchParams;
+    const mode = sp.get("mode") || "list";
+
+    const [allCount, newCount, contactedCount, closedCount] = await Promise.all(
+      [
+        leadsCol.countDocuments({}),
+        leadsCol.countDocuments({ status: "new" }),
+        leadsCol.countDocuments({ status: "contacted" }),
+        leadsCol.countDocuments({ status: "closed" }),
+      ]
+    );
+
+    const counts = {
+      all: allCount,
+      new: newCount,
+      contacted: contactedCount,
+      closed: closedCount,
+    };
+
+    if (mode === "overview") {
+      const range = sp.get("range") || "30d";
+      const leads = await leadsCol
+        .find({}, { projection: { _id: 0 } })
+        .sort({ created_at: -1 })
+        .limit(2000)
+        .toArray();
+
+      return NextResponse.json({ counts, leads, range });
+    }
+
+    const page = Math.max(1, Number(sp.get("page") || "1"));
+    const pageSize = 25;
+    const skip = (page - 1) * pageSize;
+
+    const filter = buildFilterQuery(sp);
+    const sortByRaw = sp.get("sortBy") || "created_at";
+    const sortBy = ALLOWED_SORT_COLS.has(sortByRaw) ? sortByRaw : "created_at";
+    const sortDir = sp.get("sortDir") === "asc" ? 1 : -1;
+
+    const [leads, total] = await Promise.all([
+      leadsCol
+        .find(filter, { projection: { _id: 0 } })
+        .sort({ [sortBy]: sortDir })
+        .skip(skip)
+        .limit(pageSize)
+        .toArray(),
+      leadsCol.countDocuments(filter),
+    ]);
+
+    return NextResponse.json({
+      leads,
+      total,
+      page,
+      pageSize,
+      counts,
+    });
+  } catch {
     return NextResponse.json(
       { error: "Could not load leads" },
       { status: 500 }
     );
   }
-
-  return NextResponse.json({
-    leads: data || [],
-    total: count ?? 0,
-    page,
-    pageSize,
-    counts,
-  });
 }
 
 export async function PATCH(request: NextRequest) {
   const auth = await requireAdminApi();
   if ("error" in auth) return auth.error;
 
-  const { supabase, user } = auth;
+  const { user } = auth;
   try {
     const body = await request.json();
     const parsed = bulkUpdateLeadsSchema.safeParse(body);
@@ -155,47 +151,44 @@ export async function PATCH(request: NextRequest) {
     }
 
     const { ids, status } = parsed.data;
+    const db = await getDb();
+    const leadsCol = db.collection("leads");
+    const eventsCol = db.collection("lead_events");
     const nowIso = new Date().toISOString();
 
-    const { data: existing } = await supabase
-      .from("leads")
-      .select("id, status, contacted_at")
-      .in("id", ids);
+    const existing = await leadsCol
+      .find({ id: { $in: ids } }, { projection: { _id: 0, id: 1, status: 1 } })
+      .toArray();
 
-    const updatePayload: Record<string, unknown> = {
+    const updateSet: Record<string, unknown> = {
       status,
       updated_at: nowIso,
     };
     if (status === "contacted") {
-      updatePayload.contacted_at = nowIso;
+      updateSet.contacted_at = nowIso;
     }
 
-    const { error } = await supabase
-      .from("leads")
-      .update(updatePayload)
-      .in("id", ids);
+    await leadsCol.updateMany({ id: { $in: ids } }, { $set: updateSet });
 
-    if (error) {
-      return NextResponse.json({ error: "Bulk update failed" }, { status: 500 });
-    }
+    const events = existing
+      .filter((row) => row.status !== status)
+      .map((row) => ({
+        id: crypto.randomUUID(),
+        lead_id: row.id as string,
+        type: "status_change",
+        from_status: row.status as string,
+        to_status: status,
+        note: null,
+        actor_email: user.email,
+        created_at: nowIso,
+      }));
 
-    if (existing && existing.length > 0) {
-      const events = existing
-        .filter((row) => row.status !== status)
-        .map((row) => ({
-          lead_id: row.id,
-          type: "status_change",
-          from_status: row.status,
-          to_status: status,
-          actor_email: user.email || "admin",
-        }));
-      if (events.length > 0) {
-        await supabase.from("lead_events").insert(events);
-      }
+    if (events.length > 0) {
+      await eventsCol.insertMany(events);
     }
 
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+    return NextResponse.json({ error: "Bulk update failed" }, { status: 500 });
   }
 }

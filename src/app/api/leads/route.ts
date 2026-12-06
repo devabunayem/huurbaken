@@ -1,111 +1,199 @@
-import { NextResponse } from "next/server";
-import { z } from "zod";
-import { createServiceClient } from "@/lib/supabase/service";
+import crypto from "node:crypto";
+import { NextResponse, type NextRequest } from "next/server";
+import { hashWithSalt } from "@/lib/admin/auth";
+import { checkRateLimit, getDb } from "@/lib/db/mongodb";
+import { computeIndicativeEstimate } from "@/lib/estimate";
+import { leadSubmissionSchema } from "@/lib/validations/lead";
 
-const leadSchema = z.object({
-  postcode: z
-    .string()
-    .trim()
-    .regex(/^[1-9][0-9]{3}\s?[A-Za-z]{2}$/),
-  houseNumber: z.string().trim().min(1).max(20),
-  streetCity: z.string().trim().min(2).max(160),
-  propertyType: z.enum(["house", "apartment", "building"]),
-  unitCount: z.number().int().min(1).max(99).nullable().optional(),
-  rentedOut: z.enum(["yes", "no"]),
-  monthlyRent: z.number().positive().max(50000).nullable().optional(),
-  leaseType: z.enum(["indefinite", "fixed", "notSure", ""]).optional(),
-  name: z.string().trim().min(1).max(120),
-  email: z.string().trim().email().max(160),
-  phone: z.string().trim().min(9).max(30),
-  role: z.enum(["owner", "heir", "other", ""]).optional(),
-  bestTime: z.enum(["morning", "afternoon", "evening", ""]).optional(),
-  message: z.string().trim().max(500).optional(),
-  consent: z.literal(true),
-  locale: z.enum(["nl", "en"]),
-  honeypot: z.string().optional(),
-  estimate_min: z.number().nullable().optional(),
-  estimate_max: z.number().nullable().optional(),
-  created_at: z.string(),
-  status: z.literal("new"),
-  consent_at: z.string(),
-});
+const MAX_BODY_BYTES = 16 * 1024;
+const REF_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-export async function POST(request: Request) {
+function generateReference(): string {
+  const bytes = crypto.randomBytes(6);
+  let code = "";
+  for (let i = 0; i < 6; i++) {
+    code += REF_ALPHABET[bytes[i] % REF_ALPHABET.length];
+  }
+  return `HB-${code}`;
+}
+
+function isSameOrigin(request: NextRequest): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  const host = request.headers.get("host");
   try {
-    const body = (await request.json()) as Record<string, unknown>;
+    const originHost = new URL(origin).host;
+    return originHost === host;
+  } catch {
+    return false;
+  }
+}
 
-    // Silently accept spam-bot submissions if honeypot is filled
-    if (typeof body.honeypot === "string" && body.honeypot.trim().length > 0) {
-      return NextResponse.json({ ok: true, status: "new" }, { status: 201 });
+export async function POST(request: NextRequest) {
+  try {
+    if (!isSameOrigin(request)) {
+      return NextResponse.json({ error: "forbidden_origin" }, { status: 403 });
     }
 
-    const parsed = leadSchema.safeParse(body);
-    if (!parsed.success) {
+    const contentType = request.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) {
       return NextResponse.json(
-        { error: "Invalid submission" },
+        { error: "unsupported_media_type" },
+        { status: 415 }
+      );
+    }
+
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "payload_too_large" }, { status: 413 });
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = JSON.parse(rawBody) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+    }
+
+    // Honeypot check: fake 200 success without inserting
+    if (typeof body.honeypot === "string" && body.honeypot.trim().length > 0) {
+      return NextResponse.json(
+        { ok: true, reference: "HB-000000", estimate: null },
+        { status: 200 }
+      );
+    }
+
+    // Rate limit: 5 submissions per hour per hashed IP
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+    const ipHash = hashWithSalt(ip);
+    const allowed = await checkRateLimit(
+      `lead:${ipHash}`,
+      5,
+      60 * 60 * 1000
+    );
+    if (!allowed) {
+      return NextResponse.json(
+        { error: "too_many_requests" },
+        { status: 429 }
+      );
+    }
+
+    const parsed = leadSubmissionSchema.safeParse(body);
+    if (!parsed.success) {
+      const fieldErrors: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        const key = String(issue.path[0] || "form");
+        if (!fieldErrors[key]) {
+          fieldErrors[key] = issue.message;
+        }
+      }
+      return NextResponse.json(
+        { error: "validation_error", fieldErrors },
         { status: 400 }
       );
     }
 
     const data = parsed.data;
-    const service = createServiceClient();
+    const estimate = computeIndicativeEstimate(
+      data.propertyType,
+      data.isRented,
+      data.monthlyRent ?? null
+    );
 
-    if (service) {
-      const fullAddress = `${data.houseNumber} · ${data.streetCity}`;
-      const { data: inserted, error } = await service
-        .from("leads")
-        .insert({
+    const db = await getDb();
+    const leadsCol = db.collection("leads");
+    const eventsCol = db.collection("lead_events");
+
+    const nowIso = new Date().toISOString();
+    const id = crypto.randomUUID();
+    const address = `${data.houseNumber} · ${data.street}, ${data.city}`;
+
+    let reference = generateReference();
+    let inserted = false;
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        await leadsCol.insertOne({
+          id,
+          reference,
+          created_at: nowIso,
+          updated_at: nowIso,
+          contacted_at: null,
+          consent_at: nowIso,
           locale: data.locale,
-          address: fullAddress,
           postcode: data.postcode,
+          house_number: data.houseNumber,
+          street: data.street,
+          city: data.city,
+          address,
           property_type: data.propertyType,
-          unit_count: data.unitCount ?? null,
-          tenant_status: data.rentedOut === "yes" ? "rented" : "empty",
-          monthly_rent: data.monthlyRent ?? null,
-          lease_type: data.leaseType || null,
-          estimate_min: data.estimate_min ?? null,
-          estimate_max: data.estimate_max ?? null,
+          unit_count: data.propertyType === "building" ? data.units ?? null : null,
+          is_rented: data.isRented,
+          tenant_status: data.isRented ? "rented" : "empty",
+          monthly_rent: data.isRented ? data.monthlyRent ?? null : null,
+          lease_type: data.isRented ? data.leaseType || null : null,
+          estimate_min: estimate?.min ?? null,
+          estimate_max: estimate?.max ?? null,
           name: data.name,
           email: data.email,
           phone: data.phone,
           role: data.role || null,
           best_time: data.bestTime || null,
           message: data.message || null,
+          notes: null,
           consent: true,
-          consent_at: data.consent_at,
-          created_at: data.created_at,
           status: "new",
           source: "web",
-        })
-        .select("id")
-        .single();
-
-      if (error) {
-        return NextResponse.json(
-          { error: "Could not save lead" },
-          { status: 500 }
-        );
-      }
-
-      if (inserted?.id) {
-        await service.from("lead_events").insert({
-          lead_id: inserted.id,
-          type: "created",
-          to_status: "new",
-          actor_email: "web-form",
         });
+        inserted = true;
+        break;
+      } catch (err: unknown) {
+        const code = (err as { code?: number })?.code;
+        if (code === 11000 && attempt < 4) {
+          reference = generateReference();
+          continue;
+        }
+        throw err;
       }
     }
 
+    if (!inserted) {
+      return NextResponse.json({ error: "server_error" }, { status: 500 });
+    }
+
+    await eventsCol.insertOne({
+      id: crypto.randomUUID(),
+      lead_id: id,
+      type: "created",
+      from_status: null,
+      to_status: "new",
+      note: null,
+      actor_email: "web-form",
+      created_at: nowIso,
+    });
+
     return NextResponse.json(
-      {
-        ok: true,
-        status: data.status,
-        created_at: data.created_at,
-      },
+      { ok: true, reference, estimate },
       { status: 201 }
     );
   } catch {
-    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+    console.error("Lead submission error");
+    return NextResponse.json({ error: "server_error" }, { status: 500 });
   }
+}
+
+export function GET() {
+  return NextResponse.json({ error: "method_not_allowed" }, { status: 405 });
+}
+export function PUT() {
+  return NextResponse.json({ error: "method_not_allowed" }, { status: 405 });
+}
+export function PATCH() {
+  return NextResponse.json({ error: "method_not_allowed" }, { status: 405 });
+}
+export function DELETE() {
+  return NextResponse.json({ error: "method_not_allowed" }, { status: 405 });
 }

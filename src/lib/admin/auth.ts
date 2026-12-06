@@ -1,69 +1,61 @@
+import "server-only";
+import crypto from "node:crypto";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import {
+  ADMIN_COOKIE_NAME,
+  verifyAdminSession,
+  type AdminSessionPayload,
+} from "@/lib/admin/session";
+import { getServerEnv } from "@/lib/env";
 
-export async function requireAdmin() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
-
-  if (error || !user) {
-    redirect("/admin/login");
+export async function getAdminSession(): Promise<AdminSessionPayload | null> {
+  try {
+    const { ADMIN_SESSION_SECRET } = getServerEnv();
+    const cookieStore = await cookies();
+    const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
+    return await verifyAdminSession(token, ADMIN_SESSION_SECRET);
+  } catch {
+    return null;
   }
-
-  if (user.app_metadata?.role !== "admin") {
-    redirect("/admin/login");
-  }
-
-  return { supabase, user };
 }
 
-export async function requireAdminApi() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+export async function requireAdmin(): Promise<{ user: AdminSessionPayload }> {
+  const session = await getAdminSession();
+  if (!session || session.role !== "admin") {
+    redirect("/admin/login");
+  }
+  return { user: session };
+}
 
-  if (error || !user) {
+export async function requireAdminApi(): Promise<
+  { user: AdminSessionPayload } | { error: NextResponse }
+> {
+  const session = await getAdminSession();
+  if (!session || session.role !== "admin") {
     return {
       error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
-    } as const;
+    };
   }
-
-  if (user.app_metadata?.role !== "admin") {
-    return {
-      error: NextResponse.json({ error: "Forbidden" }, { status: 403 }),
-    } as const;
-  }
-
-  return { supabase, user } as const;
+  return { user: session };
 }
 
-// Simple in-memory rate limiter: max 5 attempts per 15 min per IP+email
-const loginAttempts = new Map<string, { count: number; resetAt: number }>();
-const WINDOW_MS = 15 * 60 * 1000;
-const MAX_ATTEMPTS = 5;
-
-export function checkLoginRateLimit(key: string): { allowed: boolean } {
-  const now = Date.now();
-  const entry = loginAttempts.get(key);
-
-  if (!entry || now > entry.resetAt) {
-    loginAttempts.set(key, { count: 1, resetAt: now + WINDOW_MS });
-    return { allowed: true };
-  }
-
-  if (entry.count >= MAX_ATTEMPTS) {
-    return { allowed: false };
-  }
-
-  entry.count += 1;
-  return { allowed: true };
+export function hashWithSalt(value: string): string {
+  const { RATE_LIMIT_SALT } = getServerEnv();
+  return crypto
+    .createHash("sha256")
+    .update(`${value}:${RATE_LIMIT_SALT}`)
+    .digest("hex");
 }
 
-export function clearLoginRateLimit(key: string) {
-  loginAttempts.delete(key);
+export function timingSafeEqualStr(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  if (bufA.length !== bufB.length) {
+    // Compare against dummy buffer to keep constant time on length mismatch
+    crypto.timingSafeEqual(bufA, bufA);
+    return false;
+  }
+  return crypto.timingSafeEqual(bufA, bufB);
 }

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createServerClient } from "@supabase/ssr";
 import createIntlMiddleware from "next-intl/middleware";
+import { ADMIN_COOKIE_NAME, verifyAdminSession } from "@/lib/admin/session";
 import { routing } from "./i18n/routing";
 
 const handleIntl = createIntlMiddleware(routing);
@@ -18,52 +18,14 @@ export default async function proxy(request: NextRequest) {
   const isAdminApi = pathname.startsWith("/api/admin");
 
   if (isAdminPage || isAdminApi) {
-    // Allow unauthenticated access to login/logout API endpoints
     if (pathname === "/api/admin/login" || pathname === "/api/admin/logout") {
       return applyAdminHeaders(NextResponse.next());
     }
 
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-    if (!supabaseUrl || !supabaseAnon) {
-      if (isAdminApi) {
-        return applyAdminHeaders(
-          NextResponse.json({ error: "Supabase not configured" }, { status: 503 })
-        );
-      }
-      if (pathname !== "/admin/login") {
-        return applyAdminHeaders(
-          NextResponse.redirect(new URL("/admin/login", request.url))
-        );
-      }
-      return applyAdminHeaders(NextResponse.next());
-    }
-
-    let response = NextResponse.next({ request });
-
-    const supabase = createServerClient(supabaseUrl, supabaseAnon, {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
-          );
-          response = NextResponse.next({ request });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options)
-          );
-        },
-      },
-    });
-
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    const isAdmin = Boolean(user && user.app_metadata?.role === "admin");
+    const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
+    const secret = process.env.ADMIN_SESSION_SECRET;
+    const session = await verifyAdminSession(token, secret);
+    const isAdmin = Boolean(session && session.role === "admin");
 
     if (pathname === "/admin/login") {
       if (isAdmin) {
@@ -71,7 +33,7 @@ export default async function proxy(request: NextRequest) {
           NextResponse.redirect(new URL("/admin", request.url))
         );
       }
-      return applyAdminHeaders(response);
+      return applyAdminHeaders(NextResponse.next());
     }
 
     if (!isAdmin) {
@@ -80,15 +42,16 @@ export default async function proxy(request: NextRequest) {
           NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         );
       }
-      return applyAdminHeaders(
-        NextResponse.redirect(new URL("/admin/login", request.url))
-      );
+      const res = NextResponse.redirect(new URL("/admin/login", request.url));
+      if (token) {
+        res.cookies.delete(ADMIN_COOKIE_NAME);
+      }
+      return applyAdminHeaders(res);
     }
 
-    return applyAdminHeaders(response);
+    return applyAdminHeaders(NextResponse.next());
   }
 
-  // Exclude non-admin /api, _next, _vercel, static files from i18n routing
   if (
     pathname.startsWith("/api") ||
     pathname.startsWith("/_next") ||

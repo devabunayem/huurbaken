@@ -13,7 +13,7 @@ export const updateLeadSchema = z
   });
 
 export const bulkUpdateLeadsSchema = z.object({
-  ids: z.array(z.string().uuid()).min(1).max(100),
+  ids: z.array(z.string().min(1).max(64)).min(1).max(100),
   status: leadStatusSchema,
 });
 

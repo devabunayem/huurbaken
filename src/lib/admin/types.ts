@@ -5,16 +5,21 @@ export type AdminView = "overview" | "leads";
 
 export interface LeadRecord {
   id: string;
+  reference: string;
   created_at: string;
   updated_at: string;
   contacted_at: string | null;
-  consent_at: string | null;
+  consent_at: string;
   locale: string;
   address: string;
   postcode: string;
+  house_number?: string;
+  street?: string;
+  city?: string;
   property_type: PropertyType;
   unit_count: number | null;
   tenant_status: string;
+  is_rented?: boolean;
   monthly_rent: number | null;
   lease_type: string | null;
   estimate_min: number | null;

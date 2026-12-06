@@ -1,25 +1,18 @@
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/admin/LoginForm";
-import { createClient } from "@/lib/supabase/server";
+import { getAdminSession } from "@/lib/admin/auth";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminLoginPage() {
-  if (
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (user && user.app_metadata?.role === "admin") {
-      redirect("/admin");
-    }
+  const session = await getAdminSession();
+  if (session && session.role === "admin") {
+    redirect("/admin");
   }
 
   return (
     <main className="flex min-h-screen w-full bg-[#F4FCFE]">
-      {/* Left 55% atmospheric panel on desktop */}
       <div className="relative hidden w-[55%] overflow-hidden bg-twilight lg:flex lg:flex-col lg:justify-between lg:p-12">
         <Image
           src="/images/hero.webp"
@@ -29,10 +22,7 @@ export default async function AdminLoginPage() {
           sizes="55vw"
           className="object-cover"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-twilight/45"
-        />
+        <div aria-hidden="true" className="absolute inset-0 bg-twilight/45" />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-twilight/80 via-transparent to-twilight/40"
@@ -59,7 +49,6 @@ export default async function AdminLoginPage() {
         </p>
       </div>
 
-      {/* Right 45% centered login card */}
       <div className="flex w-full items-center justify-center px-6 py-12 lg:w-[45%]">
         <LoginForm />
       </div>

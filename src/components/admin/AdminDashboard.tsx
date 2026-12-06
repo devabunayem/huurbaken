@@ -167,7 +167,7 @@ export function AdminDashboard({ userEmail }: AdminDashboardProps) {
     return () => clearTimeout(timer);
   }, [fetchData]);
 
-  // Lightweight background check every 45s for new leads badge
+  // Lightweight background check every 30s for new leads badge
   useEffect(() => {
     const interval = setInterval(async () => {
       try {
@@ -183,7 +183,7 @@ export function AdminDashboard({ userEmail }: AdminDashboardProps) {
       } catch {
         // Ignore background poll failures
       }
-    }, 45000);
+    }, 30000);
     return () => clearInterval(interval);
   }, []);
 

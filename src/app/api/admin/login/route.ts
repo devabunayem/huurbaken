@@ -1,7 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { checkLoginRateLimit, clearLoginRateLimit } from "@/lib/admin/auth";
+import { hashWithSalt, timingSafeEqualStr } from "@/lib/admin/auth";
 import { loginSchema } from "@/lib/admin/schemas";
-import { createClient } from "@/lib/supabase/server";
+import { ADMIN_COOKIE_NAME, signAdminSession } from "@/lib/admin/session";
+import { checkRateLimit } from "@/lib/db/mongodb";
+import { getServerEnv } from "@/lib/env";
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,9 +22,9 @@ export async function POST(request: NextRequest) {
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
       request.headers.get("x-real-ip") ||
       "unknown";
-    const rateKey = `${ip}:${email}`;
+    const rateKey = `login:${hashWithSalt(`${ip}:${email}`)}`;
 
-    const { allowed } = checkLoginRateLimit(rateKey);
+    const allowed = await checkRateLimit(rateKey, 5, 15 * 60 * 1000);
     if (!allowed) {
       return NextResponse.json(
         { error: "Too many sign-in attempts. Please wait 15 minutes." },
@@ -30,24 +32,32 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const supabase = await createClient();
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password: parsed.data.password,
-    });
+    const { ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_SESSION_SECRET } =
+      getServerEnv();
 
-    if (error || !data.user || data.user.app_metadata?.role !== "admin") {
-      if (data.user && data.user.app_metadata?.role !== "admin") {
-        await supabase.auth.signOut();
-      }
+    const emailMatch = timingSafeEqualStr(email, ADMIN_EMAIL.toLowerCase());
+    const passwordMatch = timingSafeEqualStr(
+      parsed.data.password,
+      ADMIN_PASSWORD
+    );
+
+    if (!emailMatch || !passwordMatch) {
       return NextResponse.json(
         { error: "Invalid email or password" },
         { status: 401 }
       );
     }
 
-    clearLoginRateLimit(rateKey);
-    return NextResponse.json({ ok: true });
+    const token = await signAdminSession(ADMIN_EMAIL, ADMIN_SESSION_SECRET);
+    const res = NextResponse.json({ ok: true });
+    res.cookies.set(ADMIN_COOKIE_NAME, token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 12,
+    });
+    return res;
   } catch {
     return NextResponse.json(
       { error: "Invalid email or password" },
