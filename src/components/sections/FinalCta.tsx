@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { m, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, CheckCircle2, Loader2, Phone } from "lucide-react";
+import { Check, Loader2, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal } from "@/components/motion/Reveal";
@@ -118,10 +118,10 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
             />
           </m.div>
 
-          {/* Rich twilight scrim for crisp contrast on centered CTA */}
+          {/* Twilight scrim for crisp contrast on centered CTA */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#03045E]/60 via-[#03045E]/65 to-[#03045E]/80"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-twilight/55 via-twilight/65 to-twilight/80"
           />
 
           {/* Centered CTA on top of the photo */}
@@ -134,7 +134,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                 as="h2"
                 id="final-cta-heading"
                 text={t("title")}
-                className="mt-3 font-heading text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.06] tracking-tight text-white drop-shadow-sm"
+                className="mt-3 font-heading text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.06] tracking-tight text-white"
               />
               <Reveal delay={0.12}>
                 <p className="mx-auto mt-4 max-w-[540px] font-body text-[15px] leading-[1.6] text-white/90 sm:text-[16px]">
@@ -147,7 +147,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                   <button
                     type="button"
                     onClick={handleScrollToForm}
-                    className="group relative inline-flex h-[48px] cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-white px-7 font-body text-[15px] font-medium text-twilight shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-cyan-50 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-surf focus-visible:ring-offset-2"
+                    className="group relative inline-flex h-[48px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-white px-7 font-body text-[15px] font-medium text-twilight transition-all duration-200 hover:-translate-y-0.5 hover:bg-cyan-100 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-surf focus-visible:ring-offset-2"
                   >
                     <TextRoll label={t("cta")} />
                   </button>
@@ -158,64 +158,53 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
         </m.div>
       </div>
 
-      {/* Custom-designed 2-column dark split inquiry card */}
+      {/* Architectural 2-column split inquiry card matching Huurbaken design system */}
       <div
         id="final-cta-form"
-        className="scroll-mt-20 bg-white py-[clamp(64px,8vw,110px)]"
+        className="scroll-mt-20 bg-white py-[clamp(72px,9vw,120px)]"
       >
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-8">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#020636] p-7 text-white shadow-[0_32px_80px_-20px_rgba(3,4,94,0.45)] sm:p-11 lg:p-14">
-              {/* Ambient radial glows */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-teal/25 blur-[110px]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-24 -right-20 h-96 w-96 rounded-full bg-surf/20 blur-[120px]"
-              />
-
-              <div className="relative z-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
-                {/* Left Column: Value Proposition & Direct Advisor */}
-                <div className="flex flex-col justify-between lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-twilight/12 bg-white shadow-[0_20px_50px_-24px_rgba(3,4,94,0.14)]">
+              <div className="grid grid-cols-1 lg:grid-cols-12">
+                {/* Left Column: Solid Twilight Brand Panel */}
+                <div className="flex flex-col justify-between bg-twilight p-8 text-white sm:p-10 lg:col-span-5 lg:p-12">
                   <div>
-                    <span className="inline-flex items-center rounded-full border border-surf/35 bg-surf/10 px-4 py-1.5 font-body text-xs font-medium tracking-wide text-cyan-100">
-                      {t("form.badge")}
-                    </span>
+                    <Eyebrow className="text-surf">{t("form.badge")}</Eyebrow>
 
-                    <h3 className="mt-6 font-heading text-[clamp(2.1rem,3.6vw,3.15rem)] leading-[1.06] tracking-tight text-white">
+                    <h3 className="mt-4 font-heading text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.06] tracking-tight text-white">
                       {t("form.heading")}{" "}
                       <span className="block italic text-cyan-100">
                         {t("form.headingItalic")}
                       </span>
                     </h3>
 
-                    <ul className="mt-7 space-y-3.5">
-                      {(["bullet1", "bullet2", "bullet3"] as const).map((bKey) => (
-                        <li
-                          key={bKey}
-                          className="flex items-start gap-3 font-body text-[14px] leading-[1.55] text-white/85"
-                        >
-                          <CheckCircle2
-                            className="mt-0.5 h-4 w-4 shrink-0 text-surf"
-                            aria-hidden="true"
-                          />
-                          <span>{t(`form.${bKey}`)}</span>
-                        </li>
-                      ))}
+                    <ul className="mt-8 divide-y divide-white/12 border-y border-white/12">
+                      {(["bullet1", "bullet2", "bullet3"] as const).map(
+                        (bKey, idx) => (
+                          <li
+                            key={bKey}
+                            className="flex items-baseline gap-3.5 py-3.5 font-body text-[14px] leading-[1.55] text-white/85"
+                          >
+                            <span className="font-body text-[11px] font-medium tracking-[0.14em] text-surf">
+                              0{idx + 1}
+                            </span>
+                            <span>{t(`form.${bKey}`)}</span>
+                          </li>
+                        )
+                      )}
                     </ul>
                   </div>
 
-                  {/* Direct Advisor Block */}
-                  <div className="mt-10 border-t border-white/10 pt-8 lg:mt-12">
+                  {/* Direct Acquisition Contact */}
+                  <div className="mt-10 pt-4">
                     <div className="flex items-center gap-4">
-                      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-twilight/60">
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15">
                         <Image
                           src="/images/testimonial-1-avatar.webp"
                           alt={t("form.advisorName")}
                           fill
-                          sizes="64px"
+                          sizes="56px"
                           className="object-cover"
                         />
                       </div>
@@ -229,17 +218,17 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                       </div>
                     </div>
 
-                    <div className="mt-5 space-y-2">
+                    <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/12 pt-5">
                       <a
                         href={`tel:${t("form.advisorPhone").replace(/\s+/g, "")}`}
-                        className="flex items-center gap-2.5 font-body text-sm text-white/85 transition-colors hover:text-white"
+                        className="inline-flex items-center gap-2 font-body text-sm text-white/90 transition-colors hover:text-cyan-100"
                       >
-                        <Phone className="h-4 w-4 text-surf" aria-hidden="true" />
+                        <Phone className="h-3.5 w-3.5 text-surf" aria-hidden="true" />
                         <span>{t("form.advisorPhone")}</span>
                       </a>
                       <a
                         href="mailto:hello@huurbaken.nl"
-                        className="inline-block font-body text-sm font-medium text-surf transition-colors hover:text-cyan-100"
+                        className="font-body text-sm font-medium text-surf transition-colors hover:text-cyan-100"
                       >
                         {t("form.advisorEmailLabel")} →
                       </a>
@@ -247,17 +236,17 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                   </div>
                 </div>
 
-                {/* Right Column: Bespoke Underline-Style Form */}
-                <div className="lg:col-span-7">
+                {/* Right Column: Clean Editorial Underline Form */}
+                <div className="bg-white p-8 sm:p-10 lg:col-span-7 lg:p-12">
                   {status === "success" ? (
-                    <div className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surf/20 text-surf">
-                        <CheckCircle2 className="h-7 w-7" />
+                    <div className="flex h-full min-h-[380px] flex-col items-center justify-center text-center">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-100 text-twilight">
+                        <Check className="h-5 w-5" />
                       </div>
-                      <h4 className="mt-5 font-heading text-3xl text-white">
+                      <h4 className="mt-5 font-heading text-3xl text-twilight">
                         {t("form.successTitle")}
                       </h4>
-                      <p className="mt-2.5 max-w-[420px] font-body text-[15px] leading-[1.6] text-white/80">
+                      <p className="mt-2.5 max-w-[400px] font-body text-[15px] leading-[1.6] text-twilight/75">
                         {t("form.successBody")}
                       </p>
                     </div>
@@ -267,7 +256,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                       <div>
                         <label
                           htmlFor="cta-name"
-                          className="block font-body text-xs font-medium text-white/90"
+                          className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-twilight/70"
                         >
                           {t("form.name")}
                         </label>
@@ -277,7 +266,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder={t("form.namePlaceholder")}
-                          className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                          className="mt-2 w-full border-b border-twilight/20 bg-transparent pb-2.5 font-body text-[15px] text-twilight placeholder:text-twilight/35 transition-colors focus:border-teal focus:outline-none"
                         />
                       </div>
 
@@ -286,7 +275,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                         <div>
                           <label
                             htmlFor="cta-email"
-                            className="block font-body text-xs font-medium text-white/90"
+                            className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-twilight/70"
                           >
                             {t("form.email")}
                           </label>
@@ -296,13 +285,13 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder={t("form.emailPlaceholder")}
-                            className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                            className="mt-2 w-full border-b border-twilight/20 bg-transparent pb-2.5 font-body text-[15px] text-twilight placeholder:text-twilight/35 transition-colors focus:border-teal focus:outline-none"
                           />
                         </div>
                         <div>
                           <label
                             htmlFor="cta-phone"
-                            className="block font-body text-xs font-medium text-white/90"
+                            className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-twilight/70"
                           >
                             {t("form.phone")}
                           </label>
@@ -312,7 +301,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder={t("form.phonePlaceholder")}
-                            className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                            className="mt-2 w-full border-b border-twilight/20 bg-transparent pb-2.5 font-body text-[15px] text-twilight placeholder:text-twilight/35 transition-colors focus:border-teal focus:outline-none"
                           />
                         </div>
                       </div>
@@ -322,7 +311,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                         <div className="sm:col-span-2">
                           <label
                             htmlFor="cta-address"
-                            className="block font-body text-xs font-medium text-white/90"
+                            className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-twilight/70"
                           >
                             {t("form.address")}
                           </label>
@@ -332,13 +321,13 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                             value={address}
                             onChange={(e) => setAddress(e.target.value)}
                             placeholder={t("form.addressPlaceholder")}
-                            className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                            className="mt-2 w-full border-b border-twilight/20 bg-transparent pb-2.5 font-body text-[15px] text-twilight placeholder:text-twilight/35 transition-colors focus:border-teal focus:outline-none"
                           />
                         </div>
                         <div>
                           <label
                             htmlFor="cta-postcode"
-                            className="block font-body text-xs font-medium text-white/90"
+                            className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-twilight/70"
                           >
                             {t("form.postcode")}
                           </label>
@@ -348,17 +337,17 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                             value={postcode}
                             onChange={(e) => setPostcode(e.target.value)}
                             placeholder={t("form.postcodePlaceholder")}
-                            className="mt-2 w-full border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                            className="mt-2 w-full border-b border-twilight/20 bg-transparent pb-2.5 font-body text-[15px] text-twilight placeholder:text-twilight/35 transition-colors focus:border-teal focus:outline-none"
                           />
                         </div>
                       </div>
 
-                      {/* Property Type Pills */}
+                      {/* Property Type */}
                       <div>
-                        <span className="block font-body text-xs font-medium text-white/90">
+                        <span className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-twilight/70">
                           {t("form.propertyType")}
                         </span>
-                        <div className="mt-2.5 flex flex-wrap gap-2.5">
+                        <div className="mt-2.5 flex flex-wrap gap-2">
                           {PROPERTY_TYPES.map((typeKey) => {
                             const active = propertyType === typeKey;
                             return (
@@ -367,10 +356,10 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                                 type="button"
                                 onClick={() => setPropertyType(typeKey)}
                                 className={cn(
-                                  "cursor-pointer rounded-lg border px-4 py-2 font-body text-xs font-medium transition-all duration-200",
+                                  "cursor-pointer rounded-lg border px-4 py-2 font-body text-xs font-medium transition-colors duration-200",
                                   active
-                                    ? "border-surf bg-surf/20 text-white shadow-[0_0_0_1px_rgba(0,180,216,0.4)]"
-                                    : "border-white/15 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white"
+                                    ? "border-twilight bg-twilight text-white"
+                                    : "border-twilight/15 bg-white text-twilight/75 hover:border-teal/50 hover:text-twilight"
                                 )}
                               >
                                 {t(`form.types.${typeKey}`)}
@@ -380,12 +369,12 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                         </div>
                       </div>
 
-                      {/* Monthly Rent Range Pills */}
+                      {/* Monthly Rent Range */}
                       <div>
-                        <span className="block font-body text-xs font-medium text-white/90">
+                        <span className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-twilight/70">
                           {t("form.rentRange")}
                         </span>
-                        <div className="mt-2.5 flex flex-wrap gap-2.5">
+                        <div className="mt-2.5 flex flex-wrap gap-2">
                           {RENT_RANGES.map((rKey) => {
                             const active = rentRange === rKey;
                             return (
@@ -394,10 +383,10 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                                 type="button"
                                 onClick={() => setRentRange(rKey)}
                                 className={cn(
-                                  "cursor-pointer rounded-lg border px-4 py-2 font-body text-xs font-medium transition-all duration-200",
+                                  "cursor-pointer rounded-lg border px-4 py-2 font-body text-xs font-medium transition-colors duration-200",
                                   active
-                                    ? "border-surf bg-surf/20 text-white shadow-[0_0_0_1px_rgba(0,180,216,0.4)]"
-                                    : "border-white/15 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white"
+                                    ? "border-twilight bg-twilight text-white"
+                                    : "border-twilight/15 bg-white text-twilight/75 hover:border-teal/50 hover:text-twilight"
                                 )}
                               >
                                 {t(`form.rentRanges.${rKey}`)}
@@ -411,7 +400,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                       <div>
                         <label
                           htmlFor="cta-notes"
-                          className="block font-body text-xs font-medium text-white/90"
+                          className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-twilight/70"
                         >
                           {t("form.notes")}
                         </label>
@@ -421,47 +410,48 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
                           value={notes}
                           onChange={(e) => setNotes(e.target.value)}
                           placeholder={t("form.notesPlaceholder")}
-                          className="mt-2 w-full resize-none border-b border-white/20 bg-transparent pb-2.5 font-body text-sm text-white placeholder:text-white/35 transition-colors focus:border-surf focus:outline-none"
+                          className="mt-2 w-full resize-none border-b border-twilight/20 bg-transparent pb-2.5 font-body text-[15px] text-twilight placeholder:text-twilight/35 transition-colors focus:border-teal focus:outline-none"
                         />
                       </div>
 
-                      {/* Consent */}
-                      <label className="flex cursor-pointer items-start gap-2.5 font-body text-xs leading-relaxed text-white/70">
-                        <input
-                          type="checkbox"
-                          checked={consent}
-                          onChange={(e) => setConsent(e.target.checked)}
-                          className="mt-0.5 h-4 w-4 rounded border-white/30 bg-transparent accent-surf"
-                        />
-                        <span>{t("form.consent")}</span>
-                      </label>
+                      {/* Consent & Submit */}
+                      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                        <label className="flex cursor-pointer items-start gap-2.5 font-body text-xs leading-relaxed text-twilight/70">
+                          <input
+                            type="checkbox"
+                            checked={consent}
+                            onChange={(e) => setConsent(e.target.checked)}
+                            className="mt-0.5 h-4 w-4 rounded border-twilight/30 accent-twilight"
+                          />
+                          <span>{t("form.consent")}</span>
+                        </label>
+
+                        <button
+                          type="submit"
+                          disabled={status === "loading"}
+                          className="inline-flex h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-twilight px-6 font-body text-[14px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-twilight/90 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          {status === "loading" && (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          )}
+                          <TextRoll
+                            label={
+                              status === "loading"
+                                ? t("form.submitting")
+                                : t("form.submit")
+                            }
+                          />
+                        </button>
+                      </div>
 
                       {error && (
                         <p
                           role="alert"
-                          className="font-body text-xs font-medium text-rose-300"
+                          className="font-body text-xs font-medium text-red-600"
                         >
                           {error}
                         </p>
                       )}
-
-                      {/* Submit CTA */}
-                      <div>
-                        <button
-                          type="submit"
-                          disabled={status === "loading"}
-                          className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0077B6] to-[#00B4D8] px-7 font-body text-sm font-medium text-white shadow-[0_12px_30px_rgba(0,180,216,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(0,180,216,0.45)] disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                          {status === "loading" ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <ArrowRight className="h-4 w-4" />
-                          )}
-                          {status === "loading"
-                            ? t("form.submitting")
-                            : t("form.submit")}
-                        </button>
-                      </div>
                     </form>
                   )}
                 </div>
