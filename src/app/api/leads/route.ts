@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { createServiceClient } from "@/lib/supabase/service";
 
 const leadSchema = z.object({
   postcode: z
@@ -41,16 +42,66 @@ export async function POST(request: Request) {
     const parsed = leadSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid submission", details: parsed.error.flatten() },
+        { error: "Invalid submission" },
         { status: 400 }
       );
+    }
+
+    const data = parsed.data;
+    const service = createServiceClient();
+
+    if (service) {
+      const fullAddress = `${data.houseNumber} · ${data.streetCity}`;
+      const { data: inserted, error } = await service
+        .from("leads")
+        .insert({
+          locale: data.locale,
+          address: fullAddress,
+          postcode: data.postcode,
+          property_type: data.propertyType,
+          unit_count: data.unitCount ?? null,
+          tenant_status: data.rentedOut === "yes" ? "rented" : "empty",
+          monthly_rent: data.monthlyRent ?? null,
+          lease_type: data.leaseType || null,
+          estimate_min: data.estimate_min ?? null,
+          estimate_max: data.estimate_max ?? null,
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          role: data.role || null,
+          best_time: data.bestTime || null,
+          message: data.message || null,
+          consent: true,
+          consent_at: data.consent_at,
+          created_at: data.created_at,
+          status: "new",
+          source: "web",
+        })
+        .select("id")
+        .single();
+
+      if (error) {
+        return NextResponse.json(
+          { error: "Could not save lead" },
+          { status: 500 }
+        );
+      }
+
+      if (inserted?.id) {
+        await service.from("lead_events").insert({
+          lead_id: inserted.id,
+          type: "created",
+          to_status: "new",
+          actor_email: "web-form",
+        });
+      }
     }
 
     return NextResponse.json(
       {
         ok: true,
-        status: parsed.data.status,
-        created_at: parsed.data.created_at,
+        status: data.status,
+        created_at: data.created_at,
       },
       { status: 201 }
     );
