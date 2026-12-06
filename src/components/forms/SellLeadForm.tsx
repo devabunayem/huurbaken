@@ -315,33 +315,33 @@ export function SellLeadForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div>
-              <label
-                htmlFor="sell-email"
-                className="block font-body text-xs font-medium text-twilight/85"
-              >
-                {t("email")} *
-              </label>
-              <input
-                id="sell-email"
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
-                }}
-                placeholder={t("emailPlaceholder")}
-                className={inputBase}
-              />
-              {errors.email && (
-                <p className="mt-1.5 font-body text-xs text-amber-800">
-                  {errors.email}
-                </p>
-              )}
-            </div>
+          <div>
+            <label
+              htmlFor="sell-email"
+              className="block font-body text-xs font-medium text-twilight/85"
+            >
+              {t("email")} *
+            </label>
+            <input
+              id="sell-email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+              }}
+              placeholder={t("emailPlaceholder")}
+              className={inputBase}
+            />
+            {errors.email && (
+              <p className="mt-1.5 font-body text-xs text-amber-800">
+                {errors.email}
+              </p>
+            )}
+          </div>
 
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="sell-role"
