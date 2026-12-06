@@ -49,7 +49,7 @@
   html {
     scroll-behavior: smooth;
     touch-action: pan-x pan-y;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -59,7 +59,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     touch-action: pan-x pan-y;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,
