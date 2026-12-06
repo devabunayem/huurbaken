@@ -27,18 +27,16 @@ export interface MapProps {
   animationDuration?: number;
 }
 
-function projectPoint(lat: number, lng: number) {
-  const x = (lng + 180) * (800 / 360);
-  const y = (90 - lat) * (400 / 180);
-  return { x, y };
-}
+const SCALE = 10;
 
 function createCurvedPath(
   start: { x: number; y: number },
   end: { x: number; y: number }
 ) {
   const midX = (start.x + end.x) / 2;
-  const midY = Math.min(start.y, end.y) - 44;
+  const dist = Math.hypot(end.x - start.x, end.y - start.y);
+  const arcLift = Math.min(140, Math.max(45, dist * 0.22));
+  const midY = Math.min(start.y, end.y) - arcLift;
   return `M ${start.x} ${start.y} Q ${midX} ${midY} ${end.x} ${end.y}`;
 }
 
@@ -54,73 +52,83 @@ export function WorldMap({
   const [hoveredLocation, setHoveredLocation] = useState<string | null>(null);
   const { shouldReduceMotion } = useMotionProfile();
 
-  const svgMapDataUri = useMemo(() => {
-    const map = new DottedMap({ height: 90, grid: "diagonal" });
-    const svg = map.getSVG({
-      radius: 0.22,
-      color: dotColor,
-      shape: "circle",
-      backgroundColor: "#ffffff",
-    });
-    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-  }, [dotColor]);
-
-  // Deduplicate unique points so shared hubs (e.g. Amsterdam) only render one pin/label
-  const uniquePoints = useMemo(() => {
-    const seen = new Map<string, MapPoint & { x: number; y: number }>();
-    dots.forEach(({ start, end }) => {
-      [start, end].forEach((pt) => {
-        const key = `${pt.lat.toFixed(2)},${pt.lng.toFixed(2)}`;
-        if (!seen.has(key)) {
-          const { x, y } = projectPoint(pt.lat, pt.lng);
-          seen.set(key, { ...pt, x, y });
-        }
+  const { svgMapDataUri, mapWidth, mapHeight, uniquePoints, projectedPaths } =
+    useMemo(() => {
+      const map = new DottedMap({ height: 90, grid: "diagonal" });
+      const svg = map.getSVG({
+        radius: 0.22,
+        color: dotColor,
+        shape: "circle",
+        backgroundColor: "#ffffff",
       });
-    });
-    return Array.from(seen.values());
-  }, [dots]);
 
-  const projectedPaths = useMemo(
-    () =>
-      dots.map((dot) => ({
+      const vbMatch = svg.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+      const rawW = vbMatch ? Number(vbMatch[1]) : 178;
+      const rawH = vbMatch ? Number(vbMatch[2]) : 90;
+
+      const project = (lat: number, lng: number) => {
+        const pin = map.getPin({ lat, lng });
+        return { x: pin.x * SCALE, y: pin.y * SCALE };
+      };
+
+      const seen = new Map<string, MapPoint & { x: number; y: number }>();
+      dots.forEach(({ start, end }) => {
+        [start, end].forEach((pt) => {
+          const key = `${pt.lat.toFixed(2)},${pt.lng.toFixed(2)}`;
+          if (!seen.has(key)) {
+            const { x, y } = project(pt.lat, pt.lng);
+            seen.set(key, { ...pt, x, y });
+          }
+        });
+      });
+
+      const paths = dots.map((dot) => ({
         d: createCurvedPath(
-          projectPoint(dot.start.lat, dot.start.lng),
-          projectPoint(dot.end.lat, dot.end.lng)
+          project(dot.start.lat, dot.start.lng),
+          project(dot.end.lat, dot.end.lng)
         ),
-      })),
-    [dots]
-  );
+      }));
+
+      return {
+        svgMapDataUri: `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`,
+        mapWidth: rawW * SCALE,
+        mapHeight: rawH * SCALE,
+        uniquePoints: Array.from(seen.values()),
+        projectedPaths: paths,
+      };
+    }, [dotColor, dots]);
 
   return (
     <div
       className={cn(
-        "relative aspect-[2/1] w-full overflow-hidden rounded-2xl bg-white font-body md:aspect-[2.4/1]",
+        "relative w-full overflow-hidden rounded-2xl bg-white font-body",
         className
       )}
+      style={{ aspectRatio: `${mapWidth} / ${mapHeight}` }}
     >
       <Image
         src={svgMapDataUri}
         alt="World map showing Huurbaken's reach from Amsterdam"
-        width={1056}
-        height={495}
+        width={mapWidth}
+        height={mapHeight}
         unoptimized
         loading="lazy"
         decoding="async"
         draggable={false}
-        className="pointer-events-none h-full w-full select-none object-cover [mask-image:linear-gradient(to_bottom,transparent,white_12%,white_88%,transparent)]"
+        className="pointer-events-none h-full w-full select-none object-contain [mask-image:linear-gradient(to_bottom,transparent,white_10%,white_90%,transparent)]"
       />
 
       <svg
         ref={svgRef}
-        viewBox="0 0 800 400"
+        viewBox={`0 0 ${mapWidth} ${mapHeight}`}
         className="pointer-events-auto absolute inset-0 h-full w-full select-none"
         preserveAspectRatio="xMidYMid meet"
       >
         <defs>
           <linearGradient id="hb-path-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={lineColor} stopOpacity="0.15" />
-            <stop offset="50%" stopColor={lineColor} stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#00B4D8" stopOpacity="0.9" />
+            <stop offset="0%" stopColor={lineColor} stopOpacity="0.2" />
+            <stop offset="50%" stopColor={lineColor} stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#00B4D8" stopOpacity="0.95" />
           </linearGradient>
         </defs>
 
@@ -130,7 +138,7 @@ export function WorldMap({
             d={item.d}
             fill="none"
             stroke="url(#hb-path-gradient)"
-            strokeWidth="1.25"
+            strokeWidth="2.4"
             strokeLinecap="round"
             initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
             whileInView={{ pathLength: 1 }}
@@ -155,23 +163,23 @@ export function WorldMap({
               <circle
                 cx={pt.x}
                 cy={pt.y}
-                r="7"
+                r="14"
                 fill={lineColor}
                 fillOpacity="0.16"
               />
-              <circle cx={pt.x} cy={pt.y} r="3.2" fill={lineColor} />
+              <circle cx={pt.x} cy={pt.y} r="6.5" fill={lineColor} />
             </m.g>
 
             {showLabels && pt.label && (
               <foreignObject
-                x={pt.x - 56}
-                y={pt.y - 32}
-                width="112"
-                height="26"
+                x={pt.x - 110}
+                y={pt.y - 64}
+                width="220"
+                height="48"
                 className="pointer-events-none hidden sm:block"
               >
                 <div className="flex h-full items-center justify-center">
-                  <span className="rounded-md border border-twilight/12 bg-white/95 px-2 py-0.5 font-body text-[11px] font-medium text-twilight shadow-xs">
+                  <span className="rounded-lg border border-twilight/15 bg-white/95 px-3 py-1 font-body text-[20px] font-medium leading-none text-twilight shadow-xs">
                     {pt.label}
                   </span>
                 </div>

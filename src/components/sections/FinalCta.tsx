@@ -21,7 +21,7 @@ const RENT_RANGES = ["r1", "r2", "r3", "r4", "r5"] as const;
 const WORLD_MAP_ROUTES = [
   {
     start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
-    end: { lat: 51.5074, lng: -0.1278, label: "London" },
+    end: { lat: 38.7223, lng: -9.1393, label: "Lisbon" },
   },
   {
     start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
