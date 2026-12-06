@@ -14,7 +14,18 @@
     "contact": "Contact",
     "cta": "Laat uw gegevens achter",
     "openMenu": "Menu openen",
-    "closeMenu": "Menu sluiten"
+    "closeMenu": "Menu sluiten",
+    "menuWord": "Menu",
+    "closeWord": "Sluit",
+    "cardNav": {
+      "sellTitle": "Verkopen",
+      "sellDesc": "Direct bod met behoud van de zittende huurder.",
+      "aboutTitle": "Huurbaken",
+      "aboutDesc": "Werkwijze, referenties en veelgestelde vragen.",
+      "contactTitle": "Contact",
+      "contactDesc": "Direct contact met ons aankoopteam.",
+      "contactPage": "Contactpagina"
+    }
   },
   "common": {
     "brand": "Huurbaken",
@@ -29,7 +40,7 @@
     "body": "Huurbaken koopt woningen en gebouwen met de huurder erin. U ontvangt één bod van een directe koper, een duidelijke planning en een notarisdatum waar u mee instemt. De huur blijft binnenkomen tot de sleutels worden overgedragen.",
     "cta1": "Vraag een indicatief bod aan",
     "cta2": "Hoe het werkt",
-    "imageAlt": "Verhuurde woning direct aangekocht door Huurbaken",
+    "imageAlt": "Historische grachtenpanden tijdens het blauwe uurtje met verlichte ramen",
     "reveal": {
       "eyebrow": "Directe koper. Duidelijke planning. Notaris-gedekt.",
       "chip1": "Eén direct bod",
@@ -94,17 +105,17 @@
       "item1": {
         "title": "Herenhuis, Rotterdam",
         "description": "Vierkamer-herenhuis met een huurder voor onbepaalde tijd. Zonder opzegging aangekocht; de huurder is gebleven.",
-        "alt": "Verhuurd herenhuis in Rotterdam"
+        "alt": "Bakstenen herenhuis in Rotterdam met een zittende huurder"
       },
       "item2": {
         "title": "Appartementencomplex, Apeldoorn",
         "description": "Zes verhuurde appartementen binnen één VvE. Twee contracten in het eerste jaar onder ons eigendom verlengd.",
-        "alt": "Verhuurd appartementencomplex in Apeldoorn"
+        "alt": "Bakstenen appartementencomplex met zes woningen in Apeldoorn"
       },
       "item3": {
         "title": "Eengezinswoning, Utrecht",
         "description": "Woning op erfpachtgrond met een huurder die er elf jaar woont. Erfpachtvoorwaarden voorafgaand aan het bod afgewikkeld.",
-        "alt": "Verhuurde eengezinswoning in Utrecht"
+        "alt": "Eengezinswoning in Utrecht met voortuin"
       }
     }
   },
@@ -182,21 +193,57 @@
         "quote": "Onze huurder woonde er al negen jaar en kon zonder enige onderbreking blijven, terwijl de overdracht op onze gekozen datum plaatsvond.",
         "name": "Hendrik van der Berg",
         "role": "Particuliere verhuurder, Rotterdam",
-        "alt": "Portret van Hendrik van der Berg"
+        "alt": "Portret van {name}, vastgoedeigenaar"
       },
       "item2": {
         "quote": "Binnen drie werkdagen ontvingen wij een helder schriftelijk bod en voorkwamen wij maanden aan bezichtigingen en onzekerheid.",
         "name": "Marlies Vermeer",
         "role": "Vermeer Vastgoed Beheer, Utrecht",
-        "alt": "Portret van Marlies Vermeer"
+        "alt": "Portret van {name}, vastgoedeigenaar"
       },
       "item3": {
         "quote": "De huur liep door tot aan de afspraak bij de notaris en elke stap in de planning werd vooraf duidelijk gecommuniceerd.",
         "name": "Pieter de Vries",
         "role": "Portefeuille-eigenaar, Apeldoorn",
-        "alt": "Portret van Pieter de Vries"
+        "alt": "Portret van {name}, vastgoedeigenaar"
       }
     }
+  },
+  "faq": {
+    "eyebrow": "Veelgestelde vragen",
+    "title": "Vragen die eigenaren als eerste stellen",
+    "intro": "Korte antwoorden. Voor iets specifieks over uw huurovereenkomst kunt u ons bellen, dan geven wij direct uitsluitsel.",
+    "cta": "Neem contact op",
+    "items": [
+      {
+        "q": "Moet mijn huurder vertrekken?",
+        "a": "Nee. De huurovereenkomst loopt door met dezelfde huurder en onder dezelfde voorwaarden. De koper neemt vanaf de overdrachtsdatum de verplichtingen van de verhuurder over."
+      },
+      {
+        "q": "Betaal ik makelaarscourtage of andere kosten?",
+        "a": "Geen courtage en geen advertentiekosten. De notaris- en kadasterkosten van de levering nemen wij voor onze rekening. De afgesproken koopsom is wat u ontvangt."
+      },
+      {
+        "q": "Hoe snel ontvang ik een bod?",
+        "a": "Wij bellen u binnen één werkdag. Binnen drie werkdagen ontvangt u een schriftelijk indicatief bod."
+      },
+      {
+        "q": "Is het indicatieve bod bindend?",
+        "a": "Nee. Het bod is gebaseerd op het huurcontract, het huuroverzicht en de onderhoudshistorie, met alle aannames uitgeschreven. U zit nergens aan vast totdat u akkoord geeft op een definitief bod."
+      },
+      {
+        "q": "Welk type vastgoed koopt Huurbaken?",
+        "a": "Verhuurde woningen, appartementencomplexen en losse appartementen binnen een VvE, zolang er een huurder in zit."
+      },
+      {
+        "q": "Wat gebeurt er met de huur vóór de overdracht?",
+        "a": "U blijft de huur ontvangen tot aan de overdrachtsdatum. Bij de notaris wordt de lopende maand naar rato verrekend."
+      },
+      {
+        "q": "Neemt u contact op met mijn huurder?",
+        "a": "Alleen wanneer medewerking van de huurder nodig is, bijvoorbeeld voor een opname. Planning en communicatie stemmen wij vooraf met u af."
+      }
+    ]
   },
   "finalCta": {
     "eyebrow": "Vrijblijvend, zonder makelaar",

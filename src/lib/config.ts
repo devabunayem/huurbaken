@@ -1,1 +1,1 @@
-export const SHOW_FAQ = false;
+export const SHOW_FAQ = true;

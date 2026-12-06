@@ -16,6 +16,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TextRoll } from "@/components/motion/TextRoll";
 import { Link } from "@/i18n/navigation";
+import { IMAGE_LQIP } from "@/lib/image-lqip";
 import { MOTION } from "@/lib/motion";
 
 interface HeroProps {
@@ -103,9 +104,16 @@ export function Hero({ hasHeroImage }: HeroProps) {
   const textFilter = useTransform(p, [0, 0.35], ["blur(0px)", "blur(6px)"]);
   const scrollHintOpacity = useTransform(p, [0, 0.05], [1, 0]);
 
-  const cardY = useTransform(p, [0, 0.45], [startY, 0]);
-  const cardWidth = useTransform(p, [0.15, 0.8], [startWidth, vw]);
-  const cardHeight = useTransform(p, [0.15, 0.8], [startHeight, vh]);
+  // Clouds scroll motion: fade out between p=0.35 and p=0.6
+  const cloud1ScrollX = useTransform(p, [0, 0.4], ["0vw", isMobile ? "-9vw" : "-18vw"]);
+  const cloud2ScrollX = useTransform(p, [0, 0.4], ["0vw", isMobile ? "12vw" : "24vw"]);
+  const cloudScrollOpacity = useTransform(p, [0.35, 0.6], [1, 0]);
+
+  // Synchronize y and height over [0, 0.8] so the bottom stays anchored at/below the viewport
+  // and the card expands smoothly from bottom to top without ever leaving a gap below.
+  const cardY = useTransform(p, [0, 0.8], [startY, 0]);
+  const cardWidth = useTransform(p, [0.1, 0.8], [startWidth, vw]);
+  const cardHeight = useTransform(p, [0, 0.8], [startHeight, vh]);
   const cardRadius = useTransform(p, [0.15, 0.8], [28, 0]);
   const innerImageScale = useTransform(p, [0, 1], [1.12, 1]);
   const overlayOpacity = useTransform(p, [0.6, 0.9], [0, 1]);
@@ -139,10 +147,32 @@ export function Hero({ hasHeroImage }: HeroProps) {
     },
   ];
 
+  const skyGradientStyle = {
+    background: "linear-gradient(180deg, #CAF0F8 0%, #F4FCFE 65%, #FFFFFF 100%)",
+  };
+
   if (shouldReduceMotion) {
     return (
-      <section id="hero" className="bg-bg pt-12 pb-16 sm:pt-16 sm:pb-24">
-        <div className="mx-auto flex max-w-6xl flex-col items-center px-4 text-center sm:px-6">
+      <section
+        id="hero"
+        style={skyGradientStyle}
+        className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[10%] left-[-6vw] z-[5] w-[70vw] opacity-90 md:left-[-2vw] md:w-[38vw]"
+        >
+          <Image
+            src="/images/clouds/cloud-1.png"
+            alt=""
+            width={2400}
+            height={1000}
+            sizes="(max-width: 768px) 70vw, 38vw"
+            className="h-auto w-full"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 text-center sm:px-6">
           <p className="font-body text-[12px] font-medium tracking-[0.02em] text-twilight/70">
             {t("eyebrow")}
           </p>
@@ -172,15 +202,30 @@ export function Hero({ hasHeroImage }: HeroProps) {
 
           <div className="relative mt-12 aspect-[4/5] w-[92vw] overflow-hidden rounded-[28px] md:aspect-[2/1] md:w-[min(1100px,90vw)]">
             {hasHeroImage ? (
-              <Image
-                src="/images/hero.webp"
-                alt={t("imageAlt")}
-                fill
-                priority
-                sizes="100vw"
-                quality={80}
-                className="object-cover object-[40%_center] md:object-center"
-              />
+              <>
+                <Image
+                  src="/images/hero.webp"
+                  alt={t("imageAlt")}
+                  fill
+                  priority
+                  sizes="100vw"
+                  quality={80}
+                  placeholder="blur"
+                  blurDataURL={IMAGE_LQIP["/images/hero.webp"]}
+                  className="hidden object-cover object-[center_40%] md:block"
+                />
+                <Image
+                  src="/images/hero-mobile.webp"
+                  alt={t("imageAlt")}
+                  fill
+                  priority
+                  sizes="100vw"
+                  quality={80}
+                  placeholder="blur"
+                  blurDataURL={IMAGE_LQIP["/images/hero-mobile.webp"]}
+                  className="block object-cover object-[center_40%] md:hidden"
+                />
+              </>
             ) : (
               <div
                 aria-label={t("imageAlt")}
@@ -213,9 +258,49 @@ export function Hero({ hasHeroImage }: HeroProps) {
     <section
       id="hero"
       ref={outerRef}
-      className="relative -mt-16 h-[250vh] bg-bg md:h-[300vh]"
+      style={skyGradientStyle}
+      className="relative -mt-16 h-[250vh] md:h-[300vh]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+        {/* Cloud 1: back layer (z-5, behind headline), left side */}
+        <m.div
+          aria-hidden="true"
+          style={{
+            x: cloud1ScrollX,
+            opacity: cloudScrollOpacity,
+            willChange: isPinned ? "transform, opacity" : "auto",
+          }}
+          className="pointer-events-none absolute top-[10%] left-[-6vw] z-[5] w-[70vw] md:top-[12%] md:left-[-3vw] md:w-[38vw]"
+        >
+          <m.div
+            initial={{ x: isMobile ? "-15vw" : "-30vw", opacity: 0 }}
+            animate={{ x: 0, opacity: 0.95 }}
+            transition={{ duration: 2.4, ease: MOTION.ease }}
+          >
+            <m.div
+              animate={{
+                x: isMobile ? [-9, 9] : [-18, 18],
+                y: isMobile ? [-3, 3] : [-6, 6],
+              }}
+              transition={{
+                duration: 18,
+                repeat: Infinity,
+                repeatType: "mirror",
+                ease: "easeInOut",
+              }}
+            >
+              <Image
+                src="/images/clouds/cloud-1.png"
+                alt=""
+                width={2400}
+                height={1000}
+                sizes="(max-width: 768px) 70vw, 38vw"
+                className="h-auto w-full select-none"
+              />
+            </m.div>
+          </m.div>
+        </m.div>
+
         {/* Text layer (z-10, goes behind the rising image layer) */}
         <m.div
           style={{
@@ -225,7 +310,7 @@ export function Hero({ hasHeroImage }: HeroProps) {
             filter: textFilter,
             willChange: isPinned ? "transform, opacity, filter" : "auto",
           }}
-          className={`relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 pt-20 text-center sm:px-6 sm:pt-24 ${
+          className={`relative z-10 mx-auto flex h-[71svh] max-w-6xl flex-col items-center justify-center px-4 pt-[72px] text-center sm:px-6 ${
             textHidden ? "pointer-events-none" : ""
           }`}
         >
@@ -271,11 +356,10 @@ export function Hero({ hasHeroImage }: HeroProps) {
             </Reveal>
           </div>
 
-          {/* Scroll hint: 1px x 32px line with looping dot */}
           <m.div
             style={{ opacity: scrollHintOpacity }}
             aria-hidden="true"
-            className="mt-5 hidden flex-col items-center md:flex"
+            className="hidden flex-col items-center md:absolute md:bottom-3 md:flex"
           >
             <div className="relative h-8 w-px overflow-hidden bg-twilight/20">
               <m.span
@@ -325,15 +409,30 @@ export function Hero({ hasHeroImage }: HeroProps) {
               className="relative h-full w-full"
             >
               {hasHeroImage ? (
-                <Image
-                  src="/images/hero.webp"
-                  alt={t("imageAlt")}
-                  fill
-                  priority
-                  sizes="100vw"
-                  quality={80}
-                  className="object-cover object-[40%_center] md:object-center"
-                />
+                <>
+                  <Image
+                    src="/images/hero.webp"
+                    alt={t("imageAlt")}
+                    fill
+                    priority
+                    sizes="100vw"
+                    quality={80}
+                    placeholder="blur"
+                    blurDataURL={IMAGE_LQIP["/images/hero.webp"]}
+                    className="hidden object-cover object-[center_40%] md:block"
+                  />
+                  <Image
+                    src="/images/hero-mobile.webp"
+                    alt={t("imageAlt")}
+                    fill
+                    priority
+                    sizes="100vw"
+                    quality={80}
+                    placeholder="blur"
+                    blurDataURL={IMAGE_LQIP["/images/hero-mobile.webp"]}
+                    className="block object-cover object-[center_40%] md:hidden"
+                  />
+                </>
               ) : (
                 <div
                   role="img"
@@ -390,6 +489,45 @@ export function Hero({ hasHeroImage }: HeroProps) {
             </div>
           </m.div>
         </div>
+
+        {/* Cloud 2: front layer (z-25, overlapping top-right edge of image card) */}
+        <m.div
+          aria-hidden="true"
+          style={{
+            x: cloud2ScrollX,
+            opacity: cloudScrollOpacity,
+            willChange: isPinned ? "transform, opacity" : "auto",
+          }}
+          className="pointer-events-none absolute top-[62svh] right-[-6vw] z-[25] w-[48vw] blur-[0.5px] md:top-[61svh] md:right-[1vw] md:w-[26vw]"
+        >
+          <m.div
+            initial={{ x: isMobile ? "15vw" : "30vw", opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 2.4, ease: MOTION.ease }}
+          >
+            <m.div
+              animate={{
+                x: isMobile ? [-7, 7] : [-14, 14],
+                y: isMobile ? [-2.5, 2.5] : [-5, 5],
+              }}
+              transition={{
+                duration: 14,
+                repeat: Infinity,
+                repeatType: "mirror",
+                ease: "easeInOut",
+              }}
+            >
+              <Image
+                src="/images/clouds/cloud-2.png"
+                alt=""
+                width={1600}
+                height={800}
+                sizes="(max-width: 768px) 48vw, 26vw"
+                className="h-auto w-full select-none"
+              />
+            </m.div>
+          </m.div>
+        </m.div>
       </div>
     </section>
   );

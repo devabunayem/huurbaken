@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
+import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -13,9 +14,10 @@ const itemKeys = ["item1", "item2", "item3"] as const;
 
 interface TestimonialsProps {
   images: (string | undefined)[];
+  avatars?: (string | undefined)[];
 }
 
-export function Testimonials({ images }: TestimonialsProps) {
+export function Testimonials({ images, avatars = [] }: TestimonialsProps) {
   const t = useTranslations("testimonials");
   const { shouldReduceMotion, scaleDuration } = useMotionProfile();
   const [index, setIndex] = useState(0);
@@ -96,8 +98,9 @@ export function Testimonials({ images }: TestimonialsProps) {
                 >
                   <ImagePlaceholder
                     src={images[index]}
-                    alt={t(`items.${currentKey}.alt`)}
+                    alt={t(`items.${currentKey}.alt`, { name })}
                     aspect="aspect-[4/3] md:aspect-auto"
+                    objectPosition="center 30%"
                     className="h-full w-full"
                     sizes="(max-width: 768px) 100vw, 600px"
                   />
@@ -148,9 +151,19 @@ export function Testimonials({ images }: TestimonialsProps) {
                   >
                     <div
                       aria-hidden="true"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-50 font-body text-[14px] font-semibold text-twilight"
+                      className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-cyan-50 font-body text-[14px] font-semibold text-twilight"
                     >
-                      {name.charAt(0)}
+                      {avatars[index] ? (
+                        <Image
+                          src={avatars[index]}
+                          alt=""
+                          width={36}
+                          height={36}
+                          className="h-9 w-9 object-cover"
+                        />
+                      ) : (
+                        name.charAt(0)
+                      )}
                     </div>
                     <div>
                       <p className="font-body text-[14px] font-semibold text-twilight">

@@ -112,6 +112,7 @@ docs/                # Project documentation / SRS
 
 ## Brand
 
+- **Photos:** Photos are generated or licensed test assets; all people are fictional.
 - **Logo & Icons (`public/brand/`):** `logo.png`, `favicon.svg`, `favicon.ico`, `favicon-96x96.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`
 - **Color Palette:**
   - `twilight`: `#03045E` (dark base: hero, footer, headings)

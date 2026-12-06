@@ -39,7 +39,7 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="bg-cyan-50 pt-[clamp(80px,10vw,140px)]"
+      className="border-t border-twilight/[0.08] bg-white pt-[clamp(80px,10vw,140px)]"
     >
       <div className="mx-auto max-w-[640px] px-6 text-center md:px-10">
         <Reveal>
@@ -97,7 +97,8 @@ export function FinalCta({ imageSrc }: FinalCtaProps) {
           >
             <ImagePlaceholder
               src={imageSrc}
-              alt={t("imageAlt")}
+              alt=""
+              objectPosition="center 60%"
               className="h-[clamp(260px,32vw,460px)] w-full rounded-none"
               sizes="100vw"
             />

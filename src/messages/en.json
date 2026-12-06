@@ -14,7 +14,18 @@
     "contact": "Contact",
     "cta": "Leave your details",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "menuWord": "Menu",
+    "closeWord": "Close",
+    "cardNav": {
+      "sellTitle": "Selling",
+      "sellDesc": "Direct offer with the tenant staying in place.",
+      "aboutTitle": "Huurbaken",
+      "aboutDesc": "How we buy, references and answers.",
+      "contactTitle": "Contact",
+      "contactDesc": "Speak directly with our acquisition team.",
+      "contactPage": "Contact page"
+    }
   },
   "common": {
     "brand": "Huurbaken",
@@ -29,7 +40,7 @@
     "body": "Huurbaken buys homes and buildings with the tenant staying in place. You get one offer from a direct buyer, a clear timeline and a notary date you agree to. The rent keeps coming in until the keys change hands.",
     "cta1": "Request an indicative offer",
     "cta2": "How it works",
-    "imageAlt": "Rented residential property acquired directly by Huurbaken",
+    "imageAlt": "Historic canal houses at blue hour with lit windows",
     "reveal": {
       "eyebrow": "Direct buyer. Clear timeline. Notary-backed.",
       "chip1": "One direct offer",
@@ -94,17 +105,17 @@
       "item1": {
         "title": "Townhouse, Rotterdam",
         "description": "Four-room townhouse with a tenant on an indefinite lease. Bought without notice, the tenant stayed.",
-        "alt": "Rented townhouse in Rotterdam"
+        "alt": "Brick townhouse in Rotterdam with a tenant living in it"
       },
       "item2": {
         "title": "Apartment complex, Apeldoorn",
         "description": "Six rented apartments in one VvE. Two leases renewed in the first year under our ownership.",
-        "alt": "Rented apartment complex in Apeldoorn"
+        "alt": "Six-unit brick apartment block in Apeldoorn"
       },
       "item3": {
         "title": "Family house, Utrecht",
         "description": "House on leased land with a tenant of eleven years. Ground-lease terms were settled before the offer.",
-        "alt": "Rented family house in Utrecht"
+        "alt": "Family house in Utrecht with a front garden"
       }
     }
   },
@@ -182,21 +193,57 @@
         "quote": "Our tenant had lived there for nine years and stayed without a single disruption, while our transfer closed on the exact date we chose.",
         "name": "Hendrik van der Berg",
         "role": "Private landlord, Rotterdam",
-        "alt": "Portrait of Hendrik van der Berg"
+        "alt": "Portrait of {name}, property owner"
       },
       "item2": {
         "quote": "We received a clear written offer within three working days and avoided months of viewings or uncertainty.",
         "name": "Marlies Vermeer",
         "role": "Vermeer Vastgoed Beheer, Utrecht",
-        "alt": "Portrait of Marlies Vermeer"
+        "alt": "Portrait of {name}, property owner"
       },
       "item3": {
         "quote": "Rent kept arriving until the notary appointment, and every step in the timeline was communicated upfront.",
         "name": "Pieter de Vries",
         "role": "Portfolio owner, Apeldoorn",
-        "alt": "Portrait of Pieter de Vries"
+        "alt": "Portrait of {name}, property owner"
       }
     }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions owners ask first",
+    "intro": "Short answers. For anything specific to your lease, call us and we will tell you straight away.",
+    "cta": "Contact us",
+    "items": [
+      {
+        "q": "Does my tenant have to leave?",
+        "a": "No. The lease continues with the same tenant and the same terms. The buyer takes over the landlord's obligations from the transfer date."
+      },
+      {
+        "q": "Do I pay any commission or fees?",
+        "a": "No agency commission and no listing costs. The notary and land-registry costs of the transfer are for us. The price you agree is the price you receive."
+      },
+      {
+        "q": "How fast will I get an offer?",
+        "a": "We call you within one working day. A written indicative offer follows within three working days."
+      },
+      {
+        "q": "Is the indicative offer binding?",
+        "a": "No. It is based on the lease, the rent statement and the maintenance history, with the assumptions written out. You commit to nothing until you agree to a final offer."
+      },
+      {
+        "q": "Which properties do you buy?",
+        "a": "Rented homes, apartment buildings and single units within a VvE, as long as there is a tenant in place."
+      },
+      {
+        "q": "What happens to the rent before the transfer?",
+        "a": "You keep collecting the rent until the transfer date. It is settled up at the notary."
+      },
+      {
+        "q": "Will you contact my tenant?",
+        "a": "Only when the tenant's cooperation is needed, for example for an inspection. We agree timing and wording with you first."
+      }
+    ]
   },
   "finalCta": {
     "eyebrow": "No obligation, no agent",
