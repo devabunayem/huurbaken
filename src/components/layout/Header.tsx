@@ -8,7 +8,6 @@ import CardNav, { type CardNavItem } from "@/components/layout/CardNav";
 import { Link } from "@/i18n/navigation";
 import { SHOW_FAQ } from "@/lib/config";
 import { MOTION, useMotionProfile } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 import { LanguageSwitch } from "./LanguageSwitch";
 
 interface HeaderProps {
@@ -66,13 +65,13 @@ function CardNavLink({
   );
 }
 
-export function Header({ hasLogoFull = false, hasLogoWhite = false }: HeaderProps) {
+export function Header({ hasLogoFull = false }: HeaderProps) {
   const tNav = useTranslations("nav");
+  const tHero = useTranslations("hero");
   const tCommon = useTranslations("common");
   const tFooter = useTranslations("footer");
   const { shouldReduceMotion, scaleDuration } = useMotionProfile();
 
-  const [onDark, setOnDark] = useState(false);
   const [heroPinned, setHeroPinned] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -102,7 +101,6 @@ export function Header({ hasLogoFull = false, hasLogoWhite = false }: HeaderProp
         onDark?: boolean;
         pinned?: boolean;
       }>;
-      setOnDark(Boolean(customEvent.detail?.onDark));
       if (customEvent.detail?.pinned !== undefined) {
         setHeroPinned(Boolean(customEvent.detail.pinned));
       }
@@ -122,7 +120,7 @@ export function Header({ hasLogoFull = false, hasLogoWhite = false }: HeaderProp
       textColor: "#03045E",
       links: [
         { label: tNav("howItWorks"), href: "/#how-it-works" },
-        { label: tNav("cta"), href: "/sell" },
+        { label: tHero("cta1"), href: "/sell" },
       ],
     },
     {
@@ -152,19 +150,7 @@ export function Header({ hasLogoFull = false, hasLogoWhite = false }: HeaderProp
     },
   ];
 
-  const showWhiteSvg = onDark && hasLogoWhite;
-  const showFullSvg = !onDark && hasLogoFull;
-
-  const logoElement = showWhiteSvg ? (
-    <Image
-      src="/brand/logo-white.svg"
-      alt={tCommon("brand")}
-      width={140}
-      height={28}
-      className="h-6 w-auto sm:h-7"
-      priority
-    />
-  ) : showFullSvg ? (
+  const logoElement = hasLogoFull ? (
     <Image
       src="/brand/logo-full.svg"
       alt={tCommon("brand")}
@@ -180,18 +166,10 @@ export function Header({ hasLogoFull = false, hasLogoWhite = false }: HeaderProp
         alt=""
         width={28}
         height={28}
-        className={cn(
-          "h-6 w-6 object-contain transition-all duration-300 sm:h-7 sm:w-7",
-          onDark && "brightness-0 invert"
-        )}
+        className="h-6 w-6 object-contain sm:h-7 sm:w-7"
         priority
       />
-      <span
-        className={cn(
-          "font-heading text-[18px] tracking-tight transition-colors duration-300 sm:text-[21px]",
-          onDark ? "text-white" : "text-twilight"
-        )}
-      >
+      <span className="font-heading text-[18px] tracking-tight text-twilight sm:text-[21px]">
         {tCommon("brand")}
       </span>
     </span>
@@ -199,7 +177,7 @@ export function Header({ hasLogoFull = false, hasLogoWhite = false }: HeaderProp
 
   return (
     <m.header
-      data-surface={onDark ? "dark" : "light"}
+      data-surface="light"
       initial={false}
       animate={{
         y: hidden ? "-120%" : 0,
@@ -218,10 +196,10 @@ export function Header({ hasLogoFull = false, hasLogoWhite = false }: HeaderProp
           logoAlt={tCommon("brand")}
           logoHref="/"
           items={items}
-          cta={{ label: tNav("cta"), href: "/sell" }}
-          rightExtra={<LanguageSwitch onDark={onDark} />}
-          theme={onDark ? "dark" : "light"}
-          surface="glass"
+          cta={{ label: tNav("cta"), href: "/contact" }}
+          rightExtra={<LanguageSwitch />}
+          theme="light"
+          surface="solid"
           openOn="click"
           cardEffect="rise"
           maxWidth={960}
