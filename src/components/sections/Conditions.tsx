@@ -136,7 +136,7 @@ export function Conditions() {
   return (
     <section
       aria-labelledby="conditions-heading"
-      className="bg-white py-[clamp(80px,10vw,140px)]"
+      className="relative z-10 py-[clamp(80px,10vw,140px)]"
     >
       <div className="mx-auto max-w-[1200px] px-6 md:px-10">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">

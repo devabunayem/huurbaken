@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+import { m, useScroll, useSpring, useTransform } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { Reveal } from "@/components/motion/Reveal";
@@ -24,14 +26,46 @@ interface ReferencesProps {
 export function References({ images }: ReferencesProps) {
   const t = useTranslations("references");
   const { isMobile, shouldReduceMotion } = useMotionProfile();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 28,
+    mass: 0.3,
+  });
+
+  // Smoothly fade the full-screen light cyan-100 backdrop in as References enters
+  // and back out to white as the section leaves the viewport.
+  const backdropOpacity = useTransform(
+    smoothProgress,
+    [0.08, 0.25, 0.75, 0.92],
+    [0, 1, 1, 0]
+  );
 
   return (
     <section
       id="references"
+      ref={sectionRef}
       aria-labelledby="references-heading"
-      className="scroll-mt-20 bg-cyan-50 py-[clamp(80px,10vw,140px)]"
+      className={cn(
+        "relative scroll-mt-20 py-[clamp(80px,10vw,140px)]",
+        shouldReduceMotion ? "bg-cyan-100" : "bg-transparent"
+      )}
     >
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+      {!shouldReduceMotion && (
+        <m.div
+          aria-hidden="true"
+          style={{ opacity: backdropOpacity }}
+          className="pointer-events-none fixed inset-0 z-0 bg-cyan-100"
+        />
+      )}
+
+      <div className="relative z-10 mx-auto max-w-[1200px] px-6 md:px-10">
         <div className="text-center">
           <Reveal>
             <Eyebrow>{t("eyebrow")}</Eyebrow>
@@ -85,7 +119,7 @@ export function References({ images }: ReferencesProps) {
         </div>
 
         <Reveal delay={0.15} className="mt-12 flex justify-center">
-          <ButtonLink href="/contact" variant="secondary">
+          <ButtonLink href="/contact" variant="secondary" className="bg-white hover:bg-white/90">
             <TextRoll label={t("cta")} />
           </ButtonLink>
         </Reveal>

@@ -64,7 +64,7 @@ export function Process() {
     <section
       id="how-it-works"
       aria-labelledby="process-heading"
-      className="scroll-mt-20 bg-white py-[clamp(80px,10vw,140px)]"
+      className="relative z-10 scroll-mt-20 py-[clamp(80px,10vw,140px)]"
     >
       <div className="mx-auto max-w-[1200px] px-6 md:px-10">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start md:gap-8">
