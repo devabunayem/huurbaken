@@ -1,29 +1,42 @@
 /**
- * Seeds 40 clearly fictional demo leads (source = 'demo') into Supabase.
- * Usage: npx tsx scripts/seed-demo.ts
+ * Seeds 40 clearly fictional demo leads (source = 'demo') into MongoDB.
+ * Usage: npm run seed:demo
  */
-import { createClient } from "@supabase/supabase-js";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { MongoClient } from "mongodb";
+import { computeIndicativeEstimate } from "../src/lib/estimate";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+function loadEnvLocal() {
+  const envPath = path.join(process.cwd(), ".env.local");
+  if (!fs.existsSync(envPath)) return;
+  for (const line of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=(.*)$/);
+    if (m && !process.env[m[1]]) {
+      process.env[m[1]] = m[2].trim();
+    }
+  }
+}
 
-if (!url || !serviceKey) {
-  console.error("Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
+loadEnvLocal();
+
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB || "huurbaken";
+
+if (!uri) {
+  console.error("Missing MONGODB_URI in .env.local");
   process.exit(1);
 }
 
-const supabase = createClient(url, serviceKey, {
-  auth: { persistSession: false, autoRefreshToken: false },
-});
-
 const CITIES = [
-  { city: "Amsterdam", street: "Keizersgracht", pc: "1015 CW" },
-  { city: "Rotterdam", street: "Witte de Withstraat", pc: "3012 BL" },
-  { city: "Utrecht", street: "Oudegracht", pc: "3511 AL" },
-  { city: "Den Haag", street: "Lange Voorhout", pc: "2514 EA" },
-  { city: "Apeldoorn", street: "Loolaan", pc: "7314 AD" },
-  { city: "Eindhoven", street: "Stratumseind", pc: "5611 EN" },
-  { city: "Haarlem", street: "Grote Houtstraat", pc: "2011 SR" },
+  { city: "Amsterdam", street: "Keizersgracht", pc: "1015CW" },
+  { city: "Rotterdam", street: "Witte de Withstraat", pc: "3012BL" },
+  { city: "Utrecht", street: "Oudegracht", pc: "3511AL" },
+  { city: "Den Haag", street: "Lange Voorhout", pc: "2514EA" },
+  { city: "Apeldoorn", street: "Loolaan", pc: "7314AD" },
+  { city: "Eindhoven", street: "Stratumseind", pc: "5611EN" },
+  { city: "Haarlem", street: "Grote Houtstraat", pc: "2011SR" },
 ];
 
 const FIRST_NAMES = [
@@ -52,24 +65,41 @@ const LAST_NAMES = [
 const TYPES = ["house", "apartment", "building"] as const;
 const STATUSES = ["new", "contacted", "closed"] as const;
 const LOCALES = ["nl", "nl", "nl", "en"] as const;
+const REF_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function makeRef(idx: number): string {
+  const bytes = crypto.randomBytes(4);
+  let tail = "";
+  for (let i = 0; i < 4; i++) {
+    tail += REF_ALPHABET[bytes[i] % REF_ALPHABET.length];
+  }
+  return `HB-${String(idx + 10).slice(-2)}${tail}`;
+}
 
 async function main() {
+  const client = new MongoClient(uri!);
+  await client.connect();
+  const db = client.db(dbName);
   const now = Date.now();
-  const rows = Array.from({ length: 40 }, (_, i) => {
+
+  const leads = Array.from({ length: 40 }, (_, i) => {
     const loc = CITIES[i % CITIES.length];
     const first = FIRST_NAMES[i % FIRST_NAMES.length];
     const last = LAST_NAMES[(i * 3) % LAST_NAMES.length];
     const name = `${first} ${last}`;
     const propertyType = TYPES[i % TYPES.length];
     const status = STATUSES[i % STATUSES.length];
-    const rented = i % 6 !== 0;
-    const rent = rented ? 950 + ((i * 135) % 2600) : null;
-    const estMin = rent ? Math.round((rent * 12 * 14) / 1000) * 1000 : null;
-    const estMax = rent ? Math.round((rent * 12 * 16.5) / 1000) * 1000 : null;
+    const isRented = i % 6 !== 0;
+    const rent = isRented ? 950 + ((i * 135) % 2600) : null;
+    const est = computeIndicativeEstimate(propertyType, isRented, rent);
     const daysAgo = Math.floor((i / 40) * 45);
     const createdAt = new Date(now - daysAgo * 86400000 - (i % 8) * 3600000);
+    const id = crypto.randomUUID();
+    const houseNumber = String(10 + i * 3);
 
     return {
+      id,
+      reference: makeRef(i),
       created_at: createdAt.toISOString(),
       updated_at: createdAt.toISOString(),
       contacted_at:
@@ -78,50 +108,48 @@ async function main() {
           : null,
       consent_at: createdAt.toISOString(),
       locale: LOCALES[i % LOCALES.length],
-      address: `${10 + i * 3} · ${loc.street}, ${loc.city}`,
       postcode: loc.pc,
+      house_number: houseNumber,
+      street: loc.street,
+      city: loc.city,
+      address: `${houseNumber} · ${loc.street}, ${loc.city}`,
       property_type: propertyType,
       unit_count: propertyType === "building" ? 3 + (i % 6) : null,
-      tenant_status: rented ? "rented" : "empty",
+      is_rented: isRented,
+      tenant_status: isRented ? "rented" : "empty",
       monthly_rent: rent,
-      lease_type: rented ? (i % 2 === 0 ? "indefinite" : "fixed") : null,
-      estimate_min: estMin,
-      estimate_max: estMax,
+      lease_type: isRented ? (i % 2 === 0 ? "indefinite" : "fixed") : null,
+      estimate_min: est?.min ?? null,
+      estimate_max: est?.max ?? null,
       name,
       email: `${first.toLowerCase()}.${last.toLowerCase().replace(/\s+/g, "")}${i}@example.com`,
       phone: `06-0000${String(1000 + i).slice(-4)}`,
       role: i % 5 === 0 ? "heir" : "owner",
       best_time: i % 3 === 0 ? "morning" : "afternoon",
       message: i % 2 === 0 ? "Demo inquiry for testing dashboard filters." : null,
+      notes: null,
       consent: true,
       status,
       source: "demo",
     };
   });
 
-  const { data, error } = await supabase
-    .from("leads")
-    .insert(rows)
-    .select("id, created_at, status");
+  await db.collection("leads").insertMany(leads);
+  await db.collection("lead_events").insertMany(
+    leads.map((l) => ({
+      id: crypto.randomUUID(),
+      lead_id: l.id,
+      type: "created",
+      from_status: null,
+      to_status: l.status,
+      note: null,
+      actor_email: "seed-demo",
+      created_at: l.created_at,
+    }))
+  );
 
-  if (error) {
-    console.error("Failed to seed demo leads:", error.message);
-    process.exit(1);
-  }
-
-  if (data && data.length > 0) {
-    await supabase.from("lead_events").insert(
-      data.map((lead) => ({
-        lead_id: lead.id,
-        type: "created",
-        to_status: lead.status,
-        actor_email: "seed-demo",
-        created_at: lead.created_at,
-      }))
-    );
-  }
-
-  console.log(`Inserted ${data?.length ?? 0} fictional demo leads.`);
+  console.log(`Inserted ${leads.length} fictional demo leads.`);
+  await client.close();
 }
 
 void main();

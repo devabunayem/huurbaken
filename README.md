@@ -151,3 +151,26 @@ Run [`supabase/schema.sql`](supabase/schema.sql) in your Supabase **SQL Editor**
 npx tsx scripts/seed-demo.ts   # Insert 40 fictional leads
 npx tsx scripts/clear-demo.ts  # Remove all demo leads
 ```
+
+
+---
+
+## Backend and Security
+
+- **Architecture**: Next.js 16 App Router handles localized public routes (`/nl`, `/en`), `/api/leads` (`POST` only), and the protected `/admin` control room backed by MongoDB Atlas (`leads`, `lead_events`, `rate_limits` collections).
+- **Form Flow**: `/sell` (`/nl/verkopen`) validates inputs client-side and server-side with a shared Zod schema (`src/lib/validations/lead.ts`), normalizes postcodes, computes indicative estimates server-side (`src/lib/estimate.ts`), enforces honeypot + MongoDB IP rate-limiting (5/hour), generates unique `HB-XXXXXX` references, and redirects to `/thanks?ref=...`.
+- **Auth & Access**: `/admin` and `/api/admin/*` are protected by `src/proxy.ts` and server-side `requireAdmin()` / `requireAdminApi()` using HMAC-SHA256 signed `httpOnly` cookies (`ADMIN_SESSION_SECRET`) and rate-limited login (5 attempts / 15 min).
+- **Demo Data**: Run `npm run seed:demo` to insert 40 fictional leads (`source = 'demo'`) and `npm run clear:demo` to remove them.
+- **Note**: *No emails are sent (demo project). Submissions appear in the admin dashboard. Demo data is fictional.*
+
+### Environment Variables
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB Atlas connection string (server-only) |
+| `MONGODB_DB` | Database name (default `huurbaken`) |
+| `ADMIN_EMAIL` | Authorized admin login email |
+| `ADMIN_PASSWORD` | Authorized admin login password |
+| `ADMIN_SESSION_SECRET` | 32+ char hex secret for signing session cookies |
+| `RATE_LIMIT_SALT` | 32+ char hex salt for hashing rate-limit IPs |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL (`http://localhost:3000` locally) |
