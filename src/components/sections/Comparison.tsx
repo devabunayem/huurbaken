@@ -220,15 +220,18 @@ export function Comparison() {
 
             {/* Header row */}
             <Reveal
-              className="relative z-10 grid h-[96px] grid-cols-[1.4fr_1fr_1fr] items-end border-b border-twilight/10 pb-5"
+              className="relative z-10 grid h-[96px] grid-cols-[1.4fr_1fr_1fr] items-end border-b border-twilight/10"
             >
               <div
                 role="columnheader"
-                className="pr-4 font-heading text-[22px] leading-tight text-twilight"
+                className="pb-5 pr-4 font-heading text-[22px] leading-tight text-twilight"
               >
                 {t("columns.feature")}
               </div>
-              <div role="columnheader" className="px-3 text-center">
+              <div
+                role="columnheader"
+                className="flex h-full flex-col justify-end border-b border-white/15 px-3 pb-5 text-center"
+              >
                 <div className="font-heading text-[22px] leading-tight text-white">
                   {t("columns.huurbaken")}
                 </div>
@@ -236,7 +239,7 @@ export function Comparison() {
                   {t("columns.huurbakenSub")}
                 </div>
               </div>
-              <div role="columnheader" className="px-3 text-center">
+              <div role="columnheader" className="px-3 pb-5 text-center">
                 <div className="font-heading text-[22px] leading-tight text-twilight">
                   {t("columns.agent")}
                 </div>
@@ -261,7 +264,12 @@ export function Comparison() {
                 >
                   {t(`rows.${row.key}.label`)}
                 </div>
-                <div role="cell" className="flex items-center justify-center px-3">
+                <div
+                  role="cell"
+                  className={`flex h-full items-center justify-center px-3 ${
+                    idx < rows.length - 1 ? "border-b border-white/15" : ""
+                  }`}
+                >
                   {renderValue(row.huurbaken, row.key, idx, "huurbaken")}
                 </div>
                 <div role="cell" className="flex items-center justify-center px-3">
