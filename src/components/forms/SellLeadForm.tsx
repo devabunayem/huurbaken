@@ -58,28 +58,28 @@ export function SellLeadForm() {
   const [step, setStep] = useState(1);
   const [direction, setDirection] = useState(1);
 
-  // Step 1
+  // Step 1: Contact details
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState<"" | "owner" | "heir" | "other">("");
+  const [bestTime, setBestTime] = useState<"" | "morning" | "afternoon" | "evening">("");
+
+  // Step 2: Property location
   const [postcode, setPostcode] = useState("");
   const [houseNumber, setHouseNumber] = useState("");
   const [streetCity, setStreetCity] = useState("");
   const [pdokStatus, setPdokStatus] = useState<"idle" | "loading" | "found">("idle");
   const [streetTouched, setStreetTouched] = useState(false);
 
-  // Step 2
+  // Step 3: Property type
   const [propertyType, setPropertyType] = useState<PropertyType>("house");
   const [unitCount, setUnitCount] = useState("");
 
-  // Step 3
+  // Step 4: Tenant, rent, message & consent
   const [rentedOut, setRentedOut] = useState<"yes" | "no">("yes");
   const [monthlyRent, setMonthlyRent] = useState("");
   const [leaseType, setLeaseType] = useState<"" | "indefinite" | "fixed" | "notSure">("");
-
-  // Step 4
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [role, setRole] = useState<"" | "owner" | "heir" | "other">("");
-  const [bestTime, setBestTime] = useState<"" | "morning" | "afternoon" | "evening">("");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const [consentAt, setConsentAt] = useState<string | null>(null);
@@ -153,6 +153,16 @@ export function SellLeadForm() {
     const nextErrors: FieldErrors = {};
 
     if (currentStep === 1) {
+      if (!name.trim()) {
+        nextErrors.name = t("errors.name");
+      }
+      if (!isValidPhone(phone)) {
+        nextErrors.phone = t("errors.phone");
+      }
+      if (!EMAIL_REGEX.test(email.trim())) {
+        nextErrors.email = t("errors.email");
+      }
+    } else if (currentStep === 2) {
       if (!POSTCODE_REGEX.test(postcode.trim())) {
         nextErrors.postcode = t("errors.postcode");
       }
@@ -162,28 +172,18 @@ export function SellLeadForm() {
       if (streetCity.trim().length < 2) {
         nextErrors.streetCity = t("errors.streetCity");
       }
-    } else if (currentStep === 2) {
+    } else if (currentStep === 3) {
       if (propertyType === "building") {
         const units = Number(unitCount);
         if (!Number.isInteger(units) || units < 1 || units > 99) {
           nextErrors.unitCount = t("errors.unitCount");
         }
       }
-    } else if (currentStep === 3) {
+    } else if (currentStep === 4) {
       if (rentedOut === "yes") {
         if (!Number.isFinite(parsedRent) || parsedRent <= 0 || parsedRent > 50000) {
           nextErrors.monthlyRent = t("errors.monthlyRent");
         }
-      }
-    } else if (currentStep === 4) {
-      if (!name.trim()) {
-        nextErrors.name = t("errors.name");
-      }
-      if (!EMAIL_REGEX.test(email.trim())) {
-        nextErrors.email = t("errors.email");
-      }
-      if (!isValidPhone(phone)) {
-        nextErrors.phone = t("errors.phone");
       }
       if (!consent) {
         nextErrors.consent = t("errors.consent");
@@ -276,7 +276,7 @@ export function SellLeadForm() {
     "mt-1.5 h-11 w-full rounded-xl border border-twilight/15 bg-[#F9FCFE] px-3.5 font-body text-[15px] text-twilight placeholder:text-twilight/35 transition-colors focus:border-teal focus:bg-white focus:outline-none";
 
   return (
-    <div className="mt-8 rounded-2xl border border-twilight/10 bg-white/95 p-6 shadow-[0_20px_50px_-24px_rgba(3,4,94,0.12)] backdrop-blur-sm sm:p-10">
+    <div className="mt-8 rounded-2xl border border-white/80 bg-white/95 p-6 shadow-[0_24px_60px_-24px_rgba(3,4,94,0.16)] backdrop-blur-md sm:p-10">
       {/* Progress bar & step label */}
       <div className="mb-8">
         <div className="flex items-center justify-between gap-3 text-xs font-medium text-twilight/70">
@@ -325,303 +325,6 @@ export function SellLeadForm() {
               className="space-y-5"
             >
               {step === 1 && (
-                <>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="sell-postcode"
-                        className="block font-body text-xs font-medium text-twilight"
-                      >
-                        {t("postcode")} *
-                      </label>
-                      <input
-                        id="sell-postcode"
-                        type="text"
-                        autoCapitalize="characters"
-                        autoComplete="postal-code"
-                        value={postcode}
-                        onChange={(e) => {
-                          setStreetTouched(false);
-                          setPostcode(formatPostcode(e.target.value));
-                          if (errors.postcode) {
-                            setErrors((p) => ({ ...p, postcode: undefined }));
-                          }
-                        }}
-                        placeholder={t("postcodePlaceholder")}
-                        className={inputBase}
-                      />
-                      {errors.postcode && (
-                        <p className="mt-1.5 font-body text-xs text-amber-800">
-                          {errors.postcode}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="sell-house-number"
-                        className="block font-body text-xs font-medium text-twilight"
-                      >
-                        {t("houseNumber")} *
-                      </label>
-                      <input
-                        id="sell-house-number"
-                        type="text"
-                        value={houseNumber}
-                        onChange={(e) => {
-                          setStreetTouched(false);
-                          setHouseNumber(e.target.value);
-                          if (errors.houseNumber) {
-                            setErrors((p) => ({ ...p, houseNumber: undefined }));
-                          }
-                        }}
-                        placeholder={t("houseNumberPlaceholder")}
-                        className={inputBase}
-                      />
-                      {errors.houseNumber && (
-                        <p className="mt-1.5 font-body text-xs text-amber-800">
-                          {errors.houseNumber}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <label
-                        htmlFor="sell-street-city"
-                        className="block font-body text-xs font-medium text-twilight"
-                      >
-                        {t("streetCity")} *
-                      </label>
-                      {pdokStatus === "loading" && (
-                        <span className="font-body text-[11px] text-teal">
-                          {t("pdokChecking")}
-                        </span>
-                      )}
-                      {pdokStatus === "found" && (
-                        <span className="inline-flex items-center gap-1 font-body text-[11px] text-teal">
-                          <Check className="h-3 w-3" />
-                          {t("pdokAuto")}
-                        </span>
-                      )}
-                    </div>
-                    <input
-                      id="sell-street-city"
-                      type="text"
-                      autoComplete="street-address"
-                      value={streetCity}
-                      onChange={(e) => {
-                        setStreetTouched(true);
-                        setStreetCity(e.target.value);
-                        if (errors.streetCity) {
-                          setErrors((p) => ({ ...p, streetCity: undefined }));
-                        }
-                      }}
-                      placeholder={t("streetCityPlaceholder")}
-                      className={inputBase}
-                    />
-                    {errors.streetCity && (
-                      <p className="mt-1.5 font-body text-xs text-amber-800">
-                        {errors.streetCity}
-                      </p>
-                    )}
-                  </div>
-                </>
-              )}
-
-              {step === 2 && (
-                <>
-                  <div>
-                    <span className="block font-body text-xs font-medium text-twilight">
-                      {t("propertyType")} *
-                    </span>
-                    <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      {PROPERTY_CARDS.map(({ key, Icon }) => {
-                        const active = propertyType === key;
-                        return (
-                          <button
-                            key={key}
-                            type="button"
-                            onClick={() => {
-                              setPropertyType(key);
-                              setErrors({});
-                            }}
-                            className={cn(
-                              "flex min-h-[88px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-4 text-center transition-all duration-200",
-                              active
-                                ? "border-twilight bg-twilight text-white"
-                                : "border-twilight/15 bg-[#F9FCFE] text-twilight/80 hover:border-teal/50 hover:bg-white"
-                            )}
-                          >
-                            <Icon
-                              className={cn(
-                                "h-5 w-5",
-                                active ? "text-surf" : "text-teal"
-                              )}
-                              aria-hidden="true"
-                            />
-                            <span className="font-body text-xs font-medium leading-snug">
-                              {t(`types.${key}`)}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {propertyType === "building" && (
-                    <div>
-                      <label
-                        htmlFor="sell-unit-count"
-                        className="block font-body text-xs font-medium text-twilight"
-                      >
-                        {t("unitCount")} *
-                      </label>
-                      <input
-                        id="sell-unit-count"
-                        type="number"
-                        inputMode="numeric"
-                        min={1}
-                        max={99}
-                        value={unitCount}
-                        onChange={(e) => {
-                          setUnitCount(e.target.value);
-                          if (errors.unitCount) {
-                            setErrors((p) => ({ ...p, unitCount: undefined }));
-                          }
-                        }}
-                        placeholder={t("unitCountPlaceholder")}
-                        className={inputBase}
-                      />
-                      {errors.unitCount && (
-                        <p className="mt-1.5 font-body text-xs text-amber-800">
-                          {errors.unitCount}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </>
-              )}
-
-              {step === 3 && (
-                <>
-                  <div>
-                    <span className="block font-body text-xs font-medium text-twilight">
-                      {t("rentedOut")} *
-                    </span>
-                    <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      {(["yes", "no"] as const).map((val) => {
-                        const active = rentedOut === val;
-                        return (
-                          <button
-                            key={val}
-                            type="button"
-                            onClick={() => {
-                              setRentedOut(val);
-                              setErrors({});
-                            }}
-                            className={cn(
-                              "flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left font-body text-sm transition-all",
-                              active
-                                ? "border-twilight bg-twilight text-white"
-                                : "border-twilight/15 bg-[#F9FCFE] text-twilight/80 hover:border-teal/50"
-                            )}
-                          >
-                            <span
-                              className={cn(
-                                "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
-                                active
-                                  ? "border-surf bg-surf"
-                                  : "border-twilight/30"
-                              )}
-                            >
-                              {active && (
-                                <span className="h-1.5 w-1.5 rounded-full bg-twilight" />
-                              )}
-                            </span>
-                            <span>
-                              {val === "yes" ? t("rentedYes") : t("rentedNo")}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {rentedOut === "yes" && (
-                    <>
-                      <div>
-                        <label
-                          htmlFor="sell-monthly-rent"
-                          className="block font-body text-xs font-medium text-twilight"
-                        >
-                          {t("monthlyRent")} *
-                        </label>
-                        <input
-                          id="sell-monthly-rent"
-                          type="number"
-                          inputMode="decimal"
-                          min={1}
-                          max={50000}
-                          value={monthlyRent}
-                          onChange={(e) => {
-                            setMonthlyRent(e.target.value);
-                            if (errors.monthlyRent) {
-                              setErrors((p) => ({ ...p, monthlyRent: undefined }));
-                            }
-                          }}
-                          placeholder={t("monthlyRentPlaceholder")}
-                          className={inputBase}
-                        />
-                        {errors.monthlyRent && (
-                          <p className="mt-1.5 font-body text-xs text-amber-800">
-                            {errors.monthlyRent}
-                          </p>
-                        )}
-                      </div>
-
-                      {estimateMin !== null && estimateMax !== null && (
-                        <div className="rounded-xl border border-teal/20 bg-cyan-100/35 px-4 py-3.5">
-                          <span className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-teal">
-                            {t("indicativeLabel")}
-                          </span>
-                          <p className="mt-1 font-heading text-2xl text-twilight tabular-nums">
-                            € {estimateMin.toLocaleString("en-US")} – €{" "}
-                            {estimateMax.toLocaleString("en-US")}
-                          </p>
-                        </div>
-                      )}
-                    </>
-                  )}
-
-                  <div>
-                    <label
-                      htmlFor="sell-lease-type"
-                      className="block font-body text-xs font-medium text-twilight"
-                    >
-                      {t("leaseType")}
-                    </label>
-                    <select
-                      id="sell-lease-type"
-                      value={leaseType}
-                      onChange={(e) =>
-                        setLeaseType(
-                          e.target.value as "" | "indefinite" | "fixed" | "notSure"
-                        )
-                      }
-                      className={inputBase}
-                    >
-                      <option value="">{t("leaseOptions.placeholder")}</option>
-                      <option value="indefinite">{t("leaseOptions.indefinite")}</option>
-                      <option value="fixed">{t("leaseOptions.fixed")}</option>
-                      <option value="notSure">{t("leaseOptions.notSure")}</option>
-                    </select>
-                  </div>
-                </>
-              )}
-
-              {step === 4 && (
                 <>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
@@ -759,6 +462,305 @@ export function SellLeadForm() {
                         <option value="evening">{t("bestTimeOptions.evening")}</option>
                       </select>
                     </div>
+                  </div>
+                </>
+              )}
+
+              {step === 2 && (
+                <>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="sell-postcode"
+                        className="block font-body text-xs font-medium text-twilight"
+                      >
+                        {t("postcode")} *
+                      </label>
+                      <input
+                        id="sell-postcode"
+                        type="text"
+                        autoCapitalize="characters"
+                        autoComplete="postal-code"
+                        value={postcode}
+                        onChange={(e) => {
+                          setStreetTouched(false);
+                          setPdokStatus("idle");
+                          setPostcode(formatPostcode(e.target.value));
+                          if (errors.postcode) {
+                            setErrors((p) => ({ ...p, postcode: undefined }));
+                          }
+                        }}
+                        placeholder={t("postcodePlaceholder")}
+                        className={inputBase}
+                      />
+                      {errors.postcode && (
+                        <p className="mt-1.5 font-body text-xs text-amber-800">
+                          {errors.postcode}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="sell-house-number"
+                        className="block font-body text-xs font-medium text-twilight"
+                      >
+                        {t("houseNumber")} *
+                      </label>
+                      <input
+                        id="sell-house-number"
+                        type="text"
+                        value={houseNumber}
+                        onChange={(e) => {
+                          setStreetTouched(false);
+                          setPdokStatus("idle");
+                          setHouseNumber(e.target.value);
+                          if (errors.houseNumber) {
+                            setErrors((p) => ({ ...p, houseNumber: undefined }));
+                          }
+                        }}
+                        placeholder={t("houseNumberPlaceholder")}
+                        className={inputBase}
+                      />
+                      {errors.houseNumber && (
+                        <p className="mt-1.5 font-body text-xs text-amber-800">
+                          {errors.houseNumber}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="sell-street-city"
+                        className="block font-body text-xs font-medium text-twilight"
+                      >
+                        {t("streetCity")} *
+                      </label>
+                      {pdokStatus === "loading" && (
+                        <span className="font-body text-[11px] text-teal">
+                          {t("pdokChecking")}
+                        </span>
+                      )}
+                      {pdokStatus === "found" && (
+                        <span className="inline-flex items-center gap-1 font-body text-[11px] text-teal">
+                          <Check className="h-3 w-3" />
+                          {t("pdokAuto")}
+                        </span>
+                      )}
+                    </div>
+                    <input
+                      id="sell-street-city"
+                      type="text"
+                      autoComplete="street-address"
+                      value={streetCity}
+                      onChange={(e) => {
+                        setStreetTouched(true);
+                        setStreetCity(e.target.value);
+                        if (errors.streetCity) {
+                          setErrors((p) => ({ ...p, streetCity: undefined }));
+                        }
+                      }}
+                      placeholder={t("streetCityPlaceholder")}
+                      className={inputBase}
+                    />
+                    {errors.streetCity && (
+                      <p className="mt-1.5 font-body text-xs text-amber-800">
+                        {errors.streetCity}
+                      </p>
+                    )}
+                  </div>
+                </>
+              )}
+
+              {step === 3 && (
+                <>
+                  <div>
+                    <span className="block font-body text-xs font-medium text-twilight">
+                      {t("propertyType")} *
+                    </span>
+                    <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      {PROPERTY_CARDS.map(({ key, Icon }) => {
+                        const active = propertyType === key;
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => {
+                              setPropertyType(key);
+                              setErrors({});
+                            }}
+                            className={cn(
+                              "flex min-h-[88px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-4 text-center transition-all duration-200",
+                              active
+                                ? "border-twilight bg-twilight text-white"
+                                : "border-twilight/15 bg-[#F9FCFE] text-twilight/80 hover:border-teal/50 hover:bg-white"
+                            )}
+                          >
+                            <Icon
+                              className={cn(
+                                "h-5 w-5",
+                                active ? "text-surf" : "text-teal"
+                              )}
+                              aria-hidden="true"
+                            />
+                            <span className="font-body text-xs font-medium leading-snug">
+                              {t(`types.${key}`)}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {propertyType === "building" && (
+                    <div>
+                      <label
+                        htmlFor="sell-unit-count"
+                        className="block font-body text-xs font-medium text-twilight"
+                      >
+                        {t("unitCount")} *
+                      </label>
+                      <input
+                        id="sell-unit-count"
+                        type="number"
+                        inputMode="numeric"
+                        min={1}
+                        max={99}
+                        value={unitCount}
+                        onChange={(e) => {
+                          setUnitCount(e.target.value);
+                          if (errors.unitCount) {
+                            setErrors((p) => ({ ...p, unitCount: undefined }));
+                          }
+                        }}
+                        placeholder={t("unitCountPlaceholder")}
+                        className={inputBase}
+                      />
+                      {errors.unitCount && (
+                        <p className="mt-1.5 font-body text-xs text-amber-800">
+                          {errors.unitCount}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+
+              {step === 4 && (
+                <>
+                  <div>
+                    <span className="block font-body text-xs font-medium text-twilight">
+                      {t("rentedOut")} *
+                    </span>
+                    <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {(["yes", "no"] as const).map((val) => {
+                        const active = rentedOut === val;
+                        return (
+                          <button
+                            key={val}
+                            type="button"
+                            onClick={() => {
+                              setRentedOut(val);
+                              setErrors({});
+                            }}
+                            className={cn(
+                              "flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left font-body text-sm transition-all",
+                              active
+                                ? "border-twilight bg-twilight text-white"
+                                : "border-twilight/15 bg-[#F9FCFE] text-twilight/80 hover:border-teal/50"
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
+                                active
+                                  ? "border-surf bg-surf"
+                                  : "border-twilight/30"
+                              )}
+                            >
+                              {active && (
+                                <span className="h-1.5 w-1.5 rounded-full bg-twilight" />
+                              )}
+                            </span>
+                            <span>
+                              {val === "yes" ? t("rentedYes") : t("rentedNo")}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {rentedOut === "yes" && (
+                    <>
+                      <div>
+                        <label
+                          htmlFor="sell-monthly-rent"
+                          className="block font-body text-xs font-medium text-twilight"
+                        >
+                          {t("monthlyRent")} *
+                        </label>
+                        <input
+                          id="sell-monthly-rent"
+                          type="number"
+                          inputMode="decimal"
+                          min={1}
+                          max={50000}
+                          value={monthlyRent}
+                          onChange={(e) => {
+                            setMonthlyRent(e.target.value);
+                            if (errors.monthlyRent) {
+                              setErrors((p) => ({ ...p, monthlyRent: undefined }));
+                            }
+                          }}
+                          placeholder={t("monthlyRentPlaceholder")}
+                          className={inputBase}
+                        />
+                        {errors.monthlyRent && (
+                          <p className="mt-1.5 font-body text-xs text-amber-800">
+                            {errors.monthlyRent}
+                          </p>
+                        )}
+                      </div>
+
+                      {estimateMin !== null && estimateMax !== null && (
+                        <div className="rounded-xl border border-teal/20 bg-cyan-100/35 px-4 py-3.5">
+                          <span className="block font-body text-[11px] font-medium uppercase tracking-[0.14em] text-teal">
+                            {t("indicativeLabel")}
+                          </span>
+                          <p className="mt-1 font-heading text-2xl text-twilight tabular-nums">
+                            € {estimateMin.toLocaleString("en-US")} – €{" "}
+                            {estimateMax.toLocaleString("en-US")}
+                          </p>
+                        </div>
+                      )}
+                    </>
+                  )}
+
+                  <div>
+                    <label
+                      htmlFor="sell-lease-type"
+                      className="block font-body text-xs font-medium text-twilight"
+                    >
+                      {t("leaseType")}
+                    </label>
+                    <select
+                      id="sell-lease-type"
+                      value={leaseType}
+                      onChange={(e) =>
+                        setLeaseType(
+                          e.target.value as "" | "indefinite" | "fixed" | "notSure"
+                        )
+                      }
+                      className={inputBase}
+                    >
+                      <option value="">{t("leaseOptions.placeholder")}</option>
+                      <option value="indefinite">{t("leaseOptions.indefinite")}</option>
+                      <option value="fixed">{t("leaseOptions.fixed")}</option>
+                      <option value="notSure">{t("leaseOptions.notSure")}</option>
+                    </select>
                   </div>
 
                   <div>
