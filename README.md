@@ -1,51 +1,92 @@
 # Huurbaken
 
-Bilingual (NL/EN) lead-generation website for direct acquisition of rented residential properties and buildings.
+Bilingual (**NL / EN**) lead-generation web application for **Huurbaken**, a direct buyer of rented residential homes and investment buildings.
 
-- **Live URL:** TODO
-- **Repository:** TODO
+- **Repository:** [https://github.com/devabunayem/huurbaken](https://github.com/devabunayem/huurbaken)
+- **Live URL:** _TODO_
 
-## Stack
+---
 
-- Next.js (App Router) + TypeScript (strict)
-- Tailwind CSS v4 + Framer Motion
-- next-intl (`nl` default, `en`; `/nl` and `/en` prefixes with localized pathnames)
-- React Hook Form + Zod + `@hookform/resolvers`
-- Supabase (`@supabase/supabase-js`, `@supabase/ssr`) + Resend
-- ESLint + Prettier
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Turbopack) + TypeScript (strict) |
+| Styling | Tailwind CSS v4 + `clsx` + `tailwind-merge` |
+| Animation | Framer Motion |
+| i18n | `next-intl` (`nl` default, `en`; `/nl` and `/en` prefixes) |
+| Forms & Validation | React Hook Form + Zod + `@hookform/resolvers` |
+| Backend & Email | Supabase (`@supabase/supabase-js`, `@supabase/ssr`) + Resend |
+| Icons | `lucide-react` |
+| Tooling | ESLint + Prettier |
+
+---
+
+## Localized Routes
+
+| Purpose | Dutch (`/nl`) | English (`/en`) |
+| --- | --- | --- |
+| Home | `/nl` | `/en` |
+| Sell / Valuation | `/nl/verkopen` | `/en/sell` |
+| Thank You | `/nl/bedankt` | `/en/thanks` |
+| About Us | `/nl/over-ons` | `/en/about` |
+| Contact | `/nl/contact` | `/en/contact` |
+| Privacy | `/nl/privacy` | `/en/privacy` |
+
+Admin (`/admin`, `/admin/login`) and API (`/api/leads`) routes are excluded from locale routing.
+
+---
 
 ## Getting Started
 
 ```bash
+git clone https://github.com/devabunayem/huurbaken.git
+cd huurbaken
 npm install
 cp .env.example .env.local
 npm run dev
 ```
 
-Available scripts:
+Open [http://localhost:3000/nl](http://localhost:3000/nl) or [http://localhost:3000/en](http://localhost:3000/en).
+
+### Scripts
 
 - `npm run dev` — Start development server
 - `npm run build` — Production build
 - `npm run start` — Start production server
 - `npm run lint` — Run ESLint
 
+---
+
 ## Environment Variables
 
-See `.env.example`:
+Copy `.env.example` to `.env.local` and configure:
 
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `RESEND_API_KEY`
-- `LEAD_NOTIFY_EMAIL`
-- `NEXT_PUBLIC_SITE_URL`
+| Variable | Description |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous/public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key (server-only) |
+| `RESEND_API_KEY` | Resend API key for lead notifications |
+| `LEAD_NOTIFY_EMAIL` | Recipient email for incoming leads |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (e.g. `https://huurbaken.nl`) |
 
-## Folder Map
+---
+
+## Database Setup
+
+Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor to create the `leads` table and Row Level Security (RLS) policies:
+- Public `INSERT` enabled for lead submissions
+- `SELECT` and `UPDATE` restricted to authenticated users
+
+---
+
+## Folder Structure
 
 ```text
 src/
   app/
-    [locale]/        # Localized public routes (/, /verkopen|/sell, /bedankt|/thanks, /over-ons|/about, /contact, /privacy)
+    [locale]/        # Localized public routes
     admin/           # Admin routes (/admin, /admin/login)
     api/leads/       # Lead submission API route
   components/
@@ -67,15 +108,17 @@ supabase/
 docs/                # Project documentation / SRS
 ```
 
+---
+
 ## Brand
 
 - **Logo & Icons (`public/brand/`):** `logo.png`, `favicon.svg`, `favicon.ico`, `favicon-96x96.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`
-- **Colors:**
+- **Color Palette:**
   - `twilight`: `#03045E` (dark base: hero, footer, headings)
   - `teal`: `#0077B6` (primary: buttons, links on light background)
   - `surf`: `#00B4D8` (accent: highlights on dark background)
   - `cyan-100`: `#CAF0F8` (light surface: sections, cards)
   - `cyan-50`: `#F4FCFE` (page background)
-- **Fonts:**
+- **Typography:**
   - Headings: `Fraunces` (weights 500–700, `--font-heading`)
   - Body: `Inter` (`--font-body`)
