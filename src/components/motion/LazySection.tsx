@@ -33,8 +33,11 @@ export function LazySection({
 
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return () => window.removeEventListener("hashchange", handleHashChange);
+      const raf = requestAnimationFrame(() => setVisible(true));
+      return () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener("hashchange", handleHashChange);
+      };
     }
 
     const observer = new IntersectionObserver(
@@ -54,16 +57,13 @@ export function LazySection({
     };
   }, [visible, anchorPrefix]);
 
-  if (visible) {
-    return <>{children}</>;
-  }
-
   return (
     <div
       ref={ref}
-      id={anchorPrefix}
-      aria-hidden="true"
+      id={!visible ? anchorPrefix : undefined}
       style={{ minHeight }}
-    />
+    >
+      {visible ? children : null}
+    </div>
   );
 }
