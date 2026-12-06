@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TextRoll } from "@/components/motion/TextRoll";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { Link } from "@/i18n/navigation";
 
 const WorldMap = dynamic(
@@ -14,7 +15,7 @@ const WorldMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="aspect-[2/1] w-full rounded-2xl bg-cyan-100/20" />
+      <Skeleton className="aspect-[2/1] w-full rounded-2xl" />
     ),
   }
 );

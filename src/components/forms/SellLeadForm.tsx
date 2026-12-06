@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Building2, Check, Home, Landmark, Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { cn } from "@/lib/utils";
 
 type PropertyType = "house" | "apartment" | "building";
@@ -481,21 +482,26 @@ export function SellLeadForm() {
                 </span>
               )}
             </div>
-            <input
-              id="sell-street-city"
-              type="text"
-              autoComplete="street-address"
-              value={streetCity}
-              onChange={(e) => {
-                setStreetTouched(true);
-                setStreetCity(e.target.value);
-                if (errors.streetCity) {
-                  setErrors((p) => ({ ...p, streetCity: undefined }));
-                }
-              }}
-              placeholder={t("streetCityPlaceholder")}
-              className={inputBase}
-            />
+            <div className="relative">
+              <input
+                id="sell-street-city"
+                type="text"
+                autoComplete="street-address"
+                value={streetCity}
+                onChange={(e) => {
+                  setStreetTouched(true);
+                  setStreetCity(e.target.value);
+                  if (errors.streetCity) {
+                    setErrors((p) => ({ ...p, streetCity: undefined }));
+                  }
+                }}
+                placeholder={pdokStatus === "loading" ? "" : t("streetCityPlaceholder")}
+                className={inputBase}
+              />
+              {pdokStatus === "loading" && !streetCity && (
+                <Skeleton className="pointer-events-none absolute bottom-2.5 left-3.5 right-3.5 h-5" />
+              )}
+            </div>
             {errors.streetCity && (
               <p className="mt-1.5 font-body text-xs text-amber-800">
                 {errors.streetCity}
