@@ -20,76 +20,24 @@ const RENT_RANGES = ["r1", "r2", "r3", "r4", "r5"] as const;
 
 const WORLD_MAP_ROUTES = [
   {
-    start: {
-      lat: 64.2008,
-      lng: -149.4937,
-      label: "Fairbanks",
-    },
-    end: {
-      lat: 34.0522,
-      lng: -118.2437,
-      label: "Los Angeles",
-    },
+    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
+    end: { lat: 38.7223, lng: -9.1393, label: "Lisbon" },
   },
   {
-    start: {
-      lat: 64.2008,
-      lng: -149.4937,
-      label: "Fairbanks",
-    },
-    end: {
-      lat: -15.7975,
-      lng: -47.8919,
-      label: "Brasília",
-    },
+    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
+    end: { lat: 40.7128, lng: -74.006, label: "New York" },
   },
   {
-    start: {
-      lat: -15.7975,
-      lng: -47.8919,
-      label: "Brasília",
-    },
-    end: {
-      lat: 38.7223,
-      lng: -9.1393,
-      label: "Lisbon",
-    },
+    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
+    end: { lat: 25.2048, lng: 55.2708, label: "Dubai" },
   },
   {
-    start: {
-      lat: 51.5074,
-      lng: -0.1278,
-      label: "London",
-    },
-    end: {
-      lat: 28.6139,
-      lng: 77.209,
-      label: "New Delhi",
-    },
+    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
+    end: { lat: 47.3769, lng: 8.5417, label: "Zurich" },
   },
   {
-    start: {
-      lat: 28.6139,
-      lng: 77.209,
-      label: "New Delhi",
-    },
-    end: {
-      lat: 43.1332,
-      lng: 131.9113,
-      label: "Vladivostok",
-    },
-  },
-  {
-    start: {
-      lat: 28.6139,
-      lng: 77.209,
-      label: "New Delhi",
-    },
-    end: {
-      lat: -1.2921,
-      lng: 36.8219,
-      label: "Nairobi",
-    },
+    start: { lat: 52.3676, lng: 4.9041, label: "Amsterdam" },
+    end: { lat: 1.3521, lng: 103.8198, label: "Singapore" },
   },
 ];
 
