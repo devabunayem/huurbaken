@@ -11,7 +11,7 @@ export interface MapProps {
 }
 
 export function WorldMap({
-  dotColor = "#03045E30",
+  dotColor = "#00B4D870",
   className,
 }: MapProps) {
   const { svgMapDataUri, mapWidth, mapHeight } = useMemo(() => {
