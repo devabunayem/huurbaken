@@ -37,17 +37,7 @@ export function References({ images }: ReferencesProps) {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const active = rect.top < vh * 0.62 && rect.bottom > vh * 0.35;
-
-      setIsDeepActive((prev) => {
-        if (prev !== active) {
-          window.dispatchEvent(
-            new CustomEvent("huurbaken:deep-backdrop", {
-              detail: { active },
-            })
-          );
-        }
-        return active;
-      });
+      setIsDeepActive(active);
     }
 
     updateDeepState();
@@ -56,13 +46,26 @@ export function References({ images }: ReferencesProps) {
     return () => {
       window.removeEventListener("scroll", updateDeepState);
       window.removeEventListener("resize", updateDeepState);
+    };
+  }, [shouldReduceMotion]);
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("huurbaken:deep-backdrop", {
+        detail: { active: isDeepActive && !shouldReduceMotion },
+      })
+    );
+  }, [isDeepActive, shouldReduceMotion]);
+
+  useEffect(() => {
+    return () => {
       window.dispatchEvent(
         new CustomEvent("huurbaken:deep-backdrop", {
           detail: { active: false },
         })
       );
     };
-  }, [shouldReduceMotion]);
+  }, []);
 
   const showDark = shouldReduceMotion || isDeepActive;
 
