@@ -19,7 +19,7 @@ const conditionItems = [
 
 export function Conditions() {
   const t = useTranslations("conditions");
-  const { shouldReduceMotion, largeY } = useMotionProfile();
+  const { shouldReduceMotion, smallY } = useMotionProfile();
   const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -60,39 +60,41 @@ export function Conditions() {
       className="relative z-10 bg-white py-[clamp(80px,10vw,140px)]"
     >
       <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:sticky md:top-[120px] md:col-span-5 md:self-start">
-            <Reveal>
-              <Eyebrow>{t("eyebrow")}</Eyebrow>
-            </Reveal>
-            <SplitReveal
-              as="h2"
-              id="conditions-heading"
-              text={t("title")}
-              className="mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight text-twilight"
-            />
-            <Reveal delay={0.12}>
-              <p className="mt-4 font-body text-[15px] leading-[1.6] text-twilight/75 sm:text-[16px]">
-                {t("body")}
-              </p>
-            </Reveal>
-          </div>
+        {/* Centered header */}
+        <div className="mx-auto max-w-[680px] text-center">
+          <Reveal>
+            <Eyebrow>{t("eyebrow")}</Eyebrow>
+          </Reveal>
+          <SplitReveal
+            as="h2"
+            id="conditions-heading"
+            text={t("title")}
+            className="mt-3 font-heading text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.08] tracking-tight text-twilight"
+          />
+          <Reveal delay={0.12}>
+            <p className="mx-auto mt-4 max-w-[520px] font-body text-[15px] leading-[1.6] text-twilight/75 sm:text-[16px]">
+              {t("body")}
+            </p>
+          </Reveal>
+        </div>
 
-          <div className="flex flex-col gap-14 md:col-span-6 md:col-start-7">
-            {conditionItems.map(({ key, iconSrc }, idx) => {
-              const isFocused = shouldReduceMotion || activeIndex === idx;
-              return (
-                <article
-                  key={key}
-                  ref={(el) => {
-                    itemRefs.current[idx] = el;
-                  }}
-                  className={cn(
-                    "group/cond transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    isFocused ? "opacity-100" : "opacity-40"
-                  )}
-                >
-                  <Reveal y={largeY} delay={idx * MOTION.stagger.items}>
+        {/* Centered vertical list of horizontal icon-left + text-right rows */}
+        <div className="mx-auto mt-14 flex max-w-[640px] flex-col gap-10">
+          {conditionItems.map(({ key, iconSrc }, idx) => {
+            const isFocused = shouldReduceMotion || activeIndex === idx;
+            return (
+              <article
+                key={key}
+                ref={(el) => {
+                  itemRefs.current[idx] = el;
+                }}
+                className={cn(
+                  "group/cond transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  isFocused ? "opacity-100" : "opacity-45"
+                )}
+              >
+                <Reveal y={smallY} delay={idx * MOTION.stagger.items}>
+                  <div className="flex items-start gap-5">
                     <m.div
                       initial={
                         shouldReduceMotion ? { opacity: 0 } : { scale: 0.6, opacity: 0 }
@@ -102,7 +104,7 @@ export function Conditions() {
                       transition={
                         shouldReduceMotion ? { duration: 0.2 } : MOTION.spring
                       }
-                      className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-twilight/10 transition-all duration-300 group-hover/cond:scale-105"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-twilight/10 transition-transform duration-300 group-hover/cond:scale-105"
                     >
                       <Image
                         src={iconSrc}
@@ -116,17 +118,20 @@ export function Conditions() {
                         aria-hidden="true"
                       />
                     </m.div>
-                    <h3 className="mt-4 font-heading text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.1] text-twilight">
-                      {t(`items.${key}.title`)}
-                    </h3>
-                    <p className="mt-2.5 max-w-[460px] font-body text-[14px] leading-[1.6] text-twilight/75">
-                      {t(`items.${key}.description`)}
-                    </p>
-                  </Reveal>
-                </article>
-              );
-            })}
-          </div>
+
+                    <div className="min-w-0">
+                      <h3 className="font-heading text-[clamp(1.4rem,2.4vw,1.9rem)] leading-[1.15] text-twilight">
+                        {t(`items.${key}.title`)}
+                      </h3>
+                      <p className="mt-1.5 font-body text-[14px] leading-[1.6] text-twilight/75">
+                        {t(`items.${key}.description`)}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
