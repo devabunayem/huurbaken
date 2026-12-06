@@ -129,7 +129,7 @@ export function References({ images }: ReferencesProps) {
 
         <Reveal delay={0.15} className="mt-12 flex justify-center">
           <ButtonLink
-            href="/contact"
+            href="/sell"
             variant="secondary"
             className="border-white/25 bg-white text-twilight hover:bg-cyan-100"
           >
