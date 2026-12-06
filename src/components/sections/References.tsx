@@ -34,28 +34,29 @@ export function References({ images }: ReferencesProps) {
           "radial-gradient(ellipse 75% 28% at 18% 30%, rgba(0, 180, 216, 0.24) 0%, transparent 70%)",
           "radial-gradient(ellipse 70% 30% at 85% 58%, rgba(0, 119, 182, 0.38) 0%, transparent 70%)",
           "radial-gradient(ellipse 80% 25% at 32% 80%, rgba(0, 180, 216, 0.18) 0%, transparent 70%)",
-          "linear-gradient(180deg, #CAF0F8 0%, #00B4D8 9%, #0077B6 16%, #03045E 24%, #03045E 76%, #0077B6 84%, #00B4D8 91%, #CAF0F8 100%)",
+          "linear-gradient(180deg, #FFFFFF 0%, #CAF0F8 6%, #48CAE4 11%, #00B4D8 15%, #0077B6 20%, #014F86 24%, #022B72 28%, #03045E 33%, #03045E 67%, #022B72 72%, #014F86 76%, #0077B6 80%, #00B4D8 85%, #48CAE4 89%, #CAF0F8 94%, #FFFFFF 100%)",
         ].join(", "),
       }}
       className="relative scroll-mt-20 overflow-hidden pt-[clamp(170px,19vw,260px)] pb-[clamp(170px,19vw,260px)]"
     >
-      {/* Top white stepped-ridge overlay (GPU-composited layer for smooth Lenis scroll) */}
+      {/* Top white stepped-ridge overlay (GPU-composited layer, zero edge seam) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[220px] will-change-transform sm:h-[260px] md:h-[300px]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[220px] overflow-hidden will-change-transform sm:h-[260px] md:h-[300px]"
         style={{ transform: "translateZ(0)" }}
       >
         <svg
           viewBox="0 0 1440 260"
           preserveAspectRatio="none"
-          className="h-full w-full blur-[16px]"
+          className="h-full w-full scale-x-[1.06] blur-[16px]"
         >
-          <rect x="-40" y="-40" width="1520" height="56" fill="#FFFFFF" />
+          <rect x="-40" y="-40" width="1520" height="72" fill="#FFFFFF" />
           <path
             d="M-60,-20 L1500,-20 L1500,52 L1440,56 L1120,148 L1120,76 L640,162 L640,104 L280,192 Q255,148 228,170 L-60,236 Z"
             fill="#FFFFFF"
           />
         </svg>
+        <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white via-white/95 to-transparent" />
       </div>
 
       {/* Main content */}
@@ -131,23 +132,24 @@ export function References({ images }: ReferencesProps) {
         </Reveal>
       </div>
 
-      {/* Bottom white stepped-ridge overlay (GPU-composited layer for smooth Lenis scroll) */}
+      {/* Bottom white stepped-ridge overlay (GPU-composited layer, zero edge seam) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[220px] will-change-transform sm:h-[260px] md:h-[300px]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[220px] overflow-hidden will-change-transform sm:h-[260px] md:h-[300px]"
         style={{ transform: "translateZ(0)" }}
       >
         <svg
           viewBox="0 0 1440 260"
           preserveAspectRatio="none"
-          className="h-full w-full blur-[16px]"
+          className="h-full w-full scale-x-[1.06] blur-[16px]"
         >
           <path
             d="M-60,280 L1500,280 L1500,24 L1120,118 L1120,56 L640,148 L640,92 L280,182 Q255,138 228,160 L-60,224 Z"
             fill="#FFFFFF"
           />
-          <rect x="-40" y="242" width="1520" height="58" fill="#FFFFFF" />
+          <rect x="-40" y="220" width="1520" height="80" fill="#FFFFFF" />
         </svg>
+        <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/95 to-transparent" />
       </div>
     </section>
   );
