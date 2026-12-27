@@ -4,7 +4,7 @@ import { routing, type AppPathname } from "@/i18n/routing";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-const publicRoutes: AppPathname[] = ["/", "/sell", "/about", "/contact", "/privacy"];
+const publicRoutes: AppPathname[] = ["/", "/sell", "/map", "/about", "/contact", "/privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

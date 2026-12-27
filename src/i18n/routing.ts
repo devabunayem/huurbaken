@@ -18,6 +18,10 @@ export const routing = defineRouting({
       nl: "/over-ons",
       en: "/about",
     },
+    "/map": {
+      nl: "/kaart",
+      en: "/map",
+    },
     "/contact": {
       nl: "/contact",
       en: "/contact",

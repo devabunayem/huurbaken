@@ -22,6 +22,7 @@ export function Footer({ hasLogoWhite = false }: FooterProps) {
   const links = [
     { href: { pathname: "/" as const, hash: "how-it-works" }, label: tNav("howItWorks") },
     { href: { pathname: "/" as const, hash: "references" }, label: tNav("references") },
+    { href: "/map" as const, label: tNav("map") },
     ...(SHOW_FAQ
       ? [{ href: { pathname: "/" as const, hash: "faq" }, label: tNav("faq") }]
       : []),

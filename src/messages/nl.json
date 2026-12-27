@@ -10,6 +10,7 @@
     "privacy": "Privacy",
     "howItWorks": "Hoe het werkt",
     "references": "Referenties",
+    "map": "3D Portefeuillekaart",
     "faq": "Veelgestelde vragen",
     "contact": "Contact",
     "cta": "Neem contact op",
@@ -106,6 +107,7 @@
     "title": "Recent aangekocht",
     "body": "Een selectie van verhuurde objecten die wij hebben overgenomen met behoud van de zittende huurder.",
     "cta": "Bekijk alle",
+    "mapCta": "Bekijk 3D-kaart",
     "items": {
       "item1": {
         "title": "Herenhuis, Rotterdam",
@@ -474,6 +476,69 @@
       "description": "De pagina die u zoekt bestaat niet of is verplaatst.",
       "backHome": "Terug naar home",
       "requestOffer": "Vraag gratis bod aan"
+    }
+  },
+  "mapPage": {
+    "meta": {
+      "title": "3D Aankoopkaart | Huurbaken",
+      "description": "Verken de interactieve 3D-aankoopkaart van Huurbaken in Nederland."
+    },
+    "eyebrow": "Interactieve 3D-portefeuille",
+    "title": "Aankoopkaart Nederland",
+    "subtitle": "Klik op een baken of stad hieronder om naar onze actieve regio's te vliegen. Sleep om te draaien en scroll om in te zoomen.",
+    "loading": "3D-kaart van Nederland laden…",
+    "fallbackNotice": "WebGL is niet beschikbaar op dit apparaat. Hieronder vindt u een overzicht van onze zes actieve aankoopregio's (indicatieve testgegevens).",
+    "badgeActive": "Actieve regio",
+    "indicativeNote": "Indicatieve testgegevens",
+    "overviewHint": "Sleep om Nederland te draaien • Klik op een baken voor details",
+    "ctaCity": "Bod in {city}",
+    "filters": {
+      "all": "Alles",
+      "house": "Woningen",
+      "apartment": "Appartementen",
+      "building": "Complexen"
+    },
+    "controls": {
+      "autoTour": "Rondleiding",
+      "pauseTour": "Pauzeren",
+      "resetView": "Overzicht"
+    },
+    "stats": {
+      "properties": "Aangekocht",
+      "closing": "Gem. overdracht",
+      "volume": "Volume"
+    },
+    "cities": {
+      "amsterdam": {
+        "name": "Amsterdam",
+        "region": "Noord-Holland",
+        "deal": "Grachtenpand met 4 verhuurde eenheden in Oud-West rechtstreeks aangekocht; alle zittende huurders zijn gebleven."
+      },
+      "rotterdam": {
+        "name": "Rotterdam",
+        "region": "Zuid-Holland",
+        "deal": "Hoekpand bij Kralingen met 6 verhuurde appartementen; notariële overdracht binnen 18 dagen afgerond."
+      },
+      "utrecht": {
+        "name": "Utrecht",
+        "region": "Utrecht",
+        "deal": "Drie naastgelegen verhuurde stadswoningen in Wittevrouwen discreet aangekocht zonder overlast voor bewoners."
+      },
+      "den-haag": {
+        "name": "Den Haag",
+        "region": "Zuid-Holland",
+        "deal": "Karakteristiek gesplitst herenhuis in het Statenkwartier met huurcontracten voor onbepaalde tijd."
+      },
+      "eindhoven": {
+        "name": "Eindhoven",
+        "region": "Noord-Brabant",
+        "deal": "Moderne verhuurde tussenwoningen en centrumappartementen overgenomen in één onderhandse transactie."
+      },
+      "apeldoorn": {
+        "name": "Apeldoorn",
+        "region": "Gelderland",
+        "deal": "Verhuurde eengezinswoningen en kleinschalig hoekblok rechtstreeks aangekocht van een particuliere belegger."
+      }
     }
   }
 }
