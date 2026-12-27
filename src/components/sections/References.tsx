@@ -121,20 +121,13 @@ export function References({ images }: ReferencesProps) {
           ))}
         </div>
 
-        <Reveal delay={0.15} className="mt-12 flex flex-wrap items-center justify-center gap-4">
+        <Reveal delay={0.15} className="mt-12 flex justify-center">
           <ButtonLink
             href="/sell"
             variant="secondary"
             className="border-white/25 bg-white text-twilight hover:bg-cyan-100"
           >
             <TextRoll label={t("cta")} />
-          </ButtonLink>
-          <ButtonLink
-            href="/map"
-            variant="secondary"
-            className="border-surf/45 bg-twilight/70 text-white hover:bg-surf hover:text-twilight"
-          >
-            <TextRoll label={t("mapCta")} />
           </ButtonLink>
         </Reveal>
       </div>

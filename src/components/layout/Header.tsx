@@ -52,7 +52,6 @@ function CardNavLink({
 
   const staticHref =
     href === "/sell" ||
-    href === "/map" ||
     href === "/about" ||
     href === "/contact" ||
     href === "/privacy"
@@ -131,7 +130,6 @@ export function Header({ hasLogoFull = false }: HeaderProps) {
       textColor: "#FFFFFF",
       links: [
         { label: tNav("references"), href: "/#references" },
-        { label: tNav("map"), href: "/map" },
         ...(SHOW_FAQ ? [{ label: tNav("faq"), href: "/#faq" }] : []),
         { label: tNav("about"), href: "/about" },
       ],

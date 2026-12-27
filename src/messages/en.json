@@ -10,7 +10,6 @@
     "privacy": "Privacy",
     "howItWorks": "How it works",
     "references": "Recent purchases",
-    "map": "3D Portfolio Map",
     "faq": "FAQ",
     "contact": "Contact",
     "cta": "Contact us",
@@ -107,7 +106,6 @@
     "title": "Recently bought",
     "body": "A few of the rented homes we bought directly from landlords—with every tenant staying right where they are.",
     "cta": "View all",
-    "mapCta": "Explore 3D map",
     "items": {
       "item1": {
         "title": "Townhouse, Rotterdam",
@@ -476,69 +474,6 @@
       "description": "The page you are looking for does not exist or has been moved.",
       "backHome": "Back to home",
       "requestOffer": "Request a free offer"
-    }
-  },
-  "mapPage": {
-    "meta": {
-      "title": "3D Acquisition Map | Huurbaken",
-      "description": "Explore Huurbaken's interactive 3D acquisition map across Dutch cities in real time."
-    },
-    "eyebrow": "Interactive 3D Portfolio",
-    "title": "Acquisition Map",
-    "subtitle": "Click any glowing beacon or city below to fly through our rented portfolio hubs across the Netherlands. Drag to orbit, scroll to zoom.",
-    "loading": "Loading 3D Netherlands scene…",
-    "fallbackNotice": "WebGL is unavailable on this device. Below is an overview of our six active Dutch acquisition regions (indicative test data).",
-    "badgeActive": "Active hub",
-    "indicativeNote": "Indicative portfolio data",
-    "overviewHint": "Drag to orbit the Netherlands • Click any beacon to inspect a city",
-    "ctaCity": "Offer in {city}",
-    "filters": {
-      "all": "All",
-      "house": "Houses",
-      "apartment": "Apartments",
-      "building": "Multi-unit"
-    },
-    "controls": {
-      "autoTour": "Auto tour",
-      "pauseTour": "Pause tour",
-      "resetView": "Overview"
-    },
-    "stats": {
-      "properties": "Bought",
-      "closing": "Avg. close",
-      "volume": "Volume"
-    },
-    "cities": {
-      "amsterdam": {
-        "name": "Amsterdam",
-        "region": "North Holland",
-        "deal": "Canal-side 4-unit residential block in Oud-West acquired directly; all four long-term tenants remained in place."
-      },
-      "rotterdam": {
-        "name": "Rotterdam",
-        "region": "South Holland",
-        "deal": "Corner apartment building near Kralingen with 6 rented units; notary transfer completed in 18 days."
-      },
-      "utrecht": {
-        "name": "Utrecht",
-        "region": "Utrecht",
-        "deal": "Three adjacent rented townhouses in Wittevrouwen bought off-market with zero disruption to residents."
-      },
-      "den-haag": {
-        "name": "The Hague",
-        "region": "South Holland",
-        "deal": "Turn-of-the-century divided townhouse in Statenkwartier with indefinite-lease tenants."
-      },
-      "eindhoven": {
-        "name": "Eindhoven",
-        "region": "North Brabant",
-        "deal": "Modern rented duplexes and city-center apartments acquired in a single private transaction."
-      },
-      "apeldoorn": {
-        "name": "Apeldoorn",
-        "region": "Gelderland",
-        "deal": "Rented family homes and small-scale corner block purchased directly from a retiring landlord."
-      }
     }
   }
 }
