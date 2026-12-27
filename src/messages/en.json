@@ -475,5 +475,26 @@
       "backHome": "Back to home",
       "requestOffer": "Request a free offer"
     }
+  },
+  "calculator": {
+    "eyebrow": "Instant estimate",
+    "title": "See what your rented property could bring",
+    "subtitle": "Select your property type and current monthly rent to get an immediate indicative offer range and see what you save without a broker.",
+    "propertyTypeLabel": "Property type",
+    "types": {
+      "house": "House",
+      "apartment": "Apartment",
+      "building": "Multi-unit"
+    },
+    "monthlyRentLabel": "Current monthly rent",
+    "perMonth": "month",
+    "resultBadge": "Indicative offer",
+    "estimateLabel": "Estimated offer range",
+    "brokerFeeLabel": "Broker commission",
+    "saved": "save ~{amount}",
+    "tenantLabel": "Sitting tenant",
+    "tenantValue": "Stays in place",
+    "cta": "Request offer with this estimate",
+    "disclaimer": "Indicative range based on gross annual rent. Final written offer follows after reviewing your property details."
   }
 }

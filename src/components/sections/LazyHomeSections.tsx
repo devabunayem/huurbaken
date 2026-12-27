@@ -19,6 +19,13 @@ const Comparison = dynamic(
   () => import("@/components/sections/Comparison").then((m) => m.Comparison),
   { ssr: false }
 );
+const QuickOfferCalculator = dynamic(
+  () =>
+    import("@/components/sections/QuickOfferCalculator").then(
+      (m) => m.QuickOfferCalculator
+    ),
+  { ssr: false }
+);
 const Testimonials = dynamic(
   () => import("@/components/sections/Testimonials").then((m) => m.Testimonials),
   { ssr: false }
@@ -80,6 +87,7 @@ export function LazyHomeSections({
       <References images={referenceImages} />
       <Process />
       <Comparison />
+      <QuickOfferCalculator />
       <Testimonials images={testimonialImages} avatars={testimonialAvatars} />
       {showFaq && <Faq />}
       <FinalCta imageSrc={ctaImageSrc} />

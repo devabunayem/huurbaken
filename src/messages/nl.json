@@ -475,5 +475,26 @@
       "backHome": "Terug naar home",
       "requestOffer": "Vraag gratis bod aan"
     }
+  },
+  "calculator": {
+    "eyebrow": "Directe indicatie",
+    "title": "Bereken wat uw verhuurde pand kan opbrengen",
+    "subtitle": "Kies het type vastgoed en de huidige maandhuur voor een directe indicatieve bandbreedte en zie hoeveel makelaarskosten u bespaart.",
+    "propertyTypeLabel": "Type vastgoed",
+    "types": {
+      "house": "Woning",
+      "apartment": "Appartement",
+      "building": "Complex"
+    },
+    "monthlyRentLabel": "Huidige maandhuur",
+    "perMonth": "maand",
+    "resultBadge": "Indicatief bod",
+    "estimateLabel": "Indicatieve biedingsbandbreedte",
+    "brokerFeeLabel": "Makelaarscourtage",
+    "saved": "bespaar ~{amount}",
+    "tenantLabel": "Zittende huurder",
+    "tenantValue": "Blijft gewoon zitten",
+    "cta": "Vraag bod aan met deze indicatie",
+    "disclaimer": "Indicatieve bandbreedte op basis van bruto jaarhuur. Een definitief schriftelijk bod volgt na beoordeling van uw object."
   }
 }

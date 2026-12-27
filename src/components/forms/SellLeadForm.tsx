@@ -125,6 +125,20 @@ export function SellLeadForm() {
       } catch {
         // Ignore storage errors
       }
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qType = params.get("type");
+        const qRent = params.get("rent");
+        if (qType === "house" || qType === "apartment" || qType === "building") {
+          setPropertyType(qType);
+        }
+        if (qRent && /^\d+$/.test(qRent)) {
+          setRentedOut("yes");
+          setMonthlyRent(qRent);
+        }
+      } catch {
+        // Ignore URL param errors
+      }
       setDraftHydrated(true);
     });
   }, []);
